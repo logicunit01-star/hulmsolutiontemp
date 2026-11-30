@@ -33,8 +33,8 @@ const DEFAULT_TABS: readonly IndustryTab[] = [
     id: "retail",
     name: "Retail",
     image: "/images/home/dashboard/retail-pos-overview.webp",
-    width: 1024,
-    height: 647,
+    width: 2048,
+    height: 1294,
     alt: "Hulm Retail POS software dashboard diagram with annotated callouts for cashier checkout, catalog, cart, and administration",
     badge: "Retail Edition",
     tagline: "High-Speed Cashier Terminal & Multi-Store Control",
@@ -54,8 +54,8 @@ const DEFAULT_TABS: readonly IndustryTab[] = [
     id: "pharmacy",
     name: "Pharmacy",
     image: "/images/home/dashboard/pharmacy-pos-overview.webp",
-    width: 1024,
-    height: 650,
+    width: 2048,
+    height: 1300,
     alt: "Hulm Pharmacy POS software dashboard diagram with annotated callouts for medicine billing, catalog, cart, and instructions",
     badge: "Pharmacy Edition",
     tagline: "Medical Dispensing, Expiry Validation & Doctor Tracking",
@@ -74,8 +74,8 @@ const DEFAULT_TABS: readonly IndustryTab[] = [
     id: "restaurant",
     name: "Restaurant",
     image: "/images/home/dashboard/restaurant-pos-overview-diagram.webp",
-    width: 1024,
-    height: 639,
+    width: 2048,
+    height: 1278,
     alt: "Hulm Restaurant POS software dashboard diagram with annotated callouts for table orders, menu categories, cart, and checkout",
     badge: "Restaurant Edition",
     tagline: "Dining Floor Management, KOT Routing & Fast Modifiers",
@@ -213,8 +213,9 @@ export function DashboardTabs({ tabs = DEFAULT_TABS }: DashboardTabsProps) {
                   zoomScale={2.4}
                   priority={tab.id === "retail"}
                   loading={tab.id === "retail" ? "eager" : "lazy"}
-                  sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 64px), 960px"
-                  className="[image-rendering:-webkit-optimize-contrast]"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 2048px"
+                  quality={90}
+                  className=""
                   containerClassName="w-full"
                   showHint={true}
                   allowFullscreen={true}

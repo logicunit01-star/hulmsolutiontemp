@@ -6,6 +6,7 @@ import { ZoomIn, ZoomOut, Maximize2, X, RotateCcw, Move } from "lucide-react";
 
 export interface ImageZoomProps {
   src: string;
+  zoomSrc?: string;
   alt: string;
   width: number;
   height: number;
@@ -15,6 +16,7 @@ export interface ImageZoomProps {
   className?: string;
   containerClassName?: string;
   sizes?: string;
+  quality?: number;
   unoptimized?: boolean;
   showHint?: boolean;
   allowFullscreen?: boolean;
@@ -22,6 +24,7 @@ export interface ImageZoomProps {
 
 export function ImageZoom({
   src,
+  zoomSrc,
   alt,
   width,
   height,
@@ -31,6 +34,7 @@ export function ImageZoom({
   className = "",
   containerClassName = "",
   sizes,
+  quality = 90,
   unoptimized = false,
   showHint = true,
   allowFullscreen = true,
@@ -175,9 +179,10 @@ export function ImageZoom({
             loading={loading}
             decoding="async"
             sizes={sizes}
+            quality={quality}
             unoptimized={unoptimized}
             draggable={false}
-            className={`h-auto w-full object-contain select-none md:will-change-transform ${className}`}
+            className={`h-auto w-full object-contain select-none ${className}`}
             style={{
               transform: isDesktop && isHovered ? `scale(${zoomScale})` : "scale(1)",
               transformOrigin: "50% 50%",
@@ -307,14 +312,15 @@ export function ImageZoom({
               }}
             >
               <Image
-                src={src}
+                src={zoomSrc || src}
                 alt={alt}
                 width={width}
                 height={height}
-                loading="lazy"
+                loading="eager"
                 decoding="async"
-                sizes="(max-width: 1280px) 100vw, 1200px"
-                unoptimized={unoptimized}
+                sizes="(max-width: 1280px) 100vw, 2048px"
+                quality={95}
+                unoptimized={true}
                 draggable={false}
                 className="max-h-[80vh] w-auto h-auto object-contain rounded-lg shadow-2xl pointer-events-none"
               />

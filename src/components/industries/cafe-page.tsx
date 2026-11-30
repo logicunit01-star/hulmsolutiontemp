@@ -1094,13 +1094,14 @@ export function CafePageContent() {
               <ImageZoom
                 src="/images/home/dashboard/cafe-pos-overview-diagram.webp"
                 alt="Hulm Cafe & Coffee Shop POS software workspace diagram with callouts for dashboard, menu filters, checkout, cart and navigation"
-                width={1024}
-                height={639}
+                width={2048}
+                height={1278}
                 zoomScale={2.4}
                 priority={true}
                 loading="eager"
-                sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 64px), 1024px"
-                className="[image-rendering:-webkit-optimize-contrast] rounded-2xl border border-[#E4E2DA] shadow-xl"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 2048px"
+                quality={90}
+                className="rounded-2xl border border-[#E4E2DA] shadow-xl"
                 containerClassName="w-full"
                 showHint={true}
                 allowFullscreen={true}

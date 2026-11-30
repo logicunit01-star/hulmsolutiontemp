@@ -63,6 +63,12 @@ export default async function SingleInsightPage({ params }: Props) {
   const author = bylineEntity(BLOG_BYLINE.author);
   const reviewer = BLOG_BYLINE.reviewer ? bylineEntity(BLOG_BYLINE.reviewer) : null;
   const authorName = author.name;
+  const authorInitials = authorName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w: string) => w[0]?.toUpperCase())
+    .join("") || (author.kind === "Person" ? "AK" : "HE");
   // Dates: original publish date + last substantive update + last editorial review (src/content/content-dates.ts).
   const { published: publishedTime, modified: modifiedTime, reviewed: reviewedTime } = blogDates(slug, post);
   const fmtDate = (iso?: string) =>
@@ -159,75 +165,100 @@ export default async function SingleInsightPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
-      <article className="py-12 md:py-20">
+      <article className="py-8 sm:py-12 md:py-20">
         <Container className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Breadcrumbs */}
-          <nav className="text-xs text-zinc-500 mb-8 flex items-center gap-2">
-            <Link href="/" className="hover:text-zinc-900 transition-colors">Home</Link>
+          <nav className="text-xs text-zinc-500 mb-6 sm:mb-8 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <Link href="/" className="hover:text-zinc-900 transition-colors shrink-0">Home</Link>
             <span>/</span>
-            <Link href="/blogs/" className="hover:text-zinc-900 transition-colors">Blog</Link>
+            <Link href="/blogs/" className="hover:text-zinc-900 transition-colors shrink-0">Blog</Link>
             <span>/</span>
-            <span className="text-zinc-600 truncate max-w-xs sm:max-w-md">{post.title}</span>
+            <span className="text-zinc-600 truncate max-w-[180px] sm:max-w-md">{post.title}</span>
           </nav>
 
-          <Link href="/blogs/" className="inline-flex items-center text-xs font-semibold text-zinc-500 hover:text-[#0F2A26] transition-colors mb-6">
-                <ArrowLeft className="w-3.5 h-3.5 mr-1.5" /> Back to all articles
-              </Link>
+          <Link href="/blogs/" className="inline-flex items-center text-xs font-semibold text-zinc-500 hover:text-[#0F2A26] transition-colors mb-4 sm:mb-6">
+            <ArrowLeft className="w-3.5 h-3.5 mr-1.5 shrink-0" /> Back to all articles
+          </Link>
 
-              {/* Category Tag */}
-              <div className="mb-4">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-[#167c70]/10 border border-[#167c70]/20 text-[#167c70]">
-                  {category}
-                </span>
+          {/* Category Tag */}
+          <div className="mb-3 sm:mb-4">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#167c70]/10 border border-[#167c70]/20 text-[#167c70]">
+              {category}
+            </span>
+          </div>
+
+          {/* Title */}
+          <h1 className="text-2xl sm:text-4xl lg:text-[44px] font-bold leading-[1.22] sm:leading-[1.18] tracking-[-0.03em] text-[#0F2A26] text-balance mb-5 sm:mb-6">
+            {post.title}
+          </h1>
+
+          {/* Metadata Row */}
+          <div className="border-t border-b border-[#E4E2DA] py-3.5 sm:py-4 mb-8">
+            <div className="flex items-start sm:items-center gap-3">
+              <div
+                aria-hidden="true"
+                className="w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-[#E4E2DA] bg-[#167c70]/10 text-[#167c70] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 sm:mt-0"
+              >
+                {authorInitials}
               </div>
 
-              {/* Title */}
-              <h1 className="text-3xl font-bold leading-[1.18] tracking-[-0.03em] text-[#0F2A26] text-balance sm:text-4xl lg:text-[44px] mb-6">
-                {post.title}
-              </h1>
-
-              {/* Metadata Row */}
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-zinc-500 border-t border-b border-[#E4E2DA] py-4 mb-8">
-                <div className="flex items-center gap-2.5">
-                  <div aria-hidden="true" className="w-8 h-8 rounded-full border border-[#E4E2DA] bg-[#167c70]/10 text-[#167c70] text-[11px] font-semibold flex items-center justify-center shrink-0">
-                    AK
+              <div className="flex-1 min-w-0 flex flex-col gap-y-1.5 text-xs sm:text-sm text-zinc-500">
+                {/* Author & Reviewer */}
+                <div className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-zinc-600 leading-normal">
+                  <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span className="text-zinc-500">Written by</span>
+                    <Link
+                      href={author.url}
+                      rel="author"
+                      className="font-semibold text-zinc-900 hover:text-[#0067ff] transition-colors"
+                    >
+                      {authorName}
+                    </Link>
                   </div>
-                  <span>Written by</span>
-                  <Link href={author.url} rel="author" className="font-semibold text-zinc-900 hover:text-[#0067ff] transition-colors">
-                    {authorName}
-                  </Link>
                   {reviewer && (
                     <>
-                      <span aria-hidden="true">·</span>
-                      <span>Reviewed by</span>
-                      <Link href={reviewer.url} className="font-semibold text-zinc-900 hover:text-[#0067ff] transition-colors">
-                        {reviewer.name}
-                      </Link>
+                      <span aria-hidden="true" className="hidden sm:inline text-zinc-300">·</span>
+                      <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                        <span className="text-zinc-500">Reviewed by</span>
+                        <Link
+                          href={reviewer.url}
+                          className="font-semibold text-zinc-900 hover:text-[#0067ff] transition-colors"
+                        >
+                          {reviewer.name}
+                        </Link>
+                      </div>
                     </>
                   )}
                 </div>
-                <span className="hidden sm:inline" aria-hidden="true">•</span>
-                <div className="flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-400" />
-                  {publishedTime ? <time dateTime={modifiedTime || publishedTime}>{dateStr}</time> : <span>{dateStr}</span>}
-                  {publishedTime && modifiedTime !== publishedTime && (
-                    <span className="text-zinc-500">
-                      {" "}(first published <time dateTime={publishedTime}>{fmtDate(publishedTime)}</time>)
+
+                {/* Date & Reading Time */}
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-500 leading-normal">
+                  <div className="inline-flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <span className="inline-flex items-center flex-wrap gap-x-1">
+                      {publishedTime ? <time dateTime={modifiedTime || publishedTime}>{dateStr}</time> : <span>{dateStr}</span>}
+                      {publishedTime && modifiedTime !== publishedTime && (
+                        <span className="text-zinc-400 text-[11px] whitespace-nowrap">
+                          (first published <time dateTime={publishedTime}>{fmtDate(publishedTime)}</time>)
+                        </span>
+                      )}
                     </span>
-                  )}
-                </div>
-                <span className="hidden sm:inline" aria-hidden="true">•</span>
-                <div className="flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>{readTime}</span>
+                  </div>
+                  <span aria-hidden="true" className="text-zinc-300">•</span>
+                  <div className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <Clock className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                    <span>{readTime}</span>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
 
           {/* Table of Contents (After title and metadata) */}
           {hasToc && (
-            <div className="lift bg-[#FAF9F5] border border-[#E4E2DA] rounded-[22px] p-6 sm:p-7 shadow-xs mb-10">
-              <div className="flex items-center justify-between gap-2 pb-3.5 border-b border-[#E4E2DA] mb-4">
+            <div className="lift bg-[#FAF9F5] border border-[#E4E2DA] rounded-2xl sm:rounded-[22px] p-4 sm:p-7 shadow-xs mb-8 sm:mb-10">
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#E4E2DA] mb-3.5 sm:mb-4">
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#167c70]" />
                   <p className="text-xs font-bold uppercase tracking-wider text-[#0F2A26]">
@@ -238,7 +269,7 @@ export default async function SingleInsightPage({ params }: Props) {
                   {post.tocItems.length} sections
                 </span>
               </div>
-              <nav className="grid sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13.5px]">
+              <nav className="grid sm:grid-cols-2 gap-x-8 gap-y-2 sm:gap-y-2.5 text-[13px] sm:text-[13.5px]">
                 {post.tocItems.map((item, idx) => (
                   <a
                     key={idx}
@@ -268,7 +299,7 @@ export default async function SingleInsightPage({ params }: Props) {
               <aside aria-label="About the author and review" className="p-6 sm:p-7 rounded-[20px] border border-[#E4E2DA] bg-[#FAF9F5] mb-12 space-y-5">
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   <div aria-hidden="true" className="w-14 h-14 rounded-full border border-[#E4E2DA] bg-[#167c70]/10 text-[#167c70] font-semibold flex items-center justify-center shrink-0">
-                    {author.kind === "Person" ? "AK" : "HE"}
+                    {authorInitials}
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1">Written by</p>

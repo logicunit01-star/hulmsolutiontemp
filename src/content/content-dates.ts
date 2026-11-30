@@ -20,7 +20,7 @@ export const BLOG_CONTENT_UPDATED: Record<string, string> = {
   "cloud-pos-vs-desktop-pos": "2026-11-17T12:00:00+05:00",
   "restaurant-food-cost-calculator": "2026-11-11T12:00:00+05:00",
   "switch-pos-software-without-losing-data": "2026-10-30T12:00:00+05:00",
-  "what-is-pos": "2024-12-18T12:00:00+05:00",
+  "what-is-pos": "2026-11-30T12:00:00+05:00",
   "best-point-of-sale-system-for-small-business-in-pakistan": "2024-12-30T12:00:00+05:00",
   "best-free-pos-software-and-system": "2025-01-16T12:00:00+05:00",
   "how-does-pos-machine-work": "2025-01-23T12:00:00+05:00",

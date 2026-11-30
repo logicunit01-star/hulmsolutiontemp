@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ShoppingBag, Pill, Utensils, Check, ArrowRight } from "lucide-react";
-import { ImageZoom } from "@/components/ui/image-zoom";
 
 export interface IndustryFeature {
   title: string;
@@ -205,20 +205,17 @@ export function DashboardTabs({ tabs = DEFAULT_TABS }: DashboardTabsProps) {
               className={`w-full ${isActive ? "block" : "hidden"}`}
             >
               <div className="relative w-full overflow-hidden flex flex-col items-center justify-center bg-transparent">
-                <ImageZoom
+                <Image
                   src={tab.image}
                   alt={tab.alt}
                   width={tab.width}
                   height={tab.height}
-                  zoomScale={2.4}
                   priority={tab.id === "retail"}
                   loading={tab.id === "retail" ? "eager" : "lazy"}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 2048px"
                   quality={90}
-                  className=""
-                  containerClassName="w-full"
-                  showHint={true}
-                  allowFullscreen={true}
+                  className="h-auto w-full object-contain select-none"
+                  draggable={false}
                 />
 
                 {/* Real text under tab screenshot: short sentence plus bullet list */}

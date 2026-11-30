@@ -11,6 +11,7 @@ export const whatIsPosBlog: SingleBlogData = {
   modifiedTime: "2026-11-30T12:00:00+05:00",
   imageUrl: "/images/uploads/2024/12/what-is-pos.webp",
   excerpt: "Quick answer: POS stands for Point of Sale. Learn what is POS system meaning, definition, components, types, and how to use POS to manage retail operations.",
+  hideBottomCta: true,
   tocItems: [
     {
       href: "#what-is-pos",
@@ -294,23 +295,25 @@ export const whatIsPosBlog: SingleBlogData = {
   </div>
 </div>
 
-<h2 class="wp-block-heading text-2xl sm:text-3xl font-bold text-[#0F2A26] mt-10 mb-4 tracking-tight" id="how-to-use-a-pos-system">How to Use a POS System</h2>
+<div id="how-to-use-a-pos-system" class="scroll-mt-24">
+  <figure class="my-8">
+    <img loading="lazy" decoding="async" width="1024" height="597" src="/images/uploads/2024/12/How-to-Use-a-POS-System-1024x597.webp" alt="How to Use a POS System: 8-Step Daily Checkout and Operations Flow" class="rounded-2xl border border-[#E4E2DA] w-full shadow-md object-cover" />
+    <figcaption class="text-xs text-zinc-500 mt-2 text-center">8-step daily flow of using a modern point of sale system.</figcaption>
+  </figure>
 
-<figure class="my-8">
-  <img loading="lazy" decoding="async" width="1024" height="597" src="/images/uploads/2024/12/How-to-Use-a-POS-System-1024x597.webp" alt="How to Use a POS System: 8-Step Daily Checkout and Operations Flow" class="rounded-2xl border border-[#E4E2DA] w-full shadow-md object-cover" />
-  <figcaption class="text-xs text-zinc-500 mt-2 text-center">8-step daily flow of using a modern point of sale system.</figcaption>
-</figure>
+  <h2 class="wp-block-heading text-2xl sm:text-3xl font-bold text-[#0F2A26] mt-8 mb-4 tracking-tight">How to Use a POS System</h2>
 
-<ol class="space-y-3 text-zinc-700 list-decimal list-inside my-4 font-normal">
-  <li><strong>Log in and start shift.</strong> Sign in and open the cash drawer.</li>
-  <li><strong>Add items.</strong> Scan, search or pick from the catalog.</li>
-  <li><strong>Apply discounts.</strong> Add coupons or offers.</li>
-  <li><strong>Choose payment.</strong> Cash, card, wallet or split payment.</li>
-  <li><strong>Issue receipt.</strong> Print, email or SMS it.</li>
-  <li><strong>Stock updates itself.</strong> No overselling, easier reorders.</li>
-  <li><strong>Capture customer details.</strong> Build loyalty and marketing lists.</li>
-  <li><strong>Review reports.</strong> Check sales, staff and customer trends.</li>
-</ol>
+  <ol class="space-y-3 text-zinc-700 list-decimal list-inside my-4 font-normal">
+    <li><strong>Log in and start shift.</strong> Sign in and open the cash drawer.</li>
+    <li><strong>Add items.</strong> Scan, search or pick from the catalog.</li>
+    <li><strong>Apply discounts.</strong> Add coupons or offers.</li>
+    <li><strong>Choose payment.</strong> Cash, card, wallet or split payment.</li>
+    <li><strong>Issue receipt.</strong> Print, email or SMS it.</li>
+    <li><strong>Stock updates itself.</strong> No overselling, easier reorders.</li>
+    <li><strong>Capture customer details.</strong> Build loyalty and marketing lists.</li>
+    <li><strong>Review reports.</strong> Check sales, staff and customer trends.</li>
+  </ol>
+</div>
 
 <h2 class="wp-block-heading text-2xl sm:text-3xl font-bold text-[#0F2A26] mt-10 mb-4 tracking-tight" id="benefits-of-a-point-of-sale-system">Benefits of a Point of Sale System</h2>
 
@@ -392,9 +395,18 @@ export const whatIsPosBlog: SingleBlogData = {
 
 <h2 class="wp-block-heading text-2xl sm:text-3xl font-bold text-[#0F2A26] mt-10 mb-4 tracking-tight" id="point-of-sale-features">Point of Sale Features</h2>
 
-<p class="wp-block-paragraph font-normal">
-  <a href="/inventory-management/" class="text-[#167c70] font-semibold underline underline-offset-2 hover:text-[#0F2A26]">Inventory</a> &middot; <a href="/purchase-orders/" class="text-[#167c70] font-semibold underline underline-offset-2 hover:text-[#0F2A26]">Purchase orders</a> &middot; Payment processing &middot; Employee management &middot; <a href="/customer-management/" class="text-[#167c70] font-semibold underline underline-offset-2 hover:text-[#0F2A26]">CRM</a> &middot; <a href="/reporting-module/" class="text-[#167c70] font-semibold underline underline-offset-2 hover:text-[#0F2A26]">Sales reporting</a> &middot; <a href="/vendors-management/" class="text-[#167c70] font-semibold underline underline-offset-2 hover:text-[#0F2A26]">Vendors</a> &middot; Billing
-</p>
+<p class="wp-block-paragraph">A modern point of sale system connects all your store operations into one simple interface. Key features every retailer and service business should look for include:</p>
+
+<ul class="space-y-3 text-zinc-700 list-disc list-inside my-4 font-normal">
+  <li><strong>Inventory Management:</strong> Tracks stock levels in real time across branches. Automatically updates item counts with every sale and sends low-stock alerts before products run out.</li>
+  <li><strong>Purchase Orders:</strong> Create and send purchase orders directly to suppliers. Receive stock shipments against orders to update cost prices and quantities without manual data entry.</li>
+  <li><strong>Payment Processing:</strong> Accept cash, cards, QR codes, contactless NFC, and mobile wallets. Supports fast split tenders, partial payments, and secure transaction receipts.</li>
+  <li><strong>Employee Management:</strong> Control cashier access with role-based permissions. Track shift opening/closing, register drawer balances, and individual staff sales performance.</li>
+  <li><strong>Customer Relationship Management (CRM):</strong> Capture customer contact details, purchase histories, and credit ledgers at checkout. Run loyalty points and promotional SMS campaigns that bring customers back.</li>
+  <li><strong>Sales Reporting & Analytics:</strong> View live reports on daily revenue, gross profit margins, best-selling items, and peak store hours to make informed, data-driven decisions.</li>
+  <li><strong>Vendor Management:</strong> Maintain an organized directory of suppliers, product catalogs, and credit terms. Track outstanding balances and supplier delivery performance in one place.</li>
+  <li><strong>Billing & Invoicing:</strong> Ring up items rapidly with barcode scanners, search lookups, or touchscreen keys. Issue printed thermal receipts, SMS or WhatsApp invoices with automated taxes.</li>
+</ul>
 
 <h2 class="wp-block-heading text-2xl sm:text-3xl font-bold text-[#0F2A26] mt-10 mb-4 tracking-tight" id="common-pain-points-with-pos-systems">Common Pain Points with POS Systems</h2>
 

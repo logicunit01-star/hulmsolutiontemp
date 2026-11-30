@@ -327,15 +327,17 @@ export default async function SingleInsightPage({ params }: Props) {
               </aside>
 
               {/* Minimalist Bottom Upgrade Banner */}
-              <div className="p-8 sm:p-10 rounded-[20px] bg-[#0F2A26] text-white text-center mb-16 shadow-xl border border-[#167c70]/20">
-                <h3 className="text-xl sm:text-2xl font-bold !text-white mb-2">Upgrade Your Business with Hulm POS</h3>
-                <p className="text-white/80 text-xs sm:text-sm max-w-xl mx-auto mb-6 leading-relaxed font-normal">
-                  Designed for speed, simplicity, and multi-location scalability. Start ringing up sales in minutes.
-                </p>
-                <Button asChild size="sm" className="bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-semibold px-6 rounded-full text-xs h-10 shadow-sm transition-colors">
-                  <Link href="https://app.hulmsolutions.com/Register">Start Your Free Trial</Link>
-                </Button>
-              </div>
+              {!post.hideBottomCta && (
+                <div className="p-8 sm:p-10 rounded-[20px] bg-[#0F2A26] text-white text-center mb-16 shadow-xl border border-[#167c70]/20">
+                  <h3 className="text-xl sm:text-2xl font-bold !text-white mb-2">Upgrade Your Business with Hulm POS</h3>
+                  <p className="text-white/80 text-xs sm:text-sm max-w-xl mx-auto mb-6 leading-relaxed font-normal">
+                    Designed for speed, simplicity, and multi-location scalability. Start ringing up sales in minutes.
+                  </p>
+                  <Button asChild size="sm" className="bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-semibold px-6 rounded-full text-xs h-10 shadow-sm transition-colors">
+                    <Link href="https://app.hulmsolutions.com/Register">Start Your Free Trial</Link>
+                  </Button>
+                </div>
+              )}
 
               {/* Related Articles */}
               <div className="border-t border-[#E4E2DA] pt-10">

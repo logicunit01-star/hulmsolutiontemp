@@ -49,7 +49,6 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { TrustedBy } from "@/components/home/trusted-by";
-import { ImageZoom } from "@/components/ui/image-zoom";
 import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
 import { homeContent } from "@content/pages/home";
 import { cityLinks } from "@/content/pages/citySeo";
@@ -1091,20 +1090,17 @@ export function CafePageContent() {
           </div>
           <div className="mt-6 sm:mt-8 max-w-5xl mx-auto">
             <div className="relative w-full overflow-hidden flex flex-col items-center justify-center bg-transparent">
-              <ImageZoom
+              <Image
                 src="/images/home/dashboard/cafe-pos-overview-diagram.webp"
                 alt="Hulm Cafe & Coffee Shop POS software workspace diagram with callouts for dashboard, menu filters, checkout, cart and navigation"
                 width={2048}
                 height={1278}
-                zoomScale={2.4}
                 priority={true}
                 loading="eager"
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 2048px"
                 quality={90}
-                className="rounded-2xl border border-[#E4E2DA] shadow-xl"
-                containerClassName="w-full"
-                showHint={true}
-                allowFullscreen={true}
+                className="rounded-2xl border border-[#E4E2DA] shadow-xl h-auto w-full object-contain select-none"
+                draggable={false}
               />
 
               {/* Callout details matching homepage dashboard tabs architecture */}

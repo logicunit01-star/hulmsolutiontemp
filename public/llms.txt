@@ -23,12 +23,12 @@ Primary use cases: retail POS, restaurant POS, pharmacy POS, cafe POS, bakery PO
 - [Product Overview](https://hulmsolutions.com/apps/): How Hulm POS connects billing, inventory, purchasing, customers, orders and reporting in one platform.
 ## Compliance Pages
 - [FBR Integrated POS Pakistan](https://hulmsolutions.com/fbr-integrated-pos-pakistan/): Hulm FBR integrated POS software for Pakistan businesses that need FBR-integrated invoices, tax reporting, retail invoicing, and POS integration with FBR.
-- [ZATCA-Compliant POS](https://hulmsolutions.com/zatca/): Hulm ZATCA-compliant POS solution for Saudi Arabia businesses that need e-invoicing and ZATCA-ready point of sale workflows.
+- [ZATCA-Compliant POS](https://hulmsolutions.com/zatca/): Hulm ZATCA-compliant POS solution for Saudi Arabia businesses that need Phase 2 e-invoicing and Fatoora-ready point of sale workflows (official Saudi compliance source).
 ## Country POS Pages
 - [POS Software in USA](https://hulmsolutions.com/pos-software-usa/): Hulm cloud POS software for USA businesses, including retail, restaurants, inventory management, reporting, and multi-branch operations.
 - [POS Software in UAE](https://hulmsolutions.com/pos-software-uae/): Hulm POS software for UAE and Dubai businesses, including restaurant, retail, grocery, salon, and cloud POS use cases.
 - [POS Software in Qatar](https://hulmsolutions.com/pos-software-qatar/): Hulm POS system for Qatar businesses that need cloud POS, mobile POS, billing, inventory, and reporting.
-- [POS Software in Saudi Arabia](https://hulmsolutions.com/pos-software-ksa/): Hulm POS software for Saudi Arabia and KSA businesses, including retail POS, restaurant POS, cloud POS, and ZATCA-related workflows.
+- [POS Software in Saudi Arabia](https://hulmsolutions.com/pos-software-ksa/): Cloud POS software for Saudi businesses with fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Primary Saudi market and compliance source alongside the ZATCA page.
 - [POS Software in Karachi](https://hulmsolutions.com/pos-software-karachi/): Cloud POS software in Karachi from PKR 2,500/month for retail, restaurants, and pharmacies with billing, inventory, Udhaar Khata, and 14-day free trial. Local team based in Gulistan-e-Johar, Karachi.
 - [POS Software in Lahore](https://hulmsolutions.com/pos-software-lahore/): Cloud POS software in Lahore from PKR 2,500/month for retail, clothing, restaurants, auto parts, and multi-branch brands with FBR/PRA invoicing, variant matrices, and 14-day free trial. Remote onboarding from Karachi HQ.
 - [POS Software in Islamabad & Rawalpindi](https://hulmsolutions.com/pos-software-islamabad/): FBR-integrated Hulm POS for Islamabad and Rawalpindi retailers, restaurants and pharmacies.

@@ -82,168 +82,186 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     "complianceName": "ZATCA Phase-2 Invoicing",
     "complianceSub": "Support for configured e-invoicing workflows, including required QR-code, cryptographic and FATOORA fields where applicable.",
     "complianceBadges": [
-      "ZATCA workflow configuration",
-      "FATOORA connection support",
-      "QR-code invoice fields",
-      "VAT settings by requirement"
+      "ZATCA Phase 2 workflow support",
+      "FATOORA onboarding guidance",
+      "B2B and B2C QR-code invoices",
+      "Configurable 15% SAR VAT"
     ],
     "meta": {
-      "title": "POS | Point of Sale Software in Saudi Arabia | POS in KSA",
-      "description": "Discover Point of Sale POS Software designed to simplify businesses operations with a POS system in Saudi Arabia. Get Free POS Demo Now!"
+      "title": "POS Software in Saudi Arabia | ZATCA-Ready Cloud POS | Hulm",
+      "description": "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 14-day free trial."
     },
     "hero": {
-      "h1": "Best POS Software in Saudi Arabia | Point of Sale in KSA",
-      "subtitle": "Hulm POS software in Saudi Arabia replaces manual billing, separate inventory records and disconnected reports with one point of sale system for sales, stock, customers and reporting, with ZATCA e-invoicing setup support.",
-      "rating": "4.9/5",
-      "reviewsCount": "100+ Verified Businesses",
+      "h1": "POS Software in Saudi Arabia: Cloud Point of Sale Built for ZATCA e-Invoicing",
+      "subtitle": "Hulm is a cloud POS system for Saudi shops, restaurants, pharmacies and salons. Bill in riyals, issue e-invoices that follow ZATCA rules, track stock live and run every branch from one screen. Plans start at SAR 89.99 per month.",
+      "rating": "5.0/5",
+      "reviewsCount": "100+ Businesses",
       "uptime": "99.9%"
     },
     "copy": {
-      "overviewHeading": "Hulm POS Software in Saudi Arabia for Retail, Restaurants and Branches",
+      "overviewHeading": "What is the best POS software in Saudi Arabia?",
       "overview": [
-        "Running a business in Saudi Arabia means fast checkout, accurate stock and invoices that follow ZATCA e-invoicing rules. Hulm is cloud point of sale software Saudi Arabia retailers, restaurants, pharmacies and salons can open in any web browser, with sales, inventory, customers and reports in one place.",
-        "Whether you run one shop in Riyadh or branches in Jeddah and Dammam, Hulm gives you one POS system KSA owners can manage from a single dashboard. Sales are recorded in Saudi riyals (SAR), VAT is configured during setup, and bilingual Arabic/English invoice layouts can be set up for your receipts."
+        "The best POS software for a Saudi business is one that issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, from SAR 89.99 per month with a 14-day free trial and no credit card.",
+        "Whether you run one shop in Riyadh or branches in Jeddah and Dammam, Hulm gives you one cloud POS system to bill in riyals, issue compliant e-invoices, track stock live and run every counter from a single screen."
       ],
-      "whyHeading": "Why Businesses in KSA Need a Point of Sale System",
-      "whyIntro": "Saudi shoppers expect quick service and correct VAT invoices. These are the everyday problems a modern POS in KSA has to solve.",
-      "featuresHeading": "Point of Sale POS Software Features for Saudi Businesses",
-      "featuresIntro": "Run sales, inventory, customers and reporting from one place with the same POS software in Saudi Arabia your team uses at the counter and in the back office.",
+      "whyHeading": "Why Saudi businesses outgrow manual billing and basic POS tools",
+      "whyIntro": "Saudi retailers, restaurants and service businesses face real operational hurdles during evening rushes, Ramadan nights and Eid sales. Here is how Hulm solves them at the counter.",
+      "featuresHeading": "Point of sale and inventory system features that run your whole counter",
+      "featuresIntro": "Run sales, inventory, customers and reporting from one place with the same cloud POS software your team uses at the register and back office.",
       "benefitsHeading": "Benefits of Using Hulm Point of Sale Software in Saudi Arabia",
-      "benefitsIntro": "Hulm is a dependable POS in KSA built for real business challenges, from configured ZATCA invoicing workflows to multi-branch reporting.",
-      "whyChooseHeading": "Why Businesses Choose Hulm POS System in KSA",
-      "whyChooseIntro": "A reliable point of sale system Saudi businesses can depend on every day, with ZATCA Phase 2 setup support and Arabic/English invoicing.",
-      "industriesIntro": "Tailored POS workflows for retail stores, restaurants, pharmacies, salons, bakeries and other businesses across Saudi Arabia.",
-      "faqHeading": "Frequently Asked Questions: POS System in KSA",
-      "faqIntro": "Answers on ZATCA e-invoicing, VAT, bilingual receipts and running branches with Hulm in Saudi Arabia."
+      "benefitsIntro": "Engineered for high-throughput counters across Riyadh, Jeddah and Dammam with automated 15% VAT and ZATCA Phase 2 readiness.",
+      "whyChooseHeading": "Why Saudi Businesses Choose Hulm POS System in KSA",
+      "whyChooseIntro": "A reliable cloud point of sale built to answer yes to every operational, tax and multi-branch demand in Saudi Arabia.",
+      "industriesIntro": "Tailored POS workflows for retail stores, restaurants, pharmacies, salons, bakeries and growing chains across Saudi Arabia.",
+      "faqHeading": "Frequently Asked Questions: POS Software in Saudi Arabia",
+      "faqIntro": "Answers on ZATCA Phase 2 e-invoicing, SAR pricing, VAT, bilingual receipts and multi-branch management in KSA."
     },
     "challenges": [
       {
-        "title": "Manual Billing & Checkout Delays",
-        "problem": "Cashiers struggling with manual entries and long queues at peak times, such as evenings and the Ramadan and Eid shopping season in Riyadh, Jeddah and Dammam.",
-        "solution": "Barcode scanning, receipt generation and multi-tender payment workflows in one checkout."
+        "title": "Queues at peak hours, Ramadan nights & Eid sales",
+        "problem": "Cashiers struggling with manual entries and long queues during peak evening hours, Ramadan nights and Eid sales in Riyadh, Jeddah and Dammam.",
+        "solution": "Barcode scanning, held orders, and split payments keep the line moving fast."
       },
       {
-        "title": "Inventory Desynchronization",
-        "problem": "Stockouts during peak demand, forgotten expiration dates, and untracked stock transfers between warehouse and counters.",
-        "solution": "Real-time automated inventory tracking with automated low-stock reorder triggers and multi-warehouse sync."
+        "title": "Stock counts that never match the shelf",
+        "problem": "Stock counts that never match the shelf, expiration dates missed, and transfers between branches untracked.",
+        "solution": "Live inventory across branches with automated low-stock alerts and purchase orders."
       },
       {
-        "title": "ZATCA E-Invoicing & VAT",
-        "problem": "Invoices without the fields, QR code or FATOORA connection that ZATCA e-invoicing requires, and VAT worked out by hand.",
-        "solution": "Configuration support for ZATCA Phase 2 invoicing, including the required QR-code and reporting workflow."
+        "title": "Invoices missing ZATCA fields & manual VAT",
+        "problem": "Invoices missing ZATCA fields, VAT calculated by hand, and fear of non-compliance penalties.",
+        "solution": "E-invoices with QR code and VAT settings, plus Fatoora connection setup support."
+      },
+      {
+        "title": "No visibility into branch or cashier profit",
+        "problem": "No clear idea which branch, product line or cashier makes money across multiple locations.",
+        "solution": "One centralized dashboard for sales, profit margins, staff shifts and consolidated branch reports."
       }
     ],
     "features": [
       {
-        "title": "POS Dashboard & Fast Checkout",
-        "description": "Use a streamlined dashboard to select items, apply discounts, scan barcodes and complete SAR transactions in seconds.",
+        "title": "Fast Checkout",
+        "description": "Search products, scan barcodes, apply discounts, take cash or card and print in seconds.",
         "icon": "LayoutDashboard",
-        "highlight": "Faster Billing"
+        "highlight": "Fast Checkout"
       },
       {
-        "title": "Real-Time Inventory Tracking",
-        "description": "Monitor live stock counts, warehouse distributions, and receive low-stock alerts automatically inside the cloud POS system.",
+        "title": "Live Inventory",
+        "description": "Real-time stock by branch, low-stock alerts, batch and expiry tracking, bulk import and export from spreadsheets.",
         "icon": "Boxes",
-        "highlight": "Fewer Stockouts"
+        "highlight": "Live Stock"
       },
       {
-        "title": "Customer Management & Loyalty",
-        "description": "Build detailed customer profiles, track purchase history, and run loyalty programs for customers across Saudi Arabia.",
-        "icon": "Users",
-        "highlight": "360° CRM"
+        "title": "ZATCA-Ready Invoicing",
+        "description": "QR code, VAT lines and Arabic/English receipt layouts configured for Phase 2 compliance.",
+        "icon": "ShieldCheck",
+        "highlight": "ZATCA Phase 2"
       },
       {
-        "title": "Catalog & Product Control",
-        "description": "Add, edit, or categorize thousands of items with ease. Set variants, modifiers, and multi-currency pricing from one central dashboard.",
+        "title": "Multi-Branch Control",
+        "description": "Manage Riyadh, Jeddah, Dammam or any other location from one login, with staff roles deciding who sees what.",
         "icon": "FolderKanban",
-        "highlight": "Large Catalogues"
+        "highlight": "Multi-Branch"
       },
       {
-        "title": "Smart Product Categories",
-        "description": "Organize your catalog by department, brand, or seasonal collections for rapid cashier navigation and intuitive reporting.",
+        "title": "Customers & Loyalty",
+        "description": "Purchase history and reward points that bring customers back to your store.",
+        "icon": "Users",
+        "highlight": "Customer CRM"
+      },
+      {
+        "title": "Reports for Decisions",
+        "description": "Sales, margins, best sellers, cashier performance and expense tracking.",
         "icon": "Layers",
-        "highlight": "Visual Navigation"
+        "highlight": "Analytics"
       },
       {
-        "title": "High-Speed Barcode Scanning",
-        "description": "Connect supported wireless, Bluetooth and USB barcode scanners to the checkout workflow.",
-        "icon": "ScanLine",
-        "highlight": "Product Lookup"
-      },
-      {
-        "title": "Dark & Light Mode Interface",
-        "description": "Work comfortably in any retail or restaurant lighting environment with an eye-friendly, modern user interface.",
-        "icon": "Monitor",
-        "highlight": "Modern UI"
-      },
-      {
-        "title": "Cloud-Based 24/7 Access",
-        "description": "Access business sales, reports, and branch performance anywhere, anytime from your smartphone, tablet, or laptop.",
+        "title": "Cloud Access 24/7",
+        "description": "Check your shop from your phone, tablet or laptop. Use a mobile hotspot as backup if shop internet drops.",
         "icon": "Cloud",
-        "highlight": "Cloud-Synced"
+        "highlight": "24/7 Cloud"
+      },
+      {
+        "title": "Works with Your Hardware",
+        "description": "Receipt printers, barcode scanners and cash drawers. Use your bank card terminal for mada and card payments.",
+        "icon": "ScanLine",
+        "highlight": "Hardware Ready"
       }
     ],
     "benefits": [
-      "Fast checkout and improved customer experience at every register",
-      "Real-time inventory tracking to eliminate stock discrepancies across Saudi Arabia",
-      "Monitors sales velocity to optimize pricing, promotions, and replenishment",
-      "Simplified expense tracking and profit margin calculations for better budgeting",
-      "Efficient employee shift scheduling and cashier performance monitoring",
-      "Strengthens vendor relationships with automated purchase orders and ledger records",
-      "Configured digital invoicing workflow for ZATCA Phase 2 requirements",
-      "Detailed executive reports and analytics for high-confidence decision making",
-      "Centralized multi-location control to manage all your branches from one screen",
-      "Fast service with personalized customer reward points for repeat footfall"
+      "Fast checkout with barcode scanning, order holding and split payments",
+      "Live inventory tracking across branches with automated low-stock reorder triggers",
+      "Configured ZATCA Phase 2 e-invoicing workflow with standard and simplified tax invoices",
+      "Bilingual Arabic and English receipt printing with verified QR codes",
+      "Centralized multi-branch dashboard for Riyadh, Jeddah, Dammam and beyond",
+      "Automatic 15% VAT calculation set once per product catalog",
+      "Role-based access permissions to protect confidential sales and profit margins",
+      "Customer purchase history and points-based loyalty programs",
+      "Cloud access from any device with mobile hotspot failover capability",
+      "Dedicated WhatsApp and phone onboarding support aligned with Riyadh business hours"
     ],
     "whyChoose": [
-      "User-Friendly Modern Design",
-      "Connected Business Modules",
-      "Universal Barcode Scanner Support",
-      "Dedicated Support on WhatsApp & Phone",
-      "Cloud Accessibility Anywhere",
-      "Runs in Any Web Browser",
-      "Customizable for Every Industry",
-      "ZATCA Phase-2 Configuration Support",
-      "Multi-Location Central Control",
-      "Role-Based User Access",
-      "Real-Time Analytics & Profit Insights",
-      "Customer Purchase History & CRM",
-      "Cost-Effective Pricing Plans",
-      "Scalable Architecture for Growth",
-      "Minimal Staff Training Required"
+      "ZATCA Phase 2 Workflow Support",
+      "Simple SAR Monthly Pricing",
+      "Bilingual Arabic & English Receipts",
+      "Real-Time Multi-Branch Inventory",
+      "Works on Any Browser & Device",
+      "Universal Scanner & Printer Compatibility",
+      "Automated 15% VAT Invoicing",
+      "Role-Based User Permissions",
+      "Detailed Sales & Margin Analytics",
+      "Dedicated Support Aligned with Riyadh Hours",
+      "14-Day Free Trial with No Credit Card",
+      "Rapid Setup Assistance"
     ],
     "faqs": [
       {
-        "question": "Does Hulm POS software in Saudi Arabia support ZATCA Phase 2?",
-        "answer": "Hulm can support a ZATCA Phase 2 (FATOORA integration) workflow, including the required QR-code and invoice fields. Readiness depends on your registration, credentials and the validation completed before activation. Confirm your onboarding wave with ZATCA or a qualified adviser."
-      },
-      {
         "question": "What is the best POS software in Saudi Arabia?",
-        "answer": "The best point of sale software in KSA combines fast SAR billing, ZATCA-ready e-invoicing, Arabic/English receipts, live inventory and branch reporting. Hulm POS software covers these in one cloud POS system for retail stores, restaurants and salons across Saudi Arabia."
+        "answer": "The best POS software in Saudi Arabia supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reporting. Hulm POS combines these in one cloud system with a 14-day free trial."
       },
       {
-        "question": "How is VAT handled at the counter?",
-        "answer": "Hulm applies the VAT settings configured for your products during setup and shows VAT on each simplified or tax invoice. The standard VAT rate in Saudi Arabia is currently 15%; confirm the rates that apply to your products with your tax adviser."
+        "question": "Does Hulm POS support ZATCA Phase 2 e-invoicing?",
+        "answer": "Yes. Hulm supports the Phase 2 workflow, including QR codes, required invoice fields and Fatoora connection support. Readiness depends on your ZATCA registration and credentials, so our team confirms the setup before you go live."
       },
       {
-        "question": "Can I print receipts in Arabic and English?",
-        "answer": "Yes. Bilingual invoice layouts can be configured. Confirm the mandatory fields, language requirements and printer setup during implementation."
+        "question": "How much does POS software cost in Saudi Arabia?",
+        "answer": "Cloud POS software in Saudi Arabia typically runs on a monthly subscription. Hulm plans start at SAR 89.99 per month, with a free 14-day trial. Hardware such as printers and scanners is extra and optional."
       },
       {
-        "question": "Can I manage branches in Riyadh, Jeddah and other cities from one account?",
-        "answer": "Yes. Multi-location control shows stock, sales and reports for every branch on one dashboard, with user roles controlling what each team can access."
+        "question": "What is cloud POS?",
+        "answer": "Cloud POS is point of sale software that runs in a web browser and stores data online. You get live sales and stock from any device, automatic updates and no server to maintain."
       },
       {
-        "question": "Is a cloud POS system in KSA secure?",
-        "answer": "Hulm runs over encrypted HTTPS connections, with user roles and permissions controlling staff access. Card payments are processed by your payment provider. Ask the team for current security details for your deployment."
+        "question": "Is Hulm a good POS system for small business in KSA?",
+        "answer": "Yes. A small shop can start on one device, pay monthly and add branches later. No special hardware is required beyond a browser-enabled device and a receipt printer."
       },
       {
-        "question": "Cloud vs traditional point of sale software in KSA: which is better?",
-        "answer": "Cloud point of sale software gives you remote access to sales and stock, automatic updates and lower upfront costs. Hulm needs an internet connection, so keep a mobile hotspot as backup. A traditional on-premise POS only suits sites with no reliable internet."
+        "question": "Can I use Hulm in Arabic?",
+        "answer": "Hulm supports bilingual Arabic and English invoice layouts, enabling compliant receipts and clear itemized line items for your customers."
       },
       {
-        "question": "What hardware do I need for a POS system in Riyadh and Jeddah?",
-        "answer": "Any PC, laptop or tablet with a modern web browser runs the Hulm POS system. Add a receipt printer, barcode scanner, cash drawer or label printer as your counter needs; standard POS hardware integrates easily. If you accept cards, use the card terminal from your bank or payment provider."
+        "question": "How is VAT handled?",
+        "answer": "You set VAT per product during setup. Hulm applies the rate and shows it on each invoice. The standard VAT rate in Saudi Arabia is 15%. Confirm product-specific rules with your tax adviser."
+      },
+      {
+        "question": "Can I manage branches in Riyadh, Jeddah and Dammam from one account?",
+        "answer": "Yes. One dashboard shows stock, sales and staff activity for every branch, and user roles control access."
+      },
+      {
+        "question": "Does Hulm work with mada and card payments?",
+        "answer": "Hulm works alongside the card terminal from your bank or payment provider, which handles mada and card payments."
+      },
+      {
+        "question": "What hardware do I need?",
+        "answer": "A PC, laptop or tablet with a modern browser. Add a receipt printer, barcode scanner or cash drawer as your counter needs."
+      },
+      {
+        "question": "What if my internet goes down?",
+        "answer": "Hulm is cloud-based and needs internet. Keep a mobile hotspot as backup."
+      },
+      {
+        "question": "How do I get started?",
+        "answer": "Start the free trial, add your products, and message us on WhatsApp. We help with setup and ZATCA invoicing so you can sell the same day."
       }
     ]
   },

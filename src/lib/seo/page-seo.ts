@@ -40,20 +40,48 @@ export const REGIONAL_ALTERNATES: Record<string, string> = {
 };
 const REGIONAL_PATHS = new Set(Object.values(REGIONAL_ALTERNATES));
 
-export function seoMetadata(route: string, opts: { ogImage?: string; ogAlt?: string; type?: "website" | "article" } = {}): Metadata {
+export function seoMetadata(
+  route: string,
+  opts: {
+    ogImage?: string;
+    ogAlt?: string;
+    type?: "website" | "article";
+    title?: string;
+    description?: string;
+    locale?: string;
+    languages?: Record<string, string>;
+  } = {}
+): Metadata {
   const path = normalizeProductionPath(route);
   const live = getProductionParityPage(path);
-  if (!live) throw new Error(`seoMetadata: no live snapshot for ${path}`);
-  const image = opts.ogImage || live.openGraphImage || DEFAULT_OG_IMAGE;
+  if (!live && !opts.title) throw new Error(`seoMetadata: no live snapshot for ${path}`);
+
+  const title = opts.title || live?.title || "Hulm Solutions";
+  const description = opts.description || live?.description || "";
+  const image = opts.ogImage || live?.openGraphImage || DEFAULT_OG_IMAGE;
   const indexable = true;
   const followable = true;
+
+  const defaultLocale = path === "/pos-software-ksa/" 
+    ? "en_SA" 
+    : path === "/pos-software-uae/" 
+    ? "en_AE" 
+    : path === "/pos-software-qatar/" 
+    ? "en_QA" 
+    : path === "/pos-software-usa/" 
+    ? "en_US" 
+    : "en_PK";
+  const locale = opts.locale || defaultLocale;
+
+  const languages = opts.languages || (REGIONAL_PATHS.has(path) ? REGIONAL_ALTERNATES : undefined);
+
   return {
-    title: { absolute: live.title },
-    description: live.description,
+    title: { absolute: title },
+    description,
     verification: {
       google: "u11VcMpy0A_fhTFKRCbkFBcZcETYqzydjWxiYT4BAXQ",
     },
-    alternates: REGIONAL_PATHS.has(path) ? { canonical: path, languages: REGIONAL_ALTERNATES, types: SITE_FEEDS } : { canonical: path, types: SITE_FEEDS },
+    alternates: languages ? { canonical: path, languages, types: SITE_FEEDS } : { canonical: path, types: SITE_FEEDS },
     robots: {
       index: true,
       follow: true,
@@ -68,13 +96,13 @@ export function seoMetadata(route: string, opts: { ogImage?: string; ogAlt?: str
     openGraph: {
       type: opts.type || "website",
       siteName: "Hulm Solutions",
-      locale: "en_PK",
-      title: live.openGraphTitle || live.title,
-      description: live.openGraphDescription || live.description,
+      locale,
+      title: opts.title || live?.openGraphTitle || title,
+      description: opts.description || live?.openGraphDescription || description,
       url: path,
-      images: [{ url: image, alt: opts.ogAlt || live.title }],
+      images: [{ url: image, alt: opts.ogAlt || title }],
     },
-    twitter: { card: "summary_large_image", title: live.title, description: live.description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

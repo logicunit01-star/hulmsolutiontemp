@@ -26,6 +26,7 @@ export const caseStudyByRoute: Record<string, string> = {
   "/customer-management/": "pos-system-for-retail-the-laptop-store",
   "/fbr-integrated-pos-pakistan/": "pos-system-for-retail-the-laptop-store",
   "/pos-software-qatar/": "cupcake-queen-bakery-pos-qatar",
+  "/pos-software-ksa/": "cupcake-queen-bakery-pos-qatar",
 };
 
 export function CaseStudyCard({ route }: { route: string }) {

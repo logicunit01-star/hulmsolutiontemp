@@ -1350,10 +1350,10 @@ export default function KarachiPosPage() {
                 </div>
 
                 {/* Lazy-Loaded Google Map Embed */}
-                <div className="relative aspect-[16/9] w-full bg-zinc-200 border-b border-[#E4E2DA]">
+                <div className="relative h-[250px] sm:h-[270px] w-full bg-zinc-200 border-b border-[#E4E2DA]">
                   <iframe
                     title="Hulm Solutions Karachi Office Map"
-                    src="https://maps.google.com/maps?q=Block+14+Gulistan-e-Johar+Karachi&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    src="https://maps.google.com/maps?q=C-27%2C%20Block%2014%2C%20Gulistan-e-Johar%2C%20Karachi%2C%2075290%2C%20Pakistan&t=&z=15&ie=UTF8&iwloc=&output=embed"
                     width="100%"
                     height="100%"
                     loading="lazy"

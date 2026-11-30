@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
+export { HeroGif } from "./hero-gif";
+
 interface HeroVideoProps {
   src?: string;
   mobileSrc?: string;

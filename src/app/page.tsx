@@ -31,7 +31,7 @@ import { PosFeaturesSection } from "@/components/home/PosFeaturesSection";
 import { ReplaceManualSection } from "@/components/home/ReplaceManualSection";
 import { TrustedBy } from "@/components/home/trusted-by";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
-import { HeroVideo } from "@/components/home/hero-video";
+import { HeroGif } from "@/components/home/hero-gif";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -171,10 +171,10 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 2. Unified Showcase Video */}
+          {/* 2. Unified Showcase GIF */}
           <div className="relative w-full mx-auto my-2 lg:my-0 lg:col-span-7 flex items-center justify-center">
-            <div className="relative w-full aspect-[1400/1060] overflow-hidden rounded-xl sm:rounded-2xl border border-transparent bg-transparent p-0 shadow-none flex items-center justify-center">
-              <HeroVideo />
+            <div className="relative w-full aspect-square max-w-[580px] lg:max-w-[620px] overflow-hidden rounded-xl sm:rounded-2xl border border-transparent bg-transparent p-0 shadow-none flex items-center justify-center">
+              <HeroGif />
             </div>
           </div>
 

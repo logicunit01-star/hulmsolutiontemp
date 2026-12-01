@@ -44,14 +44,14 @@ export default function InsightsPage() {
         <Container>
           <div className="lift group relative overflow-hidden rounded-3xl border border-[#E4E2DA] shadow-xs hover:border-[#167c70] transition-all duration-300">
             <div className="grid lg:grid-cols-2">
-              <div className="relative h-64 lg:h-auto min-h-[300px] overflow-hidden">
+              <div className="relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden bg-[#FAF9F5]">
                 <Image 
                   src={featuredInsight.imageUrl} 
                   alt={featuredInsight.title}
                   fill
                   loading="lazy"
                   sizes="(min-width: 1024px) 50vw, calc(100vw - 32px)"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="object-contain p-3 sm:p-5 group-hover:scale-[1.02] transition-transform duration-700"
                 />
               </div>
               <div className="p-8 lg:p-12 flex flex-col justify-center bg-white">

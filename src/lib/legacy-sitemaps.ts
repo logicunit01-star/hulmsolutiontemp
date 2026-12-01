@@ -21,6 +21,7 @@ export const newSitePaths = [
   "/blog/cash-drawer-management-start-end-day/",
   "/blog/track-cash-card-bank-transfer-payments/",
   "/blog/forget-to-update-stock/",
+  "/blog/one-branch-profitable-another-losing-branch-performance/",
 ];
 
 // Non-blog pages were rebuilt with the new site; blog posts keep their original modified date.

@@ -1048,6 +1048,392 @@ export function BlogCalculatorEnhancer() {
 
       updateStockQuiz();
     }
+
+    // =========================================================================
+    // 11. Multi-Branch Performance Scorecard & Profit Calculator (Up to 5 Branches)
+    // =========================================================================
+    const bscWidget = document.querySelector<HTMLElement>(".branch-scorecard-calculator-widget");
+    if (bscWidget && bscWidget.dataset.bscEnhanced !== "true") {
+      bscWidget.dataset.bscEnhanced = "true";
+
+      type BranchRow = {
+        name: string;
+        sales: number;
+        transactions: number;
+        grossProfit: number;
+        expenses: number;
+        stockValue: number;
+        target: number;
+      };
+
+      const defaultBranches = (): BranchRow[] => [
+        { name: "Branch A (Main)", sales: 3000000, transactions: 2500, grossProfit: 900000, expenses: 400000, stockValue: 1200000, target: 2800000 },
+        { name: "Branch B (Second)", sales: 3000000, transactions: 1800, grossProfit: 600000, expenses: 700000, stockValue: 2000000, target: 3200000 },
+      ];
+
+      let branches: BranchRow[] = defaultBranches();
+
+      const cardsContainer = bscWidget.querySelector<HTMLElement>("#bsc-branches-container");
+      const resultsGrid = bscWidget.querySelector<HTMLElement>("#bsc-results-grid");
+      const summaryPanel = bscWidget.querySelector<HTMLElement>("#bsc-summary-panel");
+      const countBadge = bscWidget.querySelector<HTMLElement>("#bsc-branch-count-badge");
+      const totalSalesEl = bscWidget.querySelector<HTMLElement>("#bsc-total-sales");
+      const totalGpEl = bscWidget.querySelector<HTMLElement>("#bsc-total-gp");
+      const totalExpEl = bscWidget.querySelector<HTMLElement>("#bsc-total-exp");
+      const totalNetEl = bscWidget.querySelector<HTMLElement>("#bsc-total-net");
+      const verdictBox = bscWidget.querySelector<HTMLElement>("#bsc-verdict-box");
+
+      const btnAdd = bscWidget.querySelector<HTMLButtonElement>("#bsc-add-branch");
+      const btnCompare = bscWidget.querySelector<HTMLButtonElement>("#bsc-compare-btn");
+      const btnReset = bscWidget.querySelector<HTMLButtonElement>("#bsc-reset-btn");
+
+      const esc = (s: string) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const fmtRs = (n: number) => {
+        const rounded = Math.round(n);
+        const sign = rounded < 0 ? "-" : "";
+        return `${sign}Rs. ${Math.abs(rounded).toLocaleString()}`;
+      };
+      const fmtSignedRs = (n: number) => {
+        const rounded = Math.round(n);
+        if (rounded > 0) return `+Rs. ${rounded.toLocaleString()}`;
+        if (rounded < 0) return `-Rs. ${Math.abs(rounded).toLocaleString()}`;
+        return "Rs. 0";
+      };
+
+      function calculateAndRenderSummary() {
+        let totalSales = 0;
+        let totalGp = 0;
+        let totalExp = 0;
+
+        const computed = branches.map((b, idx) => {
+          const sales = Math.max(0, b.sales || 0);
+          const tx = Math.max(0, b.transactions || 0);
+          const gp = Math.max(0, b.grossProfit || 0);
+          const exp = Math.max(0, b.expenses || 0);
+          const stock = Math.max(0, b.stockValue || 0);
+          const target = Math.max(0, b.target || 0);
+
+          const atv = tx > 0 ? sales / tx : 0;
+          const marginPct = sales > 0 ? (gp / sales) * 100 : 0;
+          const estOpProfit = gp - exp;
+          const targetPct = target > 0 ? (sales / target) * 100 : 0;
+          const stockMonths = sales > 0 ? stock / sales : 0;
+
+          totalSales += sales;
+          totalGp += gp;
+          totalExp += exp;
+
+          return {
+            idx,
+            name: b.name.trim() || `Branch ${idx + 1}`,
+            sales,
+            tx,
+            gp,
+            exp,
+            stock,
+            target,
+            atv,
+            marginPct,
+            estOpProfit,
+            targetPct,
+            stockMonths,
+          };
+        });
+
+        const totalNet = totalGp - totalExp;
+
+        if (countBadge) countBadge.textContent = `${branches.length} Branch${branches.length > 1 ? "es" : ""} Active`;
+        if (totalSalesEl) totalSalesEl.textContent = fmtRs(totalSales);
+        if (totalGpEl) totalGpEl.textContent = fmtRs(totalGp);
+        if (totalExpEl) totalExpEl.textContent = fmtRs(totalExp);
+        if (totalNetEl) {
+          totalNetEl.textContent = fmtSignedRs(totalNet);
+          totalNetEl.className = `block text-base sm:text-lg font-extrabold mt-1 font-mono ${
+            totalNet >= 0 ? "text-[#7AE582]" : "text-rose-400"
+          }`;
+        }
+
+        if (resultsGrid) {
+          resultsGrid.innerHTML = computed
+            .map((c) => {
+              const profitable = c.estOpProfit >= 0;
+              const statusBadge = profitable
+                ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Estimated Profit</span>`
+                : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Estimated Loss</span>`;
+              const borderClass = profitable ? "border-emerald-200 bg-emerald-50/30" : "border-rose-300 bg-rose-50/40";
+              const profitColor = profitable ? "text-emerald-700" : "text-rose-700";
+
+              return `
+                <div class="p-4 rounded-xl border ${borderClass}">
+                  <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#E4E2DA]">
+                    <span class="font-bold text-sm text-[#0F2A26] truncate">${esc(c.name)}</span>
+                    ${statusBadge}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-lg bg-white border border-[#E4E2DA]">
+                      <span class="block text-[10px] uppercase font-bold text-zinc-500">Avg. Transaction</span>
+                      <span class="block font-mono font-bold text-sm text-[#0F2A26] mt-0.5">${fmtRs(c.atv)}</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-[#E4E2DA]">
+                      <span class="block text-[10px] uppercase font-bold text-zinc-500">Gross Margin</span>
+                      <span class="block font-mono font-bold text-sm text-[#167c70] mt-0.5">${c.marginPct.toFixed(1)}%</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-[#E4E2DA]">
+                      <span class="block text-[10px] uppercase font-bold text-zinc-500">Target Achievement</span>
+                      <span class="block font-mono font-bold text-sm text-[#0F2A26] mt-0.5">${c.target > 0 ? `${c.targetPct.toFixed(1)}%` : "N/A"}</span>
+                    </div>
+                    <div class="p-2.5 rounded-lg bg-white border border-[#E4E2DA]">
+                      <span class="block text-[10px] uppercase font-bold text-zinc-500">Est. Operating Profit</span>
+                      <span class="block font-mono font-extrabold text-sm ${profitColor} mt-0.5">${fmtSignedRs(c.estOpProfit)}</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        if (verdictBox && computed.length > 0) {
+          const sortedByProfit = [...computed].sort((a, b) => b.estOpProfit - a.estOpProfit);
+          const best = sortedByProfit[0];
+          const worst = sortedByProfit[sortedByProfit.length - 1];
+          const losing = computed.filter((c) => c.estOpProfit < 0);
+          const heavyStock = computed.filter((c) => c.stockMonths >= 0.65 && c.sales > 0);
+
+          let summaryHtml = `<p class="font-bold text-[#0F2A26] m-0 mb-1">Scorecard Comparison Verdict:</p><p class="m-0">`;
+          if (losing.length > 0) {
+            const losingNames = losing.map((l) => `<strong>${esc(l.name)}</strong> (${fmtSignedRs(l.estOpProfit)})`).join(", ");
+            summaryHtml += `Alert: ${losingNames} ${losing.length > 1 ? "are" : "is"} currently running at an estimated operating loss even while generating sales. Meanwhile, <strong>${esc(best.name)}</strong> leads profitability at <strong>${fmtSignedRs(best.estOpProfit)}</strong> (${best.marginPct.toFixed(1)}% gross margin). `;
+          } else if (computed.length >= 2) {
+            summaryHtml += `All ${computed.length} branches show positive estimated operating profit. <strong>${esc(best.name)}</strong> leads at <strong>${fmtSignedRs(best.estOpProfit)}</strong>, while <strong>${esc(worst.name)}</strong> has the lowest profit at <strong>${fmtSignedRs(worst.estOpProfit)}</strong>. `;
+          }
+
+          if (heavyStock.length > 0) {
+            summaryHtml += `Inventory note: <strong>${esc(heavyStock[0].name)}</strong> carries stock valued at ${(heavyStock[0].stockMonths * 100).toFixed(0)}% of monthly sales&mdash;review slow-moving items and branch transfers.`;
+          } else {
+            summaryHtml += `Review discount rates, rent/payroll ratios, and stock movement weekly to protect margins across every branch.`;
+          }
+          summaryHtml += `</p>`;
+          verdictBox.innerHTML = summaryHtml;
+        }
+
+        if (btnAdd) {
+          btnAdd.disabled = branches.length >= 5;
+          btnAdd.classList.toggle("opacity-50", branches.length >= 5);
+          btnAdd.classList.toggle("cursor-not-allowed", branches.length >= 5);
+          btnAdd.textContent = branches.length >= 5 ? "Max 5 Branches" : "+ Add Branch";
+        }
+      }
+
+      function renderBranchInputs() {
+        if (!cardsContainer) return;
+        cardsContainer.innerHTML = branches
+          .map((b, idx) => {
+            const canRemove = branches.length > 2;
+            return `
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-[#E4E2DA] shadow-xs space-y-3" data-branch-card="${idx}">
+                <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E4E2DA]">
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-[#167c70]">Branch ${idx + 1}</span>
+                  ${
+                    canRemove
+                      ? `<button type="button" data-remove-idx="${idx}" class="bsc-remove-btn text-[11px] font-bold text-rose-600 hover:text-rose-800 cursor-pointer">Remove</button>`
+                      : `<span class="text-[11px] font-medium text-zinc-400">Required</span>`
+                  }
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Branch Name</label>
+                  <input type="text" data-idx="${idx}" data-field="name" value="${esc(b.name)}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] text-sm font-semibold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Monthly Sales (Rs.)</label>
+                    <input type="number" min="0" step="1000" data-idx="${idx}" data-field="sales" value="${b.sales}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Transactions (Bills)</label>
+                    <input type="number" min="0" step="1" data-idx="${idx}" data-field="transactions" value="${b.transactions}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Gross Profit (Rs.)</label>
+                    <input type="number" min="0" step="1000" data-idx="${idx}" data-field="grossProfit" value="${b.grossProfit}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Operating Expenses (Rs.)</label>
+                    <input type="number" min="0" step="1000" data-idx="${idx}" data-field="expenses" value="${b.expenses}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Stock Value (Rs.)</label>
+                    <input type="number" min="0" step="1000" data-idx="${idx}" data-field="stockValue" value="${b.stockValue}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1">Sales Target (Rs.)</label>
+                    <input type="number" min="0" step="1000" data-idx="${idx}" data-field="target" value="${b.target}" class="bsc-input w-full px-3 py-2 rounded-xl border border-[#E4E2DA] bg-white text-sm font-mono font-bold text-[#0F2A26] focus:outline-none focus:border-[#167c70]" />
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        cardsContainer.querySelectorAll<HTMLInputElement>(".bsc-input").forEach((input) => {
+          input.addEventListener("input", () => {
+            const idx = parseInt(input.dataset.idx || "0", 10);
+            const field = input.dataset.field as keyof BranchRow;
+            if (!branches[idx] || !field) return;
+            if (field === "name") {
+              branches[idx].name = input.value;
+            } else {
+              branches[idx][field] = Math.max(0, parseFloat(input.value || "0") || 0);
+            }
+            calculateAndRenderSummary();
+          });
+        });
+
+        cardsContainer.querySelectorAll<HTMLButtonElement>(".bsc-remove-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.removeIdx || "-1", 10);
+            if (idx >= 0 && branches.length > 2) {
+              branches.splice(idx, 1);
+              renderBranchInputs();
+              calculateAndRenderSummary();
+            }
+          });
+        });
+      }
+
+      btnAdd?.addEventListener("click", () => {
+        if (branches.length >= 5) return;
+        const labels = ["Branch C", "Branch D", "Branch E"];
+        const name = labels[branches.length - 2] || `Branch ${branches.length + 1}`;
+        branches.push({
+          name,
+          sales: 1800000,
+          transactions: 1400,
+          grossProfit: 480000,
+          expenses: 360000,
+          stockValue: 950000,
+          target: 2000000,
+        });
+        renderBranchInputs();
+        calculateAndRenderSummary();
+      });
+
+      btnCompare?.addEventListener("click", () => {
+        calculateAndRenderSummary();
+        summaryPanel?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      btnReset?.addEventListener("click", () => {
+        branches = defaultBranches();
+        renderBranchInputs();
+        calculateAndRenderSummary();
+      });
+
+      renderBranchInputs();
+      calculateAndRenderSummary();
+    }
+
+    // =========================================================================
+    // 12. Branch Profit Leak Diagnostic & Monthly Audit Tool
+    // =========================================================================
+    const bdiagWidget = document.querySelector<HTMLElement>(".branch-profit-leak-diagnostic-widget");
+    if (bdiagWidget && bdiagWidget.dataset.bdiagEnhanced !== "true") {
+      bdiagWidget.dataset.bdiagEnhanced = "true";
+
+      let activeSymptom = "margin";
+      const symptomBtns = Array.from(bdiagWidget.querySelectorAll<HTMLButtonElement>(".bdiag-symptom-btn"));
+      const checkboxes = Array.from(bdiagWidget.querySelectorAll<HTMLInputElement>(".bdiag-check"));
+      const healthBadge = bdiagWidget.querySelector<HTMLElement>("#bdiag-health-badge");
+      const severityPill = bdiagWidget.querySelector<HTMLElement>("#bdiag-severity-pill");
+      const diagTitle = bdiagWidget.querySelector<HTMLElement>("#bdiag-diagnosis-title");
+      const diagDesc = bdiagWidget.querySelector<HTMLElement>("#bdiag-diagnosis-desc");
+      const actionList = bdiagWidget.querySelector<HTMLElement>("#bdiag-action-list");
+
+      const symptomData: Record<string, { title: string; desc: string; actions: string[] }> = {
+        margin: {
+          title: "Diagnosis: Margin Compression or Expense Overload",
+          desc: "Strong top-line revenue with weak profit almost always points to uncontrolled cashier discounting, higher local purchase costs, or fixed rent and payroll outgrowing gross profit.",
+          actions: [
+            "Audit discount rate % by cashier and enforce POS discount caps.",
+            "Compare gross margin % and product mix against your top-performing branch.",
+            "Review branch rent, utilities, and shift staffing vs. hourly sales volume.",
+          ],
+        },
+        traffic: {
+          title: "Diagnosis: Customer Traffic or Availability Gap",
+          desc: "When gross margin stays healthy while revenue shrinks, the branch is protecting prices well but losing repeat visits or failing to keep high-demand SKUs in stock.",
+          actions: [
+            "Check weekly transaction counts and ATV trends over the last 8 weeks.",
+            "Verify top-20 bestsellers are never hitting zero stock at this location.",
+            "Run targeted local promotions and review storefront visibility.",
+          ],
+        },
+        overstock: {
+          title: "Diagnosis: Deadstock & Working Capital Trap",
+          desc: "Rising inventory value paired with flat sales indicates over-purchasing slow SKUs while fast-moving items still run out due to missing cross-branch visibility.",
+          actions: [
+            "Run a slow-moving stock report to freeze reorders on idle products.",
+            "Transfer surplus stock to higher-demand branches before buying more.",
+            "Calculate inventory turnover (COGS ÷ Average Inventory) per location.",
+          ],
+        },
+        reporting: {
+          title: "Diagnosis: Disconnected Reporting & Reconciliation Gap",
+          desc: "Separate spreadsheets, delayed WhatsApp updates, and unrecorded transfers make it impossible to trust branch profit or catch shrinkage early.",
+          actions: [
+            "Standardize all branches onto one cloud POS with unified product SKUs.",
+            "Enforce daily cash & card payment reconciliation at shift close.",
+            "Log every inter-branch stock transfer and return inside the POS.",
+          ],
+        },
+      };
+
+      function updateDiagnostic() {
+        const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+        const pct = Math.round((checkedCount / Math.max(1, checkboxes.length)) * 100);
+        if (healthBadge) healthBadge.textContent = `Health Score: ${pct}%`;
+
+        if (severityPill) {
+          if (pct >= 78) {
+            severityPill.textContent = "Healthy Control Discipline";
+            severityPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-200 mb-3";
+          } else if (pct >= 45) {
+            severityPill.textContent = "Moderate Profit-Leak Risk";
+            severityPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200 mb-3";
+          } else {
+            severityPill.textContent = "High Profit-Leak Risk";
+            severityPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-900 border border-rose-200 mb-3";
+          }
+        }
+
+        const data = symptomData[activeSymptom] || symptomData.margin;
+        if (diagTitle) diagTitle.textContent = data.title;
+        if (diagDesc) diagDesc.textContent = data.desc;
+        if (actionList) {
+          actionList.innerHTML = data.actions.map((a) => `<li>${a}</li>`).join("");
+        }
+      }
+
+      symptomBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSymptom = btn.dataset.symptom || "margin";
+          symptomBtns.forEach((s) => {
+            if (s === btn) {
+              s.className = "bdiag-symptom-btn p-3.5 rounded-xl border-2 border-[#167c70] bg-[#167c70]/10 text-left text-xs sm:text-sm font-bold text-[#0F2A26] cursor-pointer transition-all";
+            } else {
+              s.className = "bdiag-symptom-btn p-3.5 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] text-left text-xs sm:text-sm font-bold text-zinc-700 cursor-pointer transition-all";
+            }
+          });
+          updateDiagnostic();
+        });
+      });
+
+      checkboxes.forEach((cb) => cb.addEventListener("change", updateDiagnostic));
+      updateDiagnostic();
+    }
   }, []);
 
   return null;

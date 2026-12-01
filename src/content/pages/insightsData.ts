@@ -14,6 +14,19 @@ export type Insight = {
 
 export const insightsData: Insight[] = [
   {
+    id: "one-branch-profitable-another-losing-branch-performance",
+    title: "One Branch Is Making Money, but Is Your Second Branch Losing It?",
+    slug: "one-branch-profitable-another-losing-branch-performance",
+    excerpt: "One branch may be profitable while another loses money. Learn to compare branch sales, inventory, expenses and performance using multi-branch POS reporting.",
+    category: "Multi-Branch Operations",
+    date: "2026-12-01",
+    readTime: "10 min read",
+    author: "Aamir Khan",
+    authorSlug: "aamir-khan",
+    imageUrl: "/images/uploads/2026/12/one-branch-profitable-another-losing-hero.webp",
+    content: ""
+  },
+  {
     id: "forget-to-update-stock",
     title: "Your Staff Sell Products but Forget to Update Stock. How Do You Stop Inventory Confusion?",
     slug: "forget-to-update-stock",

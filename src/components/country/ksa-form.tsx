@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { submitLead } from "@/lib/submit-lead";
 import { decorateSignupUrl, track } from "@/lib/track";
@@ -23,14 +22,12 @@ const SAUDI_COUNTRY = COUNTRY_CODES.find((c) => c.iso === "SA") || {
 
 export function KsaForm({
   formHeading = "Start selling with Hulm POS in Saudi Arabia today",
-  formSubheading = "Join businesses that run sales, stock and reports on one cloud POS. 14 days free. No credit card.",
+  formSubheading = "14 days free. No credit card. Setup help on WhatsApp, 9 AM to 6 PM Riyadh time.",
 }: KsaFormProps) {
   const [formData, setFormData] = useState({
     name: "",
-    businessName: "",
     phone: "",
-    email: "",
-    industry: "",
+    industry: "Retail and supermarket",
   });
 
   const [countryIso, setCountryIso] = useState(SAUDI_COUNTRY.iso);
@@ -50,9 +47,7 @@ export function KsaForm({
       {
         source: "final_cta",
         name: formData.name,
-        businessName: formData.businessName,
         phone: finalPhone,
-        email: formData.email,
         industry: formData.industry,
         company_website: honeypot,
       },
@@ -64,20 +59,26 @@ export function KsaForm({
     const signupUrl = "https://app.hulmsolutions.com/Register";
     window.location.href = decorateSignupUrl(signupUrl, {
       name: formData.name,
-      business: formData.businessName,
       phone: finalPhone,
-      email: formData.email,
       industry: formData.industry,
     });
   };
 
   return (
-    <div className="bg-white rounded-2xl sm:rounded-[28px] p-6 sm:p-8 lg:p-9 shadow-[0_20px_60px_rgba(0,0,0,0.18)] border border-white/20">
-      <div className="mb-6">
-        <h3 className="text-xl sm:text-2xl font-bold text-[#0F2A26] tracking-tight">
+    <div className="bg-white">
+      <div className="mb-5">
+        <div className="flex items-center justify-between gap-4 mb-1.5">
+          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#154233]">
+            FREE TRIAL
+          </span>
+          <span lang="ar" dir="rtl" className="text-xs font-semibold text-[#8C6B1D]">
+            ابدأ تجربتك المجانية
+          </span>
+        </div>
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0F2A26] tracking-tight leading-snug">
           {formHeading}
-        </h3>
-        <p className="text-sm text-zinc-600 mt-1.5 font-normal leading-relaxed">
+        </h2>
+        <p className="text-xs sm:text-sm text-zinc-600 mt-1.5 font-normal leading-relaxed">
           {formSubheading}
         </p>
       </div>
@@ -96,101 +97,69 @@ export function KsaForm({
           />
         </div>
 
-        {/* 1. Name & 2. Business Name */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label htmlFor="ksa-name" className="block text-xs font-semibold text-zinc-700 mb-1.5">
-              Your Name <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              id="ksa-name"
-              placeholder="e.g. Fahad Al-Otaibi"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full h-12 px-3.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#167c70] focus:ring-3 focus:ring-[#167c70]/15 outline-none transition-all"
-            />
-          </div>
-          <div>
-            <label htmlFor="ksa-business" className="block text-xs font-semibold text-zinc-700 mb-1.5">
-              Business Name <span className="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              id="ksa-business"
-              placeholder="e.g. Al-Riyadh Retail & Cafe"
-              value={formData.businessName}
-              onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-              className="w-full h-12 px-3.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#167c70] focus:ring-3 focus:ring-[#167c70]/15 outline-none transition-all"
-            />
-          </div>
-        </div>
-
-        {/* 3. WhatsApp Number & Email (Optional) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label htmlFor="ksa-phone" className="block text-xs font-semibold text-zinc-700 mb-1.5">
-              WhatsApp Number <span className="text-rose-500">*</span>
-            </label>
-            <div className="flex h-12 w-full rounded-xl bg-zinc-50 border border-zinc-200 focus-within:bg-white focus-within:border-[#167c70] focus-within:ring-3 focus-within:ring-[#167c70]/15 transition-all overflow-hidden">
-              <div className="relative flex items-center shrink-0 border-r border-zinc-200 bg-zinc-100/60 hover:bg-zinc-200/60 transition-colors px-3 cursor-pointer">
-                <span className="text-xs sm:text-sm font-medium text-zinc-900 flex items-center gap-1.5 pointer-events-none select-none">
-                  <span className="text-base leading-none">{selectedCountry.flag}</span>
-                  <span className="font-semibold">{selectedCountry.dial_code}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
-                </span>
-                <select
-                  aria-label="Country Code"
-                  value={countryIso}
-                  onChange={(e) => setCountryIso(e.target.value)}
-                  className="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-sm"
-                >
-                  <option value="SA">🇸🇦 +966 — Saudi Arabia</option>
-                  <option value="AE">🇦🇪 +971 — United Arab Emirates</option>
-                  <option value="QA">🇶🇦 +974 — Qatar</option>
-                  <option value="KW">🇰🇼 +965 — Kuwait</option>
-                  <option value="BH">🇧🇭 +973 — Bahrain</option>
-                  <option value="OM">🇴🇲 +968 — Oman</option>
-                  {COUNTRY_CODES.filter((c) => !["SA", "AE", "QA", "KW", "BH", "OM"].includes(c.iso)).map((c) => (
-                    <option key={c.iso} value={c.iso}>
-                      {c.flag} {c.dial_code} — {c.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <input
-                type="tel"
-                required
-                id="ksa-phone"
-                placeholder={selectedCountry.placeholder}
-                value={formData.phone}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="h-full w-full px-3.5 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="ksa-email" className="block text-xs font-semibold text-zinc-700 mb-1.5">
-              Email Address <span className="text-zinc-400 font-normal">(Optional)</span>
-            </label>
-            <input
-              type="email"
-              id="ksa-email"
-              placeholder="name@business.sa"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full h-12 px-3.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:border-[#167c70] focus:ring-3 focus:ring-[#167c70]/15 outline-none transition-all"
-            />
-          </div>
-        </div>
-
-        {/* 4. Industry */}
+        {/* 1. Full name */}
         <div>
-          <label htmlFor="ksa-industry" className="block text-xs font-semibold text-zinc-700 mb-1.5">
-            Industry <span className="text-rose-500">*</span>
+          <label htmlFor="ksa-name" className="block text-xs font-semibold text-zinc-800 mb-1.5">
+            Full name
+          </label>
+          <input
+            type="text"
+            required
+            id="ksa-name"
+            placeholder="Your name"
+            value={formData.name}
+            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+            className="w-full h-11 px-3.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-900 placeholder:text-zinc-400 focus:border-[#154233] focus:ring-2 focus:ring-[#154233]/15 outline-none transition-all"
+          />
+        </div>
+
+        {/* 2. WhatsApp number */}
+        <div>
+          <label htmlFor="ksa-phone" className="block text-xs font-semibold text-zinc-800 mb-1.5">
+            WhatsApp number
+          </label>
+          <div className="flex h-11 w-full rounded-lg bg-white border border-zinc-300 focus-within:border-[#154233] focus-within:ring-2 focus-within:ring-[#154233]/15 transition-all overflow-hidden">
+            <div className="relative flex items-center shrink-0 border-r border-zinc-200 bg-zinc-50 hover:bg-zinc-100 transition-colors px-3 cursor-pointer">
+              <span className="text-xs sm:text-sm font-medium text-zinc-900 flex items-center gap-1.5 pointer-events-none select-none">
+                <span className="text-base leading-none">{selectedCountry.flag}</span>
+                <span className="font-semibold">{selectedCountry.dial_code}</span>
+                <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+              </span>
+              <select
+                aria-label="Country Code"
+                value={countryIso}
+                onChange={(e) => setCountryIso(e.target.value)}
+                className="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-sm"
+              >
+                <option value="SA">🇸🇦 +966 — Saudi Arabia</option>
+                <option value="AE">🇦🇪 +971 — United Arab Emirates</option>
+                <option value="QA">🇶🇦 +974 — Qatar</option>
+                <option value="KW">🇰🇼 +965 — Kuwait</option>
+                <option value="BH">🇧🇭 +973 — Bahrain</option>
+                <option value="OM">🇴🇲 +968 — Oman</option>
+                {COUNTRY_CODES.filter((c) => !["SA", "AE", "QA", "KW", "BH", "OM"].includes(c.iso)).map((c) => (
+                  <option key={c.iso} value={c.iso}>
+                    {c.flag} {c.dial_code} — {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <input
+              type="tel"
+              required
+              id="ksa-phone"
+              placeholder="+966 5X XXX XXXX"
+              value={formData.phone}
+              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+              className="h-full w-full px-3.5 bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 outline-none"
+            />
+          </div>
+        </div>
+
+        {/* 3. Business type */}
+        <div>
+          <label htmlFor="ksa-industry" className="block text-xs font-semibold text-zinc-800 mb-1.5">
+            Business type
           </label>
           <div className="relative">
             <select
@@ -198,54 +167,31 @@ export function KsaForm({
               required
               value={formData.industry}
               onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-              className="w-full h-12 px-3.5 rounded-xl bg-zinc-50 border border-zinc-200 text-sm text-zinc-900 focus:bg-white focus:border-[#167c70] focus:ring-3 focus:ring-[#167c70]/15 outline-none transition-all appearance-none pr-10 cursor-pointer"
+              className="w-full h-11 px-3.5 rounded-lg bg-white border border-zinc-300 text-sm text-zinc-900 focus:border-[#154233] focus:ring-2 focus:ring-[#154233]/15 outline-none transition-all appearance-none pr-10 cursor-pointer"
             >
-              <option value="">Select your business type</option>
-              <option value="retail">Retail Store & Supermarket</option>
-              <option value="restaurant">Restaurant / Cafe</option>
-              <option value="pharmacy">Pharmacy Store</option>
-              <option value="bakery">Bakery & Sweets</option>
-              <option value="clothing">Clothing & Abaya Store</option>
-              <option value="salon">Salon & Spa</option>
-              <option value="jewelry">Jewellery & Gold Shop</option>
-              <option value="electric">Electric & Electronics</option>
-              <option value="furniture">Furniture & Home Decor</option>
-              <option value="other">Other Business</option>
+              <option value="Retail and supermarket">Retail and supermarket</option>
+              <option value="Restaurants and cafes">Restaurants and cafes</option>
+              <option value="Pharmacies">Pharmacies</option>
+              <option value="Jewellery and gold shops">Jewellery and gold shops</option>
+              <option value="Clothing and abaya stores">Clothing and abaya stores</option>
+              <option value="Salons and spas">Salons and spas</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Other business">Other business</option>
             </select>
             <ChevronDown className="w-4 h-4 text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           </div>
         </div>
 
         {/* Submit Button */}
-        <div className="pt-2">
+        <div className="pt-1">
           <Button
             type="submit"
             disabled={sending}
-            className="w-full h-12 sm:h-13 rounded-xl bg-[#167c70] hover:bg-[#125f57] text-white text-base font-semibold shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer"
+            className="w-full h-11 rounded-lg bg-[#C8A138] hover:bg-[#b8922f] text-[#0F2A26] text-sm font-bold shadow-xs transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>{sending ? "Setting up your trial…" : "Create My Free Account"}</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>{sending ? "Setting up your trial…" : "Create my free account"}</span>
           </Button>
         </div>
-
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-zinc-500 font-medium">
-          <span>🔒 14-day free trial</span>
-          <span>•</span>
-          <span>No credit card needed</span>
-          <span>•</span>
-          <span>WhatsApp setup help</span>
-        </div>
-
-        <p className="text-center text-[11px] text-zinc-400 pt-1">
-          Support hours: 9:00 AM – 6:00 PM (Riyadh Time, AST) &bull;{" "}
-          <Link href="/terms-and-conditions/" className="underline hover:text-[#167c70]">
-            Terms
-          </Link>{" "}
-          &bull;{" "}
-          <Link href="/privacy-policy/" className="underline hover:text-[#167c70]">
-            Privacy Policy
-          </Link>
-        </p>
       </form>
     </div>
   );

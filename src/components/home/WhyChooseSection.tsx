@@ -12,6 +12,7 @@ const proofPoints = [
   "Free data import from Excel",
   "Use it in multiple locations",
   "Run in any modern browser and on mobile",
+  "Offline billing with auto cloud-sync",
   "FBR-Integrated Invoicing",
   "Encrypted connection (HTTPS)",
   supportFeatureLabel,

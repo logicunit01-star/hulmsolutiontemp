@@ -21,6 +21,10 @@ const benefits = [
     rest: " and price lists",
   },
   {
+    bold: "Offline billing with auto cloud-sync",
+    rest: ", so sales continue without internet",
+  },
+  {
     bold: "Reports",
     rest: " including product profit, sales vs purchase and cash in vs cash out",
   },

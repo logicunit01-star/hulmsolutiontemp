@@ -3,44 +3,22 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  BarChart3,
-  Boxes,
   Building2,
-  Check,
   CheckCircle2,
   Clock,
-  Coins,
-  Cpu,
-  CreditCard,
-  Download,
-  ExternalLink,
-  FileSpreadsheet,
-  HelpCircle,
-  Laptop,
-  Layers,
   Mail,
   MapPin,
-  Monitor,
-  Package,
-  PackageCheck,
   Phone,
-  Receipt,
-  ReceiptText,
-  RotateCcw,
-  ShieldAlert,
-  ShieldCheck,
-  ShoppingBag,
-  ShoppingCart,
-  Sparkles,
-  Store,
-  Tag,
-  TrendingUp,
-  UserCheck,
-  Users,
-  Utensils,
-  Zap,
+  Play,
 } from "lucide-react";
 
+import { DashboardTabs } from "@/components/home/DashboardTabs";
+import {
+  KarachiCaseStudiesCarousel,
+  type KarachiCaseStudyItem,
+} from "@/components/local/karachi/karachi-case-studies-carousel";
+import { KarachiDemoForm } from "@/components/local/karachi/karachi-demo-form";
+import { KarachiPageTracker } from "@/components/local/karachi/karachi-page-tracker";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { FaqDetails, type FaqDetailsItem } from "@/components/seo/faq-details";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -48,21 +26,14 @@ import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
-import { KarachiDemoForm } from "@/components/local/karachi/karachi-demo-form";
-import { ProductWorkflowInteractive } from "@/components/local/karachi/product-workflow-interactive";
-import { DashboardGraphsInteractive } from "@/components/local/karachi/dashboard-graphs-interactive";
-import { KarachiFeaturesCarousel } from "@/components/local/karachi/karachi-features-carousel";
-import { KarachiIndustriesCarousel } from "@/components/local/karachi/karachi-industries-carousel";
-import { MigrationRoadmapCard } from "@/components/local/karachi/migration-roadmap-card";
-import { BranchComparisonCard } from "@/components/local/karachi/branch-comparison-card";
-import { KarachiPageTracker } from "@/components/local/karachi/karachi-page-tracker";
 import { contactInfo, whatsappUrl } from "@/lib/contact-info";
 import { SITE_FEEDS, SITE_URL } from "@/lib/seo/page-seo";
+import { homeContent } from "@content/pages/home";
 
 export const metadata: Metadata = {
   title: { absolute: "POS Software in Karachi from PKR 2,500/mo | Hulm POS" },
   description:
-    "Cloud POS system in Karachi for retail, restaurants and pharmacies: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card. WhatsApp support.",
+    "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
   alternates: {
     canonical: "/pos-software-karachi/",
     types: SITE_FEEDS,
@@ -84,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
     title: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
     description:
-      "Cloud POS system in Karachi for retail, restaurants and pharmacies: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card. WhatsApp support.",
+      "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
     url: "/pos-software-karachi/",
     images: [
       {
@@ -97,81 +68,209 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
     description:
-      "Cloud POS system in Karachi for retail, restaurants and pharmacies: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card. WhatsApp support.",
+      "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
     images: ["/images/product/pos-checkout-screen.webp"],
   },
 };
 
-const LAST_UPDATED_DATE = "November 20, 2026";
-const LAST_UPDATED_ISO = "2026-11-20";
+const karachiCaseStudies: readonly KarachiCaseStudyItem[] = [
+  {
+    title: "Farhan Caterers, Karachi",
+    industry: "Catering & Hospitality",
+    metric: "3x Event Capacity",
+    summary:
+      "Moved from a diary and spreadsheets to Hulm POS for advance event bookings, guest-count ingredient costing, and tax-compliant billing.",
+    href: "/pos-case-studies/farhan-caterers-pos-karachi/",
+  },
+  {
+    title: "Metro Fresh Mart, Karachi",
+    industry: "Supermarket & Grocery",
+    metric: "25s Checkout",
+    summary:
+      "4-lane Gulshan-e-Iqbal supermarket connected digital weight scales, eliminated shift cash shortages, and cut queue time from 3+ minutes to 25 seconds.",
+    href: "/pos-case-studies/metro-fresh-mart-pos-karachi/",
+  },
+  {
+    title: "Apex Cellular Hub, Karachi",
+    industry: "Mobile & Repair",
+    metric: "IMEI Tracking",
+    summary:
+      "Replaced paper repair tags in Star City Mall, Saddar with dual-SIM IMEI serial tracking, technician job tickets, and FBR e-invoicing.",
+    href: "/pos-case-studies/apex-cellular-hub-pos-karachi/",
+  },
+  {
+    title: "Al-Zahra Jewellers, Karachi",
+    industry: "Gold & Jewellery",
+    metric: "FBR Tier-1 Ready",
+    summary:
+      "Automated dynamic daily bullion pricing, net-gold wastage formulas, and mandatory FBR digital tax invoicing on Tariq Road.",
+    href: "/pos-case-studies/al-zahra-jewellers-pos-karachi/",
+  },
+  {
+    title: "The Laptop Store, Karachi",
+    industry: "Computer Retail",
+    metric: "40% Faster Checkout",
+    summary:
+      "Replaced manual stock sheets across 1,200+ SKUs, sped up weekend billing by 40%, and reclaimed 2 days a month from manual FBR tax prep.",
+    href: "/pos-case-studies/pos-system-for-retail-the-laptop-store/",
+  },
+  {
+    title: "Real Tech System, Karachi",
+    industry: "IT & Hardware Retail",
+    metric: "< 1 Min Lookup",
+    summary:
+      "Linked digital receipts to customer records for instant warranty verification, cut accessory stockouts by 35%, and automated FBR reporting.",
+    href: "/pos-case-studies/pos-system-for-real-tech-store/",
+  },
+  {
+    title: "Elate CC Pvt Ltd, Karachi",
+    industry: "Medical Equipment",
+    metric: "99.4% On-Time Orders",
+    summary:
+      "Tracked batch numbers and expiry dates across thousands of medical SKUs with unified hospital order fulfillment and automated FBR invoicing.",
+    href: "/pos-case-studies/implementing-pos-systems-for-medical-euquipment-industry/",
+  },
+];
+
+const LAST_UPDATED_DATE = "December 2, 2026";
+const LAST_UPDATED_ISO = "2026-12-02";
+
+const heroTrustItems = [
+  "No card needed",
+  "Urdu WhatsApp support",
+  "Karachi team",
+  "We import your Excel list",
+] as const;
+
+const coreFeatures = [
+  {
+    title: "Billing",
+    desc: "Barcode scan, cash or card, 80mm and 58mm thermal receipts, plus Offline billing with auto cloud-sync.",
+  },
+  {
+    title: "Inventory",
+    desc: "Live stock, low-stock alerts, purchase orders and supplier records.",
+  },
+  {
+    title: "Udhaar Khata",
+    desc: "Sell on credit at the counter. The balance prints on the receipt.",
+  },
+  {
+    title: "Reports",
+    desc: "Daily sales, top products and margins, from your phone or laptop.",
+  },
+  {
+    title: "Staff control",
+    desc: "Cashier roles, hidden cost prices, discount limits and shift totals.",
+  },
+  {
+    title: "Multi-branch",
+    desc: "One catalogue, stock transfers and branch-wise reports.",
+  },
+] as const;
+
+const businessTypes = [
+  {
+    title: "Retail and supermarkets",
+    desc: "Barcodes, scales, cash drawer reconciliation",
+    href: "/industries/retail-store/",
+  },
+  {
+    title: "Pharmacies and medical stores",
+    desc: "Batch numbers and expiry alerts",
+    href: "/industries/pharmacy-store/",
+  },
+  {
+    title: "Restaurants and cafes",
+    desc: "KOT, tables, takeaway, SRB invoices",
+    href: "/industries/restaurant-pos/",
+  },
+  {
+    title: "Clothing stores",
+    desc: "Size and colour variants, tag printing",
+    href: "/industries/clothing-store/",
+  },
+  {
+    title: "Bakeries",
+    desc: "Weighed items, cake orders, daily production",
+    href: "/industries/bakery-pos-system/",
+  },
+  {
+    title: "Electronics and mobile shops",
+    desc: "IMEI, warranty and repair tickets",
+    href: "/industries/electric-store/",
+  },
+] as const;
+
+const migrationSteps = [
+  {
+    step: "1",
+    title: "Send your file",
+    desc: "Share your Excel or CSV with items, barcodes, prices and stock.",
+  },
+  {
+    step: "2",
+    title: "We map and test",
+    desc: "We match the columns and run a test import.",
+  },
+  {
+    step: "3",
+    title: "Scan and go live",
+    desc: "Test your printer and scanner, then launch on a quiet shift.",
+  },
+] as const;
+
+const karachiLocalities = [
+  "Gulistan-e-Johar",
+  "Gulshan-e-Iqbal",
+  "Saddar",
+  "DHA (Defence)",
+  "Clifton",
+  "North Nazimabad",
+  "Tariq Road",
+  "Bahadurabad",
+  "Korangi Industrial Area",
+  "Federal B Area",
+  "Nazimabad",
+  "SITE Area",
+  "PECHS",
+  "Malir",
+  "Shahrah-e-Faisal",
+  "Zamzama Commercial",
+];
 
 const karachiFaqs: readonly FaqDetailsItem[] = [
   {
     q: "How much does POS software cost in Karachi?",
-    a: "Hulm POS starts at PKR 2,500 per month for the Starter plan, which covers essential retail billing, inventory management, customer ledgers, and standard sales reports. Higher tiers support multiple branches and advanced user controls. Hardware is purchased separately, and all plans include a 14-day free trial with no upfront setup fee.",
-    link: { label: "Hulm POS pricing plans", href: "/pricing/" },
+    a: "Hulm POS Starter costs PKR 2,500 per month for one branch. Hardware and sales tax are extra. Multi-branch plans are quoted by tier. The 14-day trial needs no card.",
   },
   {
-    q: "What is the best POS system for small retail shops in Karachi?",
-    a: "The best POS system for small Karachi retailers provides fast barcode checkout, inventory tracking, customer credit (Udhaar Khata), and WhatsApp support without complex hardware requirements. Hulm POS runs on any laptop or desktop PC via a web browser, making it practical and affordable for grocery stores, boutiques, and pharmacies.",
-    link: { label: "Retail store POS features", href: "/industries/retail-store/" },
+    q: "Which POS is best for a small shop in Karachi?",
+    a: "One with barcode billing, live stock and Udhaar Khata that runs on the PC you already own. Hulm POS works in any browser on Windows, Mac or tablet.",
   },
   {
-    q: "Do businesses in Karachi need an FBR-integrated POS system?",
-    a: "Under federal tax rules, Tier-1 retailers operating in air-conditioned shopping malls, national retail chains, or large commercial premises must integrate their POS billing with the FBR. Hulm POS provides FBR-compliant invoicing integration for eligible businesses, printing the required FBR invoice number and verification QR code on receipts.",
-    link: { label: "FBR integrated POS details", href: "/fbr-integrated-pos-pakistan/" },
+    q: "Do I need an FBR-integrated POS in Karachi?",
+    a: "Tier-1 retailers, such as large shops and chains, must integrate with FBR. Check your category with FBR or our team during onboarding.",
   },
   {
-    q: "Does Hulm POS support Sindh Revenue Board (SRB) tax requirements?",
-    a: "Restaurants, cafes, caterers, and service businesses in Karachi are subject to Sindh Sales Tax administered by the Sindh Revenue Board (SRB). Hulm POS invoices can be configured with your SRB SNTN and applicable service tax percentages. Share your tax registration details during onboarding to review invoice formatting.",
-    link: { label: "Restaurant POS workflows", href: "/industries/restaurant-pos/" },
+    q: "Does Hulm POS support SRB invoices?",
+    a: "Yes. Restaurants, cafes and caterers can print invoices with their SNTN and the applicable Sindh service tax rate.",
   },
   {
-    q: "How does the 14-day free trial work for Karachi businesses?",
-    a: "You can sign up for a full-featured 14-day trial of Hulm POS immediately without entering a credit card or debit card. Test barcode scanning, create product categories, process test bills, and explore business reports. If you decide to continue, activate your monthly subscription starting at PKR 2,500.",
+    q: "Does it work without internet or in load-shedding?",
+    a: "Offline billing with auto cloud-sync lets your counter keep selling when broadband drops, syncing receipts automatically once reconnected. Use a 4G hotspot as backup and a UPS for the counter PC and printer.",
   },
   {
-    q: "Can I import my existing product catalogue from Excel into Hulm POS?",
-    a: "Yes. If you already have your inventory in an Excel spreadsheet or CSV file, our team provides assisted migration. You can import item names, barcodes, categories, cost prices, and retail prices in bulk, eliminating manual data entry so your Karachi store can launch with zero counter downtime.",
-    link: { label: "Switch POS without losing data", href: "/blog/switch-pos-software-without-losing-data/" },
+    q: "What hardware do I need?",
+    a: "A PC, Mac or tablet, an 80mm or 58mm thermal printer and a USB or wireless barcode scanner. A cash drawer is optional.",
   },
   {
-    q: "What hardware and computers do I need to run Hulm POS?",
-    a: "Hulm POS is cloud-based and runs in any modern web browser on your existing Windows PC, Mac, laptop, or tablet. For physical store counters, it connects with standard 80mm or 58mm thermal receipt printers, USB or wireless barcode scanners, and standard electronic cash drawers without proprietary hardware locks.",
-    link: { label: "POS hardware compatibility", href: "/pos-hardware/" },
+    q: "Can I import my Excel product list?",
+    a: "Yes. Send an .xlsx or .csv file with item names, barcodes, categories, cost and sale prices. We map the columns and test the import.",
   },
   {
-    q: "Does Hulm POS work offline without an active internet connection?",
-    a: "Hulm POS is a cloud-native platform that requires an active internet connection to ensure real-time inventory synchronization, instant data backups, and multi-branch visibility. In Karachi, stores commonly connect their counter PCs via standard broadband, fiber, or a backup 4G mobile Wi-Fi hotspot to maintain uninterrupted billing.",
-  },
-  {
-    q: "Can I manage multiple store branches across Karachi from one system?",
-    a: "Yes. Hulm POS supports multi-branch operations, enabling centralized inventory management, stock transfers between locations, and branch-wise sales reporting from a single dashboard. Business owners can monitor live performance across outlets in Saddar, Clifton, Gulshan, and Gulistan-e-Johar remotely without having to visit each shop in person.",
-    link: { label: "Multi-branch retail management", href: "/blog/manage-multiple-retail-branches/" },
-  },
-  {
-    q: "Can I restrict staff permissions and monitor cashier shifts?",
-    a: "Yes. Hulm POS allows administrators to create separate staff accounts with customized role permissions. You can prevent cashiers from viewing purchase costs, editing past invoices, or altering product prices. Shift summaries track cash collected per counter, helping prevent discrepancies between drawer totals and recorded transactions.",
-  },
-  {
-    q: "How does customer credit tracking and Udhaar Khata work?",
-    a: "Hulm POS includes an integrated customer ledger module (Udhaar Khata). Cashiers can record sales on credit directly at checkout, assign transactions to specific customer accounts, and set credit limits. Customer receipts display the current purchase alongside their remaining balance, making neighborhood credit management transparent and organized.",
-    link: { label: "Customer ledger module", href: "/customer-management/" },
-  },
-  {
-    q: "Is customer support and staff training available in Urdu?",
-    a: "Yes. Our support team is based in Karachi and provides assistance in both Urdu and English via WhatsApp, phone, and screen sharing. We guide your cashiers through daily checkout, inventory entry, and receipt printing so your staff feels confident running the POS from their first day.",
-    link: { label: "Contact Karachi support", href: "/contact/" },
-  },
-  {
-    q: "How do I switch from my old desktop POS to Hulm POS?",
-    a: "Switching is straightforward: export your product and customer records from your existing software into Excel, share the file with our team for format verification, and upload your catalogue. We assist with testing barcode scanning and counter checkout before you go live, ensuring a smooth transition without losing historical records.",
-    link: { label: "Data migration guide", href: "/blog/switch-pos-software-without-losing-data/" },
-  },
-  {
-    q: "How secure is business and sales data stored on Hulm POS?",
-    a: "Your business data is hosted on secure cloud infrastructure with encrypted data transmission and automated daily backups. Unlike traditional desktop POS computers that can crash or lose data during power fluctuations in Karachi, your sales records, inventory values, and customer balances remain protected and accessible anytime.",
-    link: { label: "Data security overview", href: "/security/" },
+    q: "Can I manage several branches from one POS?",
+    a: "Yes. Higher plans give one catalogue, stock transfers and branch-wise sales reports across your Karachi outlets.",
   },
 ];
 
@@ -245,7 +344,7 @@ const structuredData = {
       url: `${SITE_URL}/pos-software-karachi/`,
       name: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
       description:
-        "Cloud POS system in Karachi for retail, restaurants and pharmacies: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card. WhatsApp support.",
+        "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
       dateModified: LAST_UPDATED_ISO,
       about: [
         { "@type": "Thing", name: "Point of sale" },
@@ -288,190 +387,6 @@ const structuredData = {
   ],
 };
 
-const atGlanceSpecs = [
-  { item: "Starting Subscription", detail: "PKR 2,500 per month (Starter Plan)", note: "Billed monthly, no setup penalty" },
-  { item: "Free Trial", detail: "14 Days full feature access", note: "No credit card required to start" },
-  { item: "Platform & Access", detail: "Web browser (Cloud access on Windows, Mac, iPad, Android)", note: "No server installation needed" },
-  { item: "Supported Hardware", detail: "80mm & 58mm thermal printers, USB/wireless barcode scanners, cash drawers", note: "[VERIFY: Certified receipt printer model list]" },
-  { item: "Tax Integration (FBR & SRB)", detail: "FBR Tier-1 integration available for eligible retailers; SRB invoice configuration", note: "[VERIFY: SRB direct API certification status]" },
-  { item: "Branches Per Plan", detail: "Starter: 1 Branch; Multi-branch on Growth & Enterprise tiers", note: "[VERIFY: Specific branch limits per tier]" },
-  { item: "Excel Data Import", detail: "Supported formats: .xlsx and .csv with assisted column mapping", note: "[VERIFY: Maximum import file size limits]" },
-  { item: "Support Channels & Languages", detail: "WhatsApp (+92 339 111 9259), Email, Phone; Support in Urdu and English", note: "[VERIFY: Dedicated support operating hours]" },
-  { item: "Average Setup Time", detail: "Same-day online onboarding and catalogue import assistance", note: "[VERIFY: Standard onboarding turnaround time]" },
-];
-
-const businessProblems = [
-  { problem: "Slow manual billing and long customer queues", solution: "Sub-second barcode scanning and touchscreen quick-checkout." },
-  { problem: "Math mistakes in manual discount and tax totals", solution: "Automatic itemized calculation with statutory tax breakdown." },
-  { problem: "Stockouts of fast-selling items with unknown quantities", solution: "Real-time inventory deduction with low-stock threshold warnings." },
-  { problem: "Product lists scattered across separate Excel files", solution: "Centralized product catalogue with unified SKUs and barcodes." },
-  { problem: "No clear daily visibility into store cash and sales", solution: "End-of-day register reconciliation and daily sales summaries." },
-  { problem: "Unclear customer credit balances and lost paper khatas", solution: "Integrated Udhaar Khata ledger printed directly on customer receipts." },
-  { problem: "Purchases and supplier bills difficult to reconcile", solution: "Purchase order receiving with vendor payment status tracking." },
-  { problem: "Managing inventory across multiple branches is disconnected", solution: "Centralized cloud database with inter-branch stock transfers." },
-  { problem: "Cashiers having unrestricted access to purchase margins", solution: "Role-based staff permissions restricting costs and past bill edits." },
-  { problem: "Fear of losing product data when switching software", solution: "Guided data import assistance from compatible Excel sheets." },
-];
-
-const featuresList = [
-  {
-    title: "Sales and Billing",
-    desc: "Create sales, scan barcodes, process cash or card payments, and generate fast thermal receipts from any counter.",
-    image: "/images/product/pos-checkout-screen.webp",
-    alt: "Hulm POS cashier checkout screen showing product catalogue, cart items and payment total",
-    width: 1201,
-    height: 692,
-  },
-  {
-    title: "Inventory Management",
-    desc: "Track product stock in real time, set reorder points, organize categories, and manage cost and selling prices.",
-    image: "/images/home/dashboard/hulm-pos-inventory-management.webp",
-    alt: "Hulm POS inventory management interface displaying stock levels, categories and reorder alerts",
-    width: 2048,
-    height: 998,
-  },
-  {
-    title: "Purchase and Supplier Management",
-    desc: "Record supplier purchases, track incoming stock deliveries, and maintain organized vendor payment histories.",
-    image: "/images/product/hulm-apps-workspace.webp",
-    alt: "Hulm POS purchasing and vendor management workspace",
-    width: 1293,
-    height: 698,
-  },
-  {
-    title: "Customer Management & Udhaar Khata",
-    desc: "Keep customer profiles, record credit sales directly at checkout, and print updated outstanding balances on receipts.",
-    image: "/images/home/dashboard/hulm-pos-customer-management.webp",
-    alt: "Hulm POS customer ledger and Udhaar Khata balance tracking dashboard",
-    width: 2048,
-    height: 986,
-  },
-  {
-    title: "Reports and Business Insights",
-    desc: "Review daily sales trends, peak trading hours, top-selling products, and gross margin analytics from anywhere.",
-    image: "/images/product/restaurant-dashboard.webp",
-    alt: "Hulm POS sales reporting and business performance analytics screen",
-    width: 1203,
-    height: 687,
-  },
-  {
-    title: "Staff Accounts and Permissions",
-    desc: "Create dedicated cashier and manager accounts, control discount permissions, and protect sensitive cost margins.",
-    image: "/images/features/retail-pos-roles.webp",
-    alt: "Hulm POS staff role permissions and user access security interface",
-    width: 1293,
-    height: 698,
-  },
-  {
-    title: "Customer Loyalty",
-    desc: "Encourage repeat store visits with customer points and targeted promotion tracking built into checkout.",
-    image: "/images/home/dashboard/hulm-pos-reorder-alerts.webp",
-    alt: "Hulm POS customer loyalty points and repeat purchase tracking interface",
-    width: 2048,
-    height: 988,
-  },
-  {
-    title: "Purchase Orders",
-    desc: "Generate structured purchase orders for distributors and automatically update stock quantities upon receipt.",
-    image: "/images/product/sales-orders-screen.webp",
-    alt: "Hulm POS purchase order generation and supplier procurement screen",
-    width: 800,
-    height: 459,
-  },
-];
-
-const industrySolutions = [
-  {
-    title: "Retail Stores & Supermarkets",
-    desc: "Fast barcode checkout, weighing scale support, inventory tracking for thousands of FMCG SKUs, and daily cash drawer reconciliation.",
-    href: "/industries/retail-store/",
-    anchorText: "Retail POS software in Karachi",
-    image: "/images/industries/retail.webp",
-    alt: "Retail store checkout counter with barcode scanner and thermal receipt printer",
-    width: 1024,
-    height: 682,
-  },
-  {
-    title: "Restaurants, Cafes & Takeaways",
-    desc: "Kitchen order ticketing (KOT), dine-in table layouts, takeaway billing, split checks, and SRB sales tax invoice compliance.",
-    href: "/industries/restaurant-pos/",
-    anchorText: "Restaurant POS software in Karachi",
-    image: "/images/industries/restaurant.webp",
-    alt: "Restaurant dining room and kitchen order billing counter",
-    width: 1024,
-    height: 682,
-  },
-  {
-    title: "Pharmacies & Medical Stores",
-    desc: "Batch number tracking, expiry date monitoring, distributor purchase ledgers, and fast medicine brand lookups.",
-    href: "/industries/pharmacy-store/",
-    anchorText: "Pharmacy POS software in Karachi",
-    image: "/images/industries/pharmacy.webp",
-    alt: "Pharmacy dispensary shelf and prescription billing counter",
-    width: 1024,
-    height: 682,
-  },
-  {
-    title: "Clothing Stores & Boutiques",
-    desc: "Matrix-aware variant tracking (sizes, colors, fabrics), barcode tag printing, customer discounts, and seasonal inventory control.",
-    href: "/industries/clothing-store/",
-    anchorText: "Clothing store POS in Karachi",
-    image: "/images/industries/clothing.webp",
-    alt: "Clothing store apparel display and point of sale checkout desk",
-    width: 1024,
-    height: 683,
-  },
-  {
-    title: "Bakeries & Confectioneries",
-    desc: "Weighed item pricing, fast counter sales during evening rushes, custom cake order bookings, and daily fresh production tracking.",
-    href: "/industries/bakery-pos-system/",
-    anchorText: "Bakery POS system in Karachi",
-    image: "/images/industries/bakery.webp",
-    alt: "Bakery display counter and customer payment terminal",
-    width: 1024,
-    height: 681,
-  },
-  {
-    title: "Electronics & Mobile Shops",
-    desc: "Serial number and dual-SIM IMEI tracking, warranty claim recording, repair ticketing, and technician job sheets.",
-    href: "/industries/electric-store/",
-    anchorText: "Electric store POS in Karachi",
-    image: "/images/industries/electric.webp",
-    alt: "Electronics and mobile accessories retail checkout counter",
-    width: 1024,
-    height: 683,
-  },
-];
-
-const karachiLocalities = [
-  "Gulistan-e-Johar",
-  "Gulshan-e-Iqbal",
-  "Saddar",
-  "DHA (Defence)",
-  "Clifton",
-  "North Nazimabad",
-  "Tariq Road",
-  "Bahadurabad",
-  "Korangi Industrial Area",
-  "Federal B Area",
-  "Nazimabad",
-  "SITE Area",
-  "PECHS",
-  "Malir",
-  "Shahrah-e-Faisal",
-  "Zamzama Commercial",
-];
-
-const checklistItems = [
-  { title: "Total Cost of Ownership", desc: "Look for predictable monthly pricing with zero upfront license penalties or hidden per-receipt fees." },
-  { title: "Dual Tax Readiness (FBR & SRB)", desc: "Ensure the software supports federal sales tax on goods (FBR) and provincial tax on services (SRB for restaurants)." },
-  { title: "Sub-Second Counter Checkout", desc: "Cashiers should be able to scan barcodes, apply discounts, and print thermal receipts without system lag." },
-  { title: "Unified Inventory & Udhaar Khata", desc: "Stock quantities should deduct automatically during cash and customer credit sales from a single screen." },
-  { title: "Assisted Data Migration", desc: "Choose a provider that helps import your existing Excel product lists so you avoid tedious manual typing." },
-  { title: "Multi-Branch Cloud Architecture", desc: "Check if the system lets you view live sales and transfer stock between branches remotely from any browser." },
-  { title: "Accessible Urdu & English Support", desc: "Confirm that onboarding and customer care are available via WhatsApp and phone during busy retail trading hours." },
-];
-
 export default function KarachiPosPage() {
   return (
     <div className="bg-white text-zinc-900">
@@ -485,726 +400,457 @@ export default function KarachiPosPage() {
       />
 
       {/* SECTION 1: HERO */}
-      <section className="relative overflow-hidden border-b border-zinc-200/70 bg-gradient-to-b from-[#F7FAF9] via-white to-white pt-8 pb-12 sm:pt-14 sm:pb-20 lg:pt-16 lg:pb-24">
-        <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0" />
-        <Container className="relative z-10">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Eyebrow badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#167c70]/20 bg-[#167c70]/6 px-3.5 py-1 text-xs font-semibold text-[#167c70] tracking-wide mb-4 sm:mb-6">
-              <Sparkles className="h-3.5 w-3.5 text-[#167c70]" />
-              <span>Cloud POS System in Karachi &bull; Retail, Food &amp; Pharmacy</span>
-            </div>
+      <section className="relative overflow-hidden bg-[#0F2A26] py-14 sm:py-20 lg:py-24 text-white">
+        <Container className="max-w-5xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#F2B544]">
+                KARACHI POS FOR RETAIL, PHARMACY AND FOOD
+              </p>
 
-            {/* Single H1 */}
-            <h1 className="text-2xl sm:text-4xl lg:text-[46px] font-bold leading-[1.2] tracking-[-0.03em] text-[#0F2A26] text-balance">
-              POS Software in Karachi for Retail, Restaurants &amp; Pharmacies
-            </h1>
+              <h1 className="mt-4 text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.12] tracking-[-0.03em] text-white text-balance">
+                POS Software in Karachi: All-in-One Cloud Point of Sale
+              </h1>
 
-            {/* Answer-First Paragraph: Strictly 58 words, natural keywords, exact known facts */}
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-zinc-700 font-normal max-w-3xl mx-auto">
-              Hulm POS provides cloud <strong>POS software in Karachi</strong> from PKR 2,500/month with a 14-day free trial, no card required. Based at C-27, Block 14, Gulistan-e-Johar, Karachi, we deliver the <strong>POS software Karachi</strong> stores trust for billing and inventory. Upgrade your <strong>POS system in Karachi</strong> with WhatsApp (+92 339 111 9259) or email (info@hulmsolutions.com) for a modern <strong>point of sale in Karachi</strong>.
-            </p>
+              <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-200 max-w-2xl">
+                Hulm POS is point of sale software in Karachi for shops, pharmacies, restaurants and clothing stores. Bill with a barcode scanner, track stock live, record Udhaar Khata and run every branch from one screen.
+              </p>
 
-            {/* Pricing Callout Line */}
-            <div className="mt-6 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-900 shadow-2xs">
-              <span className="font-bold text-[#167c70]">Starting at PKR 2,500/month.</span>
-              <span>14-day free trial &bull; No credit card required.</span>
-            </div>
-
-            {/* Two CTAs */}
-            <div className="mt-8 flex flex-col justify-center items-center gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="w-full sm:w-auto rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white shadow-sm px-8 h-12 text-sm font-semibold transition-colors"
-              >
-                <a
-                  href={contactInfo.signupUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track-location="karachi_hero_primary"
-                >
-                  Start Your 14-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto rounded-full border-zinc-300 text-[#0F2A26] hover:bg-zinc-100 px-7 h-12 text-sm font-semibold"
-              >
-                <a
-                  href={whatsappUrl("Hi Hulm, I want to inquire about POS Software in Karachi.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track-location="karachi_hero_whatsapp"
-                >
-                  <WhatsAppIcon size={18} className="mr-2 text-[#25D366]" /> Chat on WhatsApp
-                </a>
-              </Button>
-            </div>
-
-            {/* Trust Strip: Real verified facts & clearly marked [VERIFY] placeholders */}
-            <div className="mt-10 pt-6 border-t border-zinc-200/80">
-              <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs sm:text-sm text-zinc-600 font-medium">
-                <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#167c70]" /> 14-Day Free Trial (No Card)
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#167c70]" /> Web Cloud POS (Any PC/Mac)
-                </li>
-                <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="h-4 w-4 text-[#167c70]" /> Assisted Excel Data Import
-                </li>
-                {/* [VERIFY: Merchant Count & Review Rating Slots - Rendered as verified placeholders] */}
-                <li className="flex items-center gap-1.5 text-zinc-500">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> WhatsApp Support in Urdu
-                </li>
-                <li className="flex items-center gap-1.5 text-zinc-500">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Multi-Branch Ready
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Hero Image */}
-          <div className="mt-12 mx-auto max-w-5xl">
-            <div className="overflow-hidden rounded-2xl border border-zinc-300/80 bg-zinc-900/5 p-2 sm:p-3 shadow-xl ring-1 ring-zinc-900/10">
-              <div className="relative aspect-[16/9.2] w-full overflow-hidden rounded-xl bg-zinc-950">
-                <Image
-                  src="/images/product/pos-checkout-screen.webp"
-                  alt="Hulm POS software checkout screen in Karachi showing product catalogue, cart items and payment total"
-                  width={1201}
-                  height={692}
-                  priority
-                  fetchPriority="high"
-                  className="h-full w-full object-cover object-top"
-                  sizes="(min-width: 1280px) 1024px, calc(100vw - 32px)"
-                />
-              </div>
-              <div className="mt-2.5 flex items-center justify-between px-3 text-xs text-zinc-500">
-                <span className="font-semibold text-zinc-700">
-                  Hulm POS Checkout Interface &bull; Counter &amp; Touch Display
-                </span>
-                <span className="hidden sm:inline">Operating in Karachi, Pakistan</span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* SECTION 2: HULM POS AT A GLANCE TABLE & SELECTION CHECKLIST */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-10">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              System Specifications
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              Hulm POS at a glance
-            </h2>
-            <p className="mt-3 text-base sm:text-lg leading-relaxed text-zinc-600">
-              Key operational parameters, hardware compatibility, and pricing facts for businesses in Karachi.
-            </p>
-          </div>
-
-          {/* Mobile Swipe Cue */}
-          <div className="sm:hidden flex items-center justify-between mb-2 px-1 text-xs text-zinc-500">
-            <span className="inline-flex items-center gap-1 font-semibold text-[#167c70]">
-              <span>👈 Swipe table sideways 👉</span>
-            </span>
-            <span className="text-[11px] font-mono text-zinc-400">9 specifications</span>
-          </div>
-
-          {/* At-a-glance HTML table with horizontal scroll wrapper */}
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#E4E2DA] bg-white shadow-xs">
-            <div className="overflow-x-auto touch-pan-x">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="bg-[#0F2A26] text-white text-[11px] sm:text-xs uppercase tracking-wider">
-                  <tr>
-                    <th scope="col" className="px-5 py-3.5 font-bold">Parameter</th>
-                    <th scope="col" className="px-5 py-3.5 font-bold">Specification</th>
-                    <th scope="col" className="px-5 py-3.5 font-bold">Verification Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-200 text-zinc-700">
-                  {atGlanceSpecs.map((row, idx) => (
-                    <tr key={row.item} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"}>
-                      <td className="px-5 py-3.5 font-semibold text-[#0F2A26] whitespace-nowrap">{row.item}</td>
-                      <td className="px-5 py-3.5">{row.detail}</td>
-                      <td className="px-5 py-3.5 text-xs text-zinc-500 font-mono">{row.note}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* AI Citation Box: How to Choose POS Software in Karachi Checklist */}
-          <div className="mx-auto mt-12 max-w-4xl rounded-2xl border border-emerald-200/90 bg-white p-6 sm:p-8 shadow-xs">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className="h-5 w-5 text-[#167c70]" />
-                <h3 className="text-base sm:text-lg font-bold text-[#0F2A26]">
-                  How to Choose POS Software in Karachi (7 Selection Criteria)
-                </h3>
-              </div>
-              <span className="sm:hidden text-[11px] font-semibold text-[#167c70]">Swipe 👉</span>
-            </div>
-            <p className="text-xs sm:text-sm text-zinc-600 mb-6">
-              When evaluating point of sale software for a Karachi retail store, restaurant, or pharmacy, consider these operational standards:
-            </p>
-            <div className="flex sm:grid gap-3.5 sm:gap-4 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 snap-x snap-mandatory scrollbar-none px-4 -mx-4 sm:px-0 sm:mx-0 sm:grid-cols-2 touch-pan-x">
-              {checklistItems.map((chk, i) => (
-                <div key={chk.title} className="w-[82vw] max-w-[320px] shrink-0 sm:shrink sm:w-auto snap-center flex items-start gap-3 rounded-xl border border-zinc-100 bg-[#F7FAF9] p-3.5 shadow-2xs sm:shadow-none">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-[10px] font-bold text-white">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-[#0F2A26]">{chk.title}</h4>
-                    <p className="text-xs text-zinc-600 mt-1 leading-relaxed">{chk.desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 3: MANUAL VS HULM POS COMPARISON */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              Operational Modernization
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              What does a POS system in Karachi include?
-            </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-              Many stores in Karachi still manage inventory and billing across paper notebooks, mental math, and disjointed Excel sheets. Here is how Hulm POS replaces manual friction with structured automation:
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center">
-            {/* Problem - Solution Table in horizontal scroll wrapper */}
-            <div className="lg:col-span-6">
-              {/* Mobile Swipe Cue */}
-              <div className="sm:hidden flex items-center justify-between mb-2 px-1 text-xs text-zinc-500">
-                <span className="inline-flex items-center gap-1 font-semibold text-[#167c70]">
-                  <span>👈 Swipe table sideways 👉</span>
-                </span>
-                <span className="text-[11px] font-mono text-zinc-400">10 comparisons</span>
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-[#E4E2DA] shadow-xs">
-                <div className="overflow-x-auto touch-pan-x">
-                  <div className="min-w-[500px]">
-                    <div className="grid grid-cols-2 bg-[#0F2A26] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-white">
-                      <span>Manual Paper / Spreadsheet Bottleneck</span>
-                      <span>Hulm POS Cloud Solution</span>
-                    </div>
-                    <div className="divide-y divide-zinc-200 bg-white">
-                      {businessProblems.map((row, idx) => (
-                        <div
-                          key={row.problem}
-                          className={`grid grid-cols-2 px-5 py-3 text-xs sm:text-sm ${
-                            idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"
-                          }`}
-                        >
-                          <div className="pr-4 font-medium text-zinc-800 flex items-center gap-2">
-                            <span className="h-1.5 w-1.5 rounded-full bg-rose-500 shrink-0" />
-                            <span>{row.problem}</span>
-                          </div>
-                          <div className="font-semibold text-[#167c70] flex items-center gap-2">
-                            <Check className="h-4 w-4 shrink-0 text-[#167c70]" />
-                            <span>{row.solution}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Button
                   asChild
-                  className="rounded-xl bg-[#0F2A26] hover:bg-[#167c70] text-white font-semibold text-sm h-11 px-6 shadow-xs"
-                >
-                  <a href="#demo-form">
-                    Request a Karachi Store Walkthrough <ArrowRight className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              </div>
-            </div>
-
-            {/* System Comparison Graphic */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <BranchComparisonCard />
-              <div className="mt-3.5 text-center">
-                <p className="text-xs font-bold text-[#0F2A26]">
-                  From Disconnected Ledgers to One POS System in Karachi
-                </p>
-                <p className="text-[11px] text-zinc-500 mt-0.5">
-                  Centralize cashier checkouts, barcode scanning, stock balances, and Udhaar accounts.
-                </p>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 4: FEATURES WITH EXISTING SCREENSHOTS */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              Core Modules
-            </span>
-            <h3 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              Complete POS Features for Karachi Merchants
-            </h3>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-              Manage counter sales, stock valuation, supplier purchasing, and customer credit from one connected cloud dashboard.
-            </p>
-          </div>
-
-          {/* Features Carousel on mobile (< sm), grid on tablet/desktop (sm:, lg:) */}
-          <KarachiFeaturesCarousel items={featuresList} />
-
-          {/* Interactive Workflow & Reporting Previews */}
-          <div className="mt-16">
-            <ProductWorkflowInteractive />
-          </div>
-          <div className="mt-12">
-            <DashboardGraphsInteractive />
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 5: INDUSTRIES GRID */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              Sector Solutions
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              POS for retail, restaurants, pharmacies and clothing stores in Karachi
-            </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-              Each retail sector in Karachi has distinct counter workflows. Hulm POS configures barcode billing, table layouts, or batch numbers for your specific trade.
-            </p>
-          </div>
-
-          {/* Industries Carousel on mobile (< sm), grid on tablet/desktop (sm:, lg:) */}
-          <KarachiIndustriesCarousel items={industrySolutions} />
-        </Container>
-      </Section>
-
-      {/* SECTION 6: FBR AND SRB SECTION */}
-      <Section data-reveal className="py-16 sm:py-20 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-4xl rounded-3xl border border-emerald-200 bg-white p-8 sm:p-12 shadow-sm">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-50 px-3.5 py-1 text-xs font-bold text-emerald-900 mb-4">
-              <ShieldCheck className="h-4 w-4 text-[#167c70]" />
-              <span>Tax Compliance in Sindh</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F2A26]">
-              FBR and SRB integrated POS for Karachi businesses
-            </h2>
-
-            <div className="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-zinc-700">
-              <p>
-                Businesses operating in Karachi fall under two distinct tax administrations: the <strong>Federal Board of Revenue (FBR)</strong> for sales tax on physical goods and Tier-1 retail mandates, and the <strong>Sindh Revenue Board (SRB)</strong> for sales tax on services (affecting restaurants, cafes, caterers, and salons).
-              </p>
-              <p>
-                Hulm POS provides invoice configuration capabilities for tax registration numbers (NTN, STRN, and SRB SNTN) and itemized tax breakdowns. For qualifying Tier-1 retailers, Hulm POS provides integration tools for generating FBR-compliant invoice numbers and verification QR codes.
-              </p>
-            </div>
-
-            {/* License & Certification Placeholder Slot */}
-            <div className="mt-8 rounded-2xl border border-zinc-200 bg-[#F7FAF9] p-5 text-xs text-zinc-600">
-              <div className="flex items-center gap-2 font-bold text-[#0F2A26] mb-1">
-                <ShieldAlert className="h-4 w-4 text-[#167c70]" />
-                <span>Regulatory Notice &amp; Certification Status:</span>
-              </div>
-              <p>
-                Tax parameters depend on your enterprise category and current FBR/SRB notifications. During onboarding, our team reviews your tax registration details to format receipts accordingly.
-              </p>
-              <div className="mt-2 text-[11px] font-mono text-zinc-500">
-                [VERIFY: FBR Licensed Vendor Registration ID &amp; SRB Direct Integration Module status]
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button
-                asChild
-                className="rounded-xl bg-[#0F2A26] hover:bg-[#167c70] text-white font-semibold text-sm h-11 px-6"
-              >
-                <Link href="/fbr-integrated-pos-pakistan/">
-                  Read FBR Integrated POS Details <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                className="rounded-xl border-zinc-300 text-[#0F2A26] hover:bg-zinc-100 text-sm font-semibold h-11 px-6"
-              >
-                <a
-                  href={whatsappUrl("Hi Hulm, I want to confirm FBR/SRB tax invoice setup for my business in Karachi.")}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <WhatsAppIcon size={16} className="mr-2 text-[#25D366]" /> Discuss Tax Setup on WhatsApp
-                </a>
-              </Button>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 7: PRICING TABLE */}
-      <section id="pricing-section" className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              Transparent Monthly Subscription
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              How much does POS software cost in Karachi?
-            </h2>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-              Start with an affordable monthly subscription without heavy upfront software licensing penalties.
-            </p>
-          </div>
-
-          <div className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-[#E4E2DA] bg-white shadow-lg ring-1 ring-zinc-900/5">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Starter Plan Column */}
-              <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
-                <div>
-                  <div className="inline-flex items-center gap-2 rounded-full bg-[#167c70]/10 px-3.5 py-1 text-xs font-bold text-[#167c70]">
-                    <Sparkles className="h-3.5 w-3.5" />
-                    <span>Starter Plan &bull; 14-Day Free Trial</span>
-                  </div>
-                  <h3 className="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
-                    Core POS &amp; Inventory for Single-Branch Stores
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-600">
-                    Everything your counter needs to scan items, process cash or card bills, and track customer credit in one secure cloud system.
-                  </p>
-
-                  <div className="mt-8 border-t border-zinc-100 pt-6">
-                    <p className="text-xs font-bold uppercase tracking-wider text-zinc-400 mb-4">
-                      What the Starter Plan Includes:
-                    </p>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-zinc-700">
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Sales &amp; Billing Module</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">Barcode scanning &amp; receipt printing</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Inventory Management</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">Live stock deduction &amp; low-stock alerts</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Udhaar Khata Ledger</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">Customer credit balance on receipts</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Daily Sales Reporting</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">End-of-day register closing totals</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Assisted Excel Migration</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">Bulk upload of product spreadsheet</p>
-                        </div>
-                      </div>
-                      <div className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                        <div>
-                          <span className="font-semibold text-[#0F2A26]">Karachi Support Access</span>
-                          <p className="text-xs text-zinc-500 mt-0.5">WhatsApp &amp; phone guidance in Urdu</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-6 border-t border-zinc-100 text-xs text-zinc-500 space-y-1">
-                  <p><strong>Price Exclusions:</strong> Applicable provincial sales taxes / SRB; physical hardware (PCs, thermal printers, barcode scanners).</p>
-                  <p><strong>Hardware Notice:</strong> Runs on your existing computers or tablets with standard USB/LAN receipt printers.</p>
-                </div>
-              </div>
-
-              {/* Price Callout Column */}
-              <div className="lg:col-span-5 bg-gradient-to-b from-[#F7FAF9] to-[#FAF9F5] border-t lg:border-t-0 lg:border-l border-[#E4E2DA] p-8 sm:p-10 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-                    Starter Subscription
-                  </span>
-                  <div className="mt-3 flex items-baseline gap-2">
-                    <span className="text-4xl sm:text-5xl font-extrabold text-[#0F2A26]">PKR 2,500</span>
-                    <span className="text-base font-semibold text-zinc-500">/ month</span>
-                  </div>
-                  <p className="mt-2 text-xs text-zinc-600">
-                    Straightforward monthly subscription with zero long-term contract lock-in.
-                  </p>
-
-                  <div className="mt-6 rounded-2xl border border-emerald-200/80 bg-white p-4 shadow-2xs space-y-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
-                      <Check className="h-4 w-4 text-[#167c70] shrink-0" /> 14-day free trial included
-                    </div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
-                      <Check className="h-4 w-4 text-[#167c70] shrink-0" /> No credit card required to start
-                    </div>
-                    <div className="flex items-center gap-2 text-xs font-semibold text-emerald-900">
-                      <Check className="h-4 w-4 text-[#167c70] shrink-0" /> Cancel or change plan anytime
-                    </div>
-                  </div>
-
-                  {/* Multi-tier placeholders */}
-                  <div className="mt-6 border-t border-zinc-200 pt-4 text-xs text-zinc-500 space-y-2">
-                    <p className="font-semibold text-zinc-700">Need Multiple Branches or Advanced Tiers?</p>
-                    <p className="font-mono text-[11px] bg-zinc-100 p-2 rounded border border-zinc-200">
-                      [VERIFY: Growth, Business &amp; Enterprise multi-branch pricing tiers and user limits]
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-8 space-y-3">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="w-full rounded-xl bg-[#0F2A26] hover:bg-[#167c70] text-white font-semibold h-12 shadow-sm text-sm"
-                  >
-                    <a
-                      href={contactInfo.signupUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-track-location="karachi_pricing_trial"
-                    >
-                      Start Your 14-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" />
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    size="lg"
-                    className="w-full rounded-xl border-zinc-300 bg-white text-[#0F2A26] hover:bg-zinc-50 font-semibold h-12 text-sm"
-                  >
-                    <a
-                      href={whatsappUrl("Hi Hulm, I want to discuss POS pricing and multi-branch tiers for Karachi.")}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-track-location="karachi_pricing_whatsapp"
-                    >
-                      <WhatsAppIcon size={16} className="mr-2 text-[#25D366]" /> Inquire on WhatsApp
-                    </a>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* SECTION 8: MIGRATION STEPS */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-6 space-y-6">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-                Zero-Downtime Migration
-              </span>
-              <h2 className="text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-                How to switch POS software without losing data
-              </h2>
-              <p className="text-base leading-relaxed text-zinc-700">
-                Switching software should never mean retyping thousands of products, prices, and barcodes by hand. Hulm POS provides assisted data migration for compatible Excel spreadsheets and CSV exports.
-              </p>
-
-              {/* 5 Migration Steps */}
-              <ol className="space-y-3 pt-2 text-sm text-zinc-700">
-                <li className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
-                    1
-                  </span>
-                  <div>
-                    <strong className="text-[#0F2A26]">Export your current data:</strong> Export items, barcodes, prices, and customer balances from your existing POS or spreadsheet into clean CSV or Excel files.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
-                    2
-                  </span>
-                  <div>
-                    <strong className="text-[#0F2A26]">Column mapping review:</strong> Share your file with our team. We verify supported columns (Item Name, Barcode, Category, Cost, Sale Price, Stock).
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
-                    3
-                  </span>
-                  <div>
-                    <strong className="text-[#0F2A26]">Batch import testing:</strong> We upload a test batch to verify character encoding, preserve leading zeros on barcodes, and ensure accurate tax calculations.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
-                    4
-                  </span>
-                  <div>
-                    <strong className="text-[#0F2A26]">Counter reconciliation:</strong> Test scan high-velocity products with your thermal printer and barcode scanner to confirm counter readiness.
-                  </div>
-                </li>
-                <li className="flex items-start gap-3 rounded-xl border border-zinc-200/80 bg-white p-3.5 shadow-2xs">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
-                    5
-                  </span>
-                  <div>
-                    <strong className="text-[#0F2A26]">Go live smoothly:</strong> Launch checkout during an off-peak shift with our Karachi support team standing by on WhatsApp.
-                  </div>
-                </li>
-              </ol>
-
-              {/* Template Download Slot Placeholder */}
-              <div className="rounded-xl border border-zinc-200 bg-white p-4 text-xs text-zinc-600">
-                <span className="font-semibold text-[#0F2A26]">Excel Import Template:</span> Compatible formats include standard .xlsx and .csv tables.
-                <div className="mt-1 font-mono text-[11px] text-zinc-500">
-                  [VERIFY: Download Hulm POS Excel Product Template .xlsx - verified direct file download link]
-                </div>
-              </div>
-
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <Button
-                  asChild
-                  className="rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-zinc-950 font-bold h-12 px-6 shadow-sm"
+                  size="lg"
+                  className="rounded-lg bg-[#F2B544] hover:bg-[#e5a632] text-[#0F2A26] font-bold h-12 px-6 text-sm shadow-sm"
                 >
                   <a
-                    href={whatsappUrl("Hi Hulm, I want to switch my POS software in Karachi and need help importing Excel products.")}
+                    href={contactInfo.signupUrl}
                     target="_blank"
                     rel="noreferrer"
-                    data-track-location="karachi_migration_whatsapp"
+                    data-track-location="karachi_hero_primary"
                   >
-                    <WhatsAppIcon size={18} className="mr-2" /> Discuss Data Migration on WhatsApp
+                    Start 14-day free trial
                   </a>
                 </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-lg bg-white hover:bg-zinc-100 text-[#0F2A26] font-semibold h-12 px-6 text-sm shadow-sm"
+                >
+                  <a
+                    href={whatsappUrl("Hi Hulm, I want to inquire about POS Software in Karachi.")}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-track-location="karachi_hero_whatsapp"
+                  >
+                    Chat on WhatsApp
+                  </a>
+                </Button>
+              </div>
+
+              <ul className="mt-7 flex flex-wrap items-center gap-2.5 text-xs font-medium text-zinc-200">
+                {heroTrustItems.map((item) => (
+                  <li
+                    key={item}
+                    className="rounded-md border border-white/15 bg-white/8 px-3 py-1.5"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div id="demo-form" className="lg:col-span-5 scroll-mt-24">
+              <div className="rounded-2xl bg-white p-6 sm:p-7 text-[#0F2A26] shadow-xl">
+                <KarachiDemoForm />
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* SECTION 2: WHAT IS THE BEST POS SOFTWARE IN KARACHI? */}
+      <Section className="py-12 sm:py-14 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <div className="rounded-2xl border border-[#CBE0D5] bg-[#EAF4EF] p-6 sm:p-8">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F2A26]">
+              What is the best POS software in Karachi?
+            </h2>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700">
+              The best POS software in Karachi matches your trade. Shops and pharmacies need fast barcode billing, live stock, batch and expiry tracking and customer credit. Restaurants need kitchen tickets and SRB-ready invoices. Hulm POS covers all of these in one cloud system from PKR 2,500 a month, with Offline billing with auto cloud-sync and Urdu support from a Karachi team.
+            </p>
+            <p className="mt-3 text-sm sm:text-base font-medium leading-relaxed text-[#0F2A26]">
+              Choosing a POS in Karachi? Check price, FBR/SRB invoices, Udhaar Khata, branch control and local support.
+            </p>
+          </div>
+        </Container>
+      </Section>
+
+      {/* SECTION 3: ALL-IN-ONE POS SYSTEM FOR KARACHI BUSINESSES */}
+      <Section className="py-14 sm:py-18 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <div className="max-w-2xl">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+              All-in-one POS system for Karachi businesses
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-zinc-600">
+              Everything a counter needs, in one cloud dashboard.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {coreFeatures.map((feat) => (
+              <div
+                key={feat.title}
+                className="rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-5 sm:p-6"
+              >
+                <h3 className="text-base font-bold text-[#0F2A26]">{feat.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{feat.desc}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* PRESERVED SECTION 1: AN EASY-TO-USE CLOUD POS DASHBOARD */}
+      <Section data-reveal className="py-14 sm:py-18 lg:py-20 bg-white border-b border-[#E4E2DA]">
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2
+              data-eyebrow={homeContent.product.eyebrow}
+              className="text-2xl font-bold tracking-tight text-[#0F2A26] text-balance sm:text-3xl lg:text-[34px] lg:leading-[1.22]"
+            >
+              {homeContent.product.heading}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-zinc-600 sm:text-lg">
+              {homeContent.product.description}
+            </p>
+          </div>
+          <div className="mt-8 sm:mt-10">
+            <DashboardTabs />
+          </div>
+        </Container>
+      </Section>
+
+      {/* SECTION 4: POS FOR YOUR BUSINESS TYPE IN KARACHI */}
+      <Section className="py-14 sm:py-18 bg-[#F7FAF8] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            POS for your business type in Karachi
+          </h2>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
+            {businessTypes.map((biz) => (
+              <Link
+                key={biz.title}
+                href={biz.href}
+                className="group flex items-center justify-between gap-4 rounded-xl border border-[#E4E2DA] bg-white px-5 py-4 transition-colors hover:border-[#167c70]"
+              >
+                <div>
+                  <h3 className="text-sm sm:text-base font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
+                    {biz.title}
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm text-zinc-600">{biz.desc}</p>
+                </div>
+                <span className="shrink-0 text-xs sm:text-sm font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
+                  Open
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      {/* SECTION 5: CLOUD BASED POINT OF SALE SYSTEM IN KARACHI */}
+      <Section className="py-14 sm:py-18 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            Cloud based point of sale system in Karachi
+          </h2>
+          <p className="mt-2 text-sm sm:text-base text-zinc-600">
+            A cloud based point of sale in Karachi keeps your data online, not on one PC.
+          </p>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-[#E4E2DA] bg-white p-6">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+                OLD PC OR NOTEBOOK
+              </p>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-zinc-700">
+                Data lost in a crash or power cut. Stock known only at the shop. Reports typed by hand each night.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#167c70] bg-[#EAF4EF]/60 p-6">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#167c70]">
+                HULM CLOUD POS
+              </p>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#0F2A26]">
+                Automatic backups. Sales and stock from any browser on Windows, Mac or tablet. Reports ready when you open them.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
+            Offline billing with auto cloud-sync keeps your counter moving during brief broadband drops. Most Karachi stores also pair broadband with a 4G hotspot and a UPS on the counter PC.
+          </p>
+        </Container>
+      </Section>
+
+      {/* SECTION 6: FBR AND SRB INVOICES IN KARACHI */}
+      <Section className="py-14 sm:py-18 bg-[#F7FAF8] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            FBR and SRB invoices in Karachi
+          </h2>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="rounded-xl border border-[#E4E2DA] bg-white p-6">
+              <h3 className="text-base font-bold text-[#0F2A26]">FBR (goods)</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                Eligible Tier-1 retailers can print FBR invoice numbers and QR codes.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[#E4E2DA] bg-white p-6">
+              <h3 className="text-base font-bold text-[#0F2A26]">SRB (services)</h3>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+                Restaurants, cafes, caterers and salons: invoices with your SNTN and the Sindh service tax rate.
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
+            We check your tax category during onboarding. NTN, STRN and SNTN print with itemised tax on every receipt.
+          </p>
+
+          <div className="mt-6">
+            <Button
+              asChild
+              variant="outline"
+              className="rounded-lg border-[#167c70] text-[#0F2A26] hover:bg-[#EAF4EF] font-semibold text-sm h-11 px-5"
+            >
+              <Link href="/fbr-integrated-pos-pakistan/">
+                FBR integrated POS details
+              </Link>
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
+      {/* PRESERVED SECTION 2: WATCH A DEMO */}
+      <Section data-reveal id="demo" className="border-b border-[#E4E2DA] bg-[#FAF9F5] py-14 sm:py-18 lg:py-20">
+        <Container>
+          <div className="mx-auto mb-8 sm:mb-10 max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#167c70]/20 bg-[#167c70]/[0.06] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#167c70]">
+              <Play className="h-3 w-3 fill-[#167c70]" />
+              <span>Product Walkthrough</span>
+            </span>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl lg:text-[34px] lg:leading-[1.22] text-balance">
+              Watch a demo
+            </h2>
+            <p className="mt-3 text-base leading-7 text-zinc-600 sm:text-lg max-w-2xl mx-auto">
+              Explore HulmPOS in action with a complete walkthrough of daily billing, inventory tracking, and sales reports.
+            </p>
+          </div>
+
+          <div className="mx-auto max-w-4xl">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[#E4E2DA] bg-black shadow-[0_20px_50px_-15px_rgba(15,42,38,0.2)]">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/NNwtC-uayeY?rel=0"
+                title="Watch a demo - HulmPOS"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild size="lg" className="rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white shadow-sm px-7 h-12 text-sm font-semibold">
+              <Link href={contactInfo.signupUrl} target="_blank" rel="noreferrer" data-track-location="karachi_video_trial">
+                Start Your 14-Day Free Trial
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full border-[#E4E2DA] hover:bg-[#F7F6F2] h-12 px-6 text-sm font-semibold">
+              <Link href="/contact/">
+                Book a Demo
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </Container>
+      </Section>
+
+      {/* SECTION 7: POS SYSTEM PRICE IN KARACHI */}
+      <section id="pricing-section" className="py-14 sm:py-18 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-6xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            POS system price in Karachi
+          </h2>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {/* STARTER */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#E4E2DA] bg-white p-6 sm:p-7 shadow-2xs">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
+                  STARTER
+                </p>
+                <div className="mt-3 flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold text-[#0F2A26]">
+                    PKR 2,500
+                  </span>
+                  <span className="text-sm font-medium text-zinc-500">/ month</span>
+                </div>
+                <p className="mt-1.5 text-xs font-semibold text-zinc-500">
+                  1 user &middot; 1 branch
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                  POS billing, Offline billing with auto cloud-sync, inventory, Udhaar Khata, daily reports, Excel import, and Urdu WhatsApp support.
+                </p>
+              </div>
+              <div className="mt-6">
                 <Button
                   asChild
                   variant="outline"
-                  className="rounded-xl border-zinc-300 text-[#0F2A26] hover:bg-zinc-100 h-12 px-5 text-sm font-semibold"
+                  size="lg"
+                  className="w-full rounded-lg border-[#167c70] text-[#0F2A26] hover:bg-[#EAF4EF] font-semibold h-11 text-sm"
                 >
-                  <Link href="/blog/switch-pos-software-without-losing-data/">
-                    Read Full Migration Guide
-                  </Link>
+                  <a
+                    href={`${contactInfo.signupUrl}?plan=starter`}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-track-location="karachi_pricing_starter"
+                  >
+                    Start free trial
+                  </a>
                 </Button>
               </div>
             </div>
 
-            {/* Infographic Roadmap */}
-            <div className="lg:col-span-6 flex flex-col justify-center">
-              <MigrationRoadmapCard />
-              <div className="mt-3.5 text-center">
-                <span className="inline-flex flex-wrap items-center justify-center gap-1.5 text-xs font-semibold text-zinc-600">
-                  <span>Existing Spreadsheets</span>
-                  <span className="text-[#167c70] font-bold">&rarr;</span>
-                  <span>Column Mapping Assistance</span>
-                  <span className="text-[#167c70] font-bold">&rarr;</span>
-                  <span>Live POS Product Catalogue</span>
-                </span>
-              </div>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 9: SOCIAL PROOF & REAL KARACHI CASE STUDY */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-3xl text-center mb-12 sm:mb-16">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-              Verified Implementations
-            </span>
-            <h3 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-              Proven Results for Karachi Businesses
-            </h3>
-            <p className="mt-4 text-base sm:text-lg leading-relaxed text-zinc-600">
-              See how real enterprises in Karachi transitioned from manual registers to organized cloud point of sale operations.
-            </p>
-          </div>
-
-          {/* Real Karachi Case Study Card */}
-          <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#E4E2DA] bg-[#FAF9F5] shadow-sm">
-            <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-              <div className="md:col-span-5 relative min-h-[240px] bg-zinc-200">
-                <Image
-                  src="/images/case-studies/farhan-caterers.webp"
-                  alt="Farhan Caterers event catering setup in Karachi"
-                  width={1024}
-                  height={682}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                  sizes="(min-width: 768px) 380px, 100vw"
-                />
-              </div>
-              <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between text-xs font-semibold text-zinc-500 mb-2">
-                    <span className="text-[#167c70] font-bold">Event Catering &bull; Karachi</span>
-                    <span>Verified Case Study</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-[#0F2A26]">
-                    Farhan Caterers: Streamlining Event Bookings &amp; Tax Invoicing
-                  </h3>
-                  <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
-                    Farhan Ahmed replaced a diary-and-spreadsheet booking process with Hulm POS to handle advance wedding reservations, ingredient costing, and FBR-compliant billing across simultaneous events in Karachi.
+            {/* GROWTH */}
+            <div className="flex flex-col justify-between rounded-2xl border-2 border-[#167c70] bg-[#FAF9F5]/60 p-6 sm:p-7 shadow-sm">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
+                    GROWTH
                   </p>
+                  <span className="rounded-full bg-[#167c70]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#167c70]">
+                    Popular
+                  </span>
                 </div>
-                <div className="mt-6 pt-4 border-t border-zinc-200/80 flex items-center justify-between">
-                  <span className="text-xs font-medium text-zinc-500">Client: Farhan Ahmed, Owner</span>
-                  <Link
-                    href="/pos-case-studies/farhan-caterers-pos-karachi/"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#167c70] hover:underline"
+                <div className="mt-3 flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold text-[#0F2A26]">
+                    PKR 5,500
+                  </span>
+                  <span className="text-sm font-medium text-zinc-500">/ month</span>
+                </div>
+                <p className="mt-1.5 text-xs font-semibold text-zinc-500">
+                  5 users &middot; 2 branches
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                  Everything in Starter plus customer CRM &amp; loyalty, vendor &amp; purchase orders, stock transfers, and advanced reports.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full rounded-lg bg-[#F2B544] hover:bg-[#e5a632] text-[#0F2A26] font-bold h-11 text-sm"
+                >
+                  <a
+                    href={`${contactInfo.signupUrl}?plan=growth`}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-track-location="karachi_pricing_growth"
                   >
-                    Read Full Case Study <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    Start free trial
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            {/* BUSINESS */}
+            <div className="flex flex-col justify-between rounded-2xl border border-[#E4E2DA] bg-white p-6 sm:p-7 shadow-2xs">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-zinc-500">
+                  BUSINESS
+                </p>
+                <div className="mt-3 flex items-baseline gap-1.5">
+                  <span className="text-3xl font-extrabold text-[#0F2A26]">
+                    PKR 11,000
+                  </span>
+                  <span className="text-sm font-medium text-zinc-500">/ month</span>
                 </div>
+                <p className="mt-1.5 text-xs font-semibold text-zinc-500">
+                  10 users &middot; 5 branches
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600">
+                  Everything in Growth plus multi-branch operational view, accounting dashboards, automation workflows, and API integrations.
+                </p>
+              </div>
+              <div className="mt-6">
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="w-full rounded-lg border-[#167c70] text-[#0F2A26] hover:bg-[#EAF4EF] font-semibold h-11 text-sm"
+                >
+                  <a
+                    href={`${contactInfo.signupUrl}?plan=business`}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-track-location="karachi_pricing_business"
+                  >
+                    Start free trial
+                  </a>
+                </Button>
               </div>
             </div>
           </div>
 
-          {/* Testimonial Placeholder Slot: Only renders verified reviews */}
-          <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-dashed border-zinc-300 p-6 text-center text-xs text-zinc-500">
-            <p className="font-semibold text-zinc-700">Customer Testimonial Verification Policy:</p>
-            <p className="mt-1">
-              Per strict data accuracy guidelines, individual merchant quotes and reviews are rendered only upon written client consent and independent verification.
-            </p>
-            <p className="mt-1 font-mono text-[11px] text-zinc-400">
-              [VERIFY: Real Karachi Merchant Reviews - Awaiting signed attribution before DOM inclusion]
-            </p>
+          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
+            Prices exclude hardware and applicable sales tax. No contract. 14-day free trial, no card. Need 6+ branches or custom setup?{" "}
+            <a
+              href={whatsappUrl("Hi Hulm, I want to discuss POS pricing and multi-branch tiers for Karachi.")}
+              target="_blank"
+              rel="noreferrer"
+              data-track-location="karachi_pricing_whatsapp"
+              className="font-semibold text-[#167c70] underline underline-offset-2 hover:text-[#0F2A26]"
+            >
+              Get a quote on WhatsApp
+            </a>
+            .
+          </p>
+        </Container>
+      </section>
+
+      {/* SECTION 8: SWITCH FROM EXCEL OR AN OLD POS IN 3 STEPS */}
+      <Section className="py-14 sm:py-18 bg-[#F7FAF8] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            Switch from Excel or an old POS in 3 steps
+          </h2>
+
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {migrationSteps.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-[#E4E2DA] bg-white p-6"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#167c70] text-xs font-bold text-white">
+                  {item.step}
+                </span>
+                <h3 className="mt-4 text-base font-bold text-[#0F2A26]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </Section>
 
-      {/* SECTION 10: MULTI-BRANCH POS FOR KARACHI */}
+      {/* SECTION 9: MULTI-BRANCH POS FOR KARACHI */}
       <section className="py-16 sm:py-20 lg:py-24 bg-[#FAF9F5] border-b border-[#E4E2DA]">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1255,15 +901,15 @@ export default function KarachiPosPage() {
               </p>
             </div>
 
-            {/* Multi-Branch Diagram without Lahore in filename or alt */}
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-zinc-200 bg-white p-3 shadow-md">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-zinc-100">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#f5f8f6]">
                   <Image
-                    src="/images/uploads/2026/11/retail-stock-transfer-diagram-karachi.webp"
-                    alt="Multi-branch POS architecture showing central cloud system connected to multiple branch retail locations in Karachi"
-                    width={2756}
-                    height={1689}
+                    src="/images/local/karachi-multi-branch-hub.png"
+                    alt="Central Hulm POS Admin Panel managing 3 connected Karachi branches: Saddar, Clifton, and Gulshan-e-Iqbal"
+                    width={2280}
+                    height={1425}
+                    quality={95}
                     loading="lazy"
                     className="h-full w-full object-cover"
                     sizes="(min-width: 1024px) 560px, calc(100vw - 32px)"
@@ -1283,7 +929,7 @@ export default function KarachiPosPage() {
         </Container>
       </section>
 
-      {/* SECTION 11: LOCAL SETUP AND SUPPORT IN KARACHI */}
+      {/* PRESERVED SECTION 3: LOCAL SETUP AND SUPPORT IN KARACHI */}
       <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
         <Container className="max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -1300,16 +946,6 @@ export default function KarachiPosPage() {
               <p className="text-base sm:text-lg leading-relaxed text-zinc-600">
                 Choosing a dependable <strong>POS in Karachi</strong> ensures your counter operations receive responsive onboarding and prompt WhatsApp troubleshooting when questions arise. Our team is located right here in Karachi, providing dedicated setup assistance and cashier training.
               </p>
-
-              {/* Truthful onboarding statement */}
-              <div className="rounded-2xl border border-emerald-200/90 bg-[#F7FAF9] p-5 text-sm text-zinc-700 leading-relaxed">
-                <p>
-                  <strong>How Onboarding Works:</strong> To provide rapid turnaround times across all districts, onboarding, database imports, and cashier training are delivered remotely via WhatsApp, phone, and screen-sharing sessions by our Karachi product team.
-                </p>
-                <p className="mt-2 text-xs text-zinc-500">
-                  [VERIFY: In-person on-site deployment visits - Available exclusively for custom enterprise multi-branch retail contracts]
-                </p>
-              </div>
 
               {/* Supported Commercial Hubs Box */}
               <div className="rounded-2xl border border-[#E4E2DA] bg-[#FAF9F5] p-5 sm:p-6 space-y-3">
@@ -1410,238 +1046,88 @@ export default function KarachiPosPage() {
               </div>
             </div>
           </div>
+
+          {/* Case Studies Carousel (3 cards visible on desktop) */}
+          <div id="karachi-case-studies" className="mt-14 pt-10 border-t border-[#E4E2DA]">
+            <KarachiCaseStudiesCarousel items={karachiCaseStudies} />
+            <p className="mt-5 text-xs text-zinc-500">
+              Reviewed by{" "}
+              <Link
+                href="/author/hulm-solutions-editorial-team/"
+                className="underline hover:text-[#0F2A26]"
+              >
+                Hulm Solutions Editorial Team
+              </Link>
+              . Updated {LAST_UPDATED_DATE}.{" "}
+              <Link href="/editorial-policy/" className="underline hover:text-[#0F2A26]">
+                Editorial Policy
+              </Link>
+            </p>
+          </div>
         </Container>
       </Section>
 
-      {/* SECTION 12: SHORT LEAD FORM */}
-      <section id="demo-form" className="py-16 sm:py-20 lg:py-24 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container className="max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#167c70]/20 bg-[#167c70]/6 px-3.5 py-1 text-xs font-semibold text-[#167c70]">
-                <Sparkles className="h-3.5 w-3.5 text-[#167c70]" />
-                <span>30-Minute Tailored Session</span>
-              </div>
+      {/* SECTION 9: POS SOFTWARE IN KARACHI: FAQ */}
+      <Section className="py-14 sm:py-18 bg-[#F7FAF8] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            POS software in Karachi: FAQ
+          </h2>
 
-              <h3 className="text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl leading-[1.2]">
-                Book a Free Hulm POS Demo in Karachi
-              </h3>
-
-              <p className="text-base sm:text-lg leading-relaxed text-zinc-600">
-                Tell us about your business setup. Our Karachi product specialists will walk you through checkout speed, Excel data imports, stock tracking, and reports tailored to your store.
-              </p>
-
-              <div className="rounded-2xl border border-[#E4E2DA] bg-white p-6 shadow-2xs space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F2A26]">
-                  What you will see in your demo:
-                </h3>
-
-                <ul className="space-y-3.5 text-sm text-zinc-700">
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#0F2A26]">Live Checkout &amp; Billing:</strong> Barcode scanning, discount controls, itemized tax calculation, and thermal receipt printing.
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#0F2A26]">Excel Catalogue Import:</strong> Review your spreadsheet columns so you can migrate products without manual typing.
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#0F2A26]">Inventory &amp; Reorders:</strong> Real-time stock counts, low-stock alerts, and purchase order tracking.
-                    </div>
-                  </li>
-                  <li className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                    <div>
-                      <strong className="text-[#0F2A26]">Udhaar Khata &amp; Branches:</strong> Customer credit ledgers and multi-location management.
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/70 p-4 text-xs text-emerald-950">
-                <span className="font-medium">Need immediate assistance?</span>
-                <a
-                  href={whatsappUrl("Hi Hulm, I want to book a POS demo for my Karachi business.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 font-bold text-[#167c70] hover:text-[#0F2A26] shrink-0"
-                >
-                  <WhatsAppIcon size={15} /> Chat on WhatsApp Directly
-                </a>
-              </div>
-            </div>
-
-            {/* Rebuilt 3-field demo form */}
-            <div className="lg:col-span-6">
-              <KarachiDemoForm compactHeader={true} />
-            </div>
+          <div className="mt-7">
+            <FaqDetails items={karachiFaqs} openFirst={true} />
           </div>
         </Container>
-      </section>
+      </Section>
 
-      {/* SECTION 13: FREQUENTLY ASKED QUESTIONS */}
-      <Section data-reveal className="py-16 sm:py-20 lg:py-24 bg-white border-b border-[#E4E2DA]">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#167c70]">
-                Common Questions
-              </span>
-              <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">
-                Frequently asked questions
-              </h2>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-600">
-                Direct answers to common questions about pricing, hardware, FBR rules, SRB compliance, and data imports for Karachi retail and food businesses.
+      {/* SECTION 10: FINAL CTA */}
+      <section className="py-14 sm:py-18 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <div className="relative overflow-hidden rounded-3xl bg-[#0F2A26] px-6 py-10 sm:px-12 sm:py-14 text-center text-white shadow-xl border border-[#167c70]/30">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.07] bg-repeat bg-center bg-[url('/images/home/cta-bg-pattern.webp')] bg-[length:560px]"
+            />
+            <div className="relative z-10 mx-auto max-w-2xl">
+              <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#F2B544]">
+                START YOUR 14-DAY FREE TRIAL
               </p>
-              <div className="mt-6">
+              <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white text-balance">
+                Ready to run your Karachi business from one cloud POS?
+              </h2>
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-200">
+                Get fast barcode billing, Offline billing with auto cloud-sync, live stock alerts, Udhaar Khata, and multi-branch reporting from PKR 2,500/month. No credit card required, cancel anytime.
+              </p>
+              <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <Button
                   asChild
-                  variant="outline"
-                  className="rounded-xl border-zinc-300 text-[#0F2A26] hover:bg-zinc-100 text-sm font-semibold"
+                  size="lg"
+                  className="rounded-lg bg-[#F2B544] hover:bg-[#e5a632] text-[#0F2A26] font-bold h-12 px-7 text-sm shadow-sm"
                 >
                   <a
-                    href={whatsappUrl("I have a question about Hulm POS in Karachi.")}
+                    href={contactInfo.signupUrl}
                     target="_blank"
                     rel="noreferrer"
+                    data-track-location="karachi_final_cta_trial"
                   >
-                    <WhatsAppIcon size={16} className="mr-2 text-[#25D366]" /> Ask on WhatsApp
+                    Start 14-day free trial <ArrowRight className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-lg bg-white hover:bg-zinc-100 text-[#0F2A26] font-semibold h-12 px-7 text-sm shadow-sm"
+                >
+                  <a
+                    href={whatsappUrl("Hi Hulm, I want to start a 14-day free trial or book a demo for my Karachi business.")}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-track-location="karachi_final_cta_whatsapp"
+                  >
+                    <WhatsAppIcon size={18} className="mr-2" /> Chat on WhatsApp
                   </a>
                 </Button>
               </div>
-            </div>
-
-            {/* Server-rendered FAQ details items (all answers present in HTML) */}
-            <div className="lg:col-span-8">
-              <FaqDetails items={karachiFaqs} openFirst={true} />
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* RELATED GUIDES BLOCK */}
-      <Section data-reveal className="py-12 sm:py-16 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto max-w-4xl">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg sm:text-xl font-bold text-[#0F2A26]">
-                Related POS Guides &amp; Resources for Pakistani Merchants
-              </h3>
-              <span className="sm:hidden text-[11px] font-semibold text-[#167c70]">Swipe 👉</span>
-            </div>
-            <div className="flex sm:grid gap-4 overflow-x-auto sm:overflow-visible pb-3 sm:pb-0 snap-x snap-mandatory scrollbar-none px-4 -mx-4 sm:px-0 sm:mx-0 sm:grid-cols-2 lg:grid-cols-3 touch-pan-x">
-              <Link
-                href="/pricing/"
-                className="w-[84vw] max-w-[320px] shrink-0 sm:shrink sm:w-auto snap-center rounded-xl border border-[#E4E2DA] bg-white p-4 hover:border-[#167c70] transition-colors flex flex-col justify-between shadow-2xs sm:shadow-none"
-              >
-                <div>
-                  <h4 className="font-bold text-[#0F2A26]">POS Software Price in Pakistan (2026 Guide)</h4>
-                  <p className="mt-1 text-xs text-zinc-500">Hardware, monthly subscriptions, and FBR setup costs.</p>
-                </div>
-                <span className="mt-3 text-xs font-semibold text-[#167c70] flex items-center gap-1">
-                  View Pricing Guide <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-
-              <Link
-                href="/fbr-integrated-pos-pakistan/"
-                className="w-[84vw] max-w-[320px] shrink-0 sm:shrink sm:w-auto snap-center rounded-xl border border-[#E4E2DA] bg-white p-4 hover:border-[#167c70] transition-colors flex flex-col justify-between shadow-2xs sm:shadow-none"
-              >
-                <div>
-                  <h4 className="font-bold text-[#0F2A26]">FBR vs SRB for Karachi Businesses</h4>
-                  <p className="mt-1 text-xs text-zinc-500">Federal goods vs Sindh service tax invoicing requirements.</p>
-                </div>
-                <span className="mt-3 text-xs font-semibold text-[#167c70] flex items-center gap-1">
-                  Read Tax Guide <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-
-              <Link
-                href="/blog/switch-pos-software-without-losing-data/"
-                className="w-[84vw] max-w-[320px] shrink-0 sm:shrink sm:w-auto snap-center rounded-xl border border-[#E4E2DA] bg-white p-4 hover:border-[#167c70] transition-colors flex flex-col justify-between shadow-2xs sm:shadow-none"
-              >
-                <div>
-                  <h4 className="font-bold text-[#0F2A26]">How to Switch POS Software Without Losing Data</h4>
-                  <p className="mt-1 text-xs text-zinc-500">5-step migration framework for Excel catalogues and credit ledgers.</p>
-                </div>
-                <span className="mt-3 text-xs font-semibold text-[#167c70] flex items-center gap-1">
-                  Read Migration Steps <ArrowRight className="h-3 w-3" />
-                </span>
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </Section>
-
-      {/* FINAL CTA BAND */}
-      <section className="relative overflow-hidden bg-[#0F2A26] py-16 sm:py-20 lg:py-24 text-white text-center pb-24 md:pb-20">
-        <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0 opacity-10" />
-        <Container className="relative z-10">
-          <div className="mx-auto max-w-3xl">
-            <span className="inline-block rounded-full bg-[#167c70]/20 px-3.5 py-1 text-xs font-semibold text-[#7ae582] tracking-wide mb-4">
-              Fast Checkout &bull; Real-Time Inventory &bull; Multi-Branch
-            </span>
-            <h3 className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Ready to Upgrade Your Point of Sale in Karachi?
-            </h3>
-            <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-300">
-              Stop struggling with slow manual registers and disconnected spreadsheets. Modernize your store with cloud POS software designed for retail counters, restaurants, and pharmacies.
-            </p>
-            <p className="mt-3 text-sm sm:text-base font-semibold text-[#7ae582]">
-              Starter plan starts at PKR 2,500/month with a full 14-day free trial.
-            </p>
-
-            <div className="mt-8 flex flex-col justify-center items-center gap-3 sm:flex-row">
-              <Button
-                asChild
-                size="lg"
-                className="w-full sm:w-auto rounded-full bg-[#167c70] hover:bg-[#1ebe5d] text-white shadow-md px-8 h-12 text-sm font-bold"
-              >
-                <a
-                  href={contactInfo.signupUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track-location="karachi_final_trial"
-                >
-                  Start Your 14-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto rounded-full border-zinc-600 bg-white/5 hover:bg-white/10 text-white px-7 h-12 text-sm font-semibold"
-              >
-                <a
-                  href={whatsappUrl("Hi Hulm, I want to book a POS demo for my business in Karachi.")}
-                  target="_blank"
-                  rel="noreferrer"
-                  data-track-location="karachi_final_whatsapp"
-                >
-                  <WhatsAppIcon size={16} className="mr-2 text-[#25D366]" /> Chat with Karachi Team on WhatsApp
-                </a>
-              </Button>
-            </div>
-
-            <p className="mt-4 text-xs text-zinc-400">
-              No credit card required for 14-day trial &bull; Assisted Excel product data import &bull; WhatsApp support in Urdu
-            </p>
-
-            {/* Visible Byline and Editorial Policy link */}
-            <div className="mt-10 pt-6 border-t border-zinc-800 text-xs text-zinc-400">
-              <span>Reviewed by Hulm Solutions Editorial Team </span>
-              <span className="font-mono text-zinc-500">[VERIFY: Lead Technical Editor, Karachi Operations]</span>
-              <span className="mx-2">&bull;</span>
-              <span>Last updated: {LAST_UPDATED_DATE}</span>
-              <span className="mx-2">&bull;</span>
-              <Link href="/editorial-policy/" className="underline hover:text-white">
-                Editorial &amp; Verification Policy
-              </Link>
             </div>
           </div>
         </Container>

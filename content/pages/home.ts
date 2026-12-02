@@ -49,10 +49,10 @@ export const homeContent = {
     primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Watch a Demo", href: "https://www.youtube.com/watch?v=NNwtC-uayeY" },
     proof: [
-      "Customer and vendor ledgers",
       "FBR-integrated invoices",
       "Multi-branch",
-      "Easy switch from old POS to HulmPOS",
+      "Offline billing with auto cloud-sync",
+      "Switch to HulmPOS Easily",
     ],
     offer: "From PKR 2,500/month · No credit card required",
   },
@@ -97,7 +97,7 @@ export const homeContent = {
       {
         label: "Sell",
         title: "A faster, simpler checkout",
-        bullets: ["Cloud-based", "Customer records", "Digital sales history"],
+        bullets: ["Cloud-based", "Customer records", "Digital sales history", "Offline billing with auto cloud-sync"],
         href: "/features/",
         linkLabel: "Explore features",
       },
@@ -371,6 +371,10 @@ export const homeContent = {
         link: { label: "Mobile POS module", href: "/mobile-pos/" },
       },
       {
+        q: "Does Hulm POS work offline?",
+        a: "Yes. Hulm POS supports offline billing, so your cashier can keep making sales when the internet drops. Once the connection returns, your sales sync automatically to the cloud, and your stock, ledgers and reports stay up to date across branches.",
+      },
+      {
         q: "Which hardware works with Hulm?",
         a: "Hulm works seamlessly with any standard POS hardware, including thermal receipt printers (USB, LAN, and Bluetooth), USB and wireless barcode scanners, cash drawers, and barcode label printers. Because Hulm is web-based, you can use your existing computers, tablets, or phones without purchasing expensive proprietary hardware.",
         link: { label: "POS hardware guide", href: "/pos-hardware/" },
@@ -399,6 +403,7 @@ export const homeContent = {
       "Multi-branch inventory",
       "Retail, restaurant & pharmacy editions",
       "Customer & vendor ledgers",
+      "Offline billing with auto cloud-sync",
       "From PKR 2,500/month · Free 14-day trial",
     ],
   },

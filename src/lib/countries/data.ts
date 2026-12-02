@@ -92,8 +92,8 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       "description": "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 14-day free trial."
     },
     "hero": {
-      "h1": "POS Software in Saudi Arabia: Cloud Point of Sale Built for ZATCA e-Invoicing",
-      "subtitle": "Hulm is a cloud POS system for Saudi shops, restaurants, pharmacies and salons. Bill in riyals, issue e-invoices that follow ZATCA rules, track stock live and run every branch from one screen. Plans start at SAR 89.99 per month.",
+      "h1": "POS Software in Saudi Arabia: ZATCA-Ready Cloud Point of Sale",
+      "subtitle": "Hulm is a cloud POS system for Saudi shops, restaurants, pharmacies and salons. Bill in riyals, issue e-invoices that follow ZATCA rules, track stock live and run every branch from one screen. Plans start at SAR 110 per month.",
       "rating": "5.0/5",
       "reviewsCount": "100+ Businesses",
       "uptime": "99.9%"
@@ -101,7 +101,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     "copy": {
       "overviewHeading": "What is the best POS software in Saudi Arabia?",
       "overview": [
-        "The best POS software for a Saudi business is one that issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, from SAR 89.99 per month with a 14-day free trial and no credit card.",
+        "The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, from SAR 110 per month with a 14-day free trial and no credit card.",
         "Whether you run one shop in Riyadh or branches in Jeddah and Dammam, Hulm gives you one cloud POS system to bill in riyals, issue compliant e-invoices, track stock live and run every counter from a single screen."
       ],
       "whyHeading": "Why Saudi businesses outgrow manual billing and basic POS tools",
@@ -217,34 +217,26 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     "faqs": [
       {
         "question": "What is the best POS software in Saudi Arabia?",
-        "answer": "The best POS software in Saudi Arabia supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reporting. Hulm POS combines these in one cloud system with a 14-day free trial."
+        "answer": "One that supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reports. Hulm POS combines these in one cloud system with a 14-day free trial."
       },
       {
         "question": "Does Hulm POS support ZATCA Phase 2 e-invoicing?",
-        "answer": "Yes. Hulm supports the Phase 2 workflow, including QR codes, required invoice fields and Fatoora connection support. Readiness depends on your ZATCA registration and credentials, so our team confirms the setup before you go live."
+        "answer": "Yes. Hulm supports the Phase 2 workflow, including QR codes, required invoice fields and Fatoora connection support. Readiness depends on your ZATCA registration and credentials, so we confirm setup before go-live."
       },
       {
         "question": "How much does POS software cost in Saudi Arabia?",
-        "answer": "Cloud POS software in Saudi Arabia typically runs on a monthly subscription. Hulm plans start at SAR 89.99 per month, with a free 14-day trial. Hardware such as printers and scanners is extra and optional."
-      },
-      {
-        "question": "What is cloud POS?",
-        "answer": "Cloud POS is point of sale software that runs in a web browser and stores data online. You get live sales and stock from any device, automatic updates and no server to maintain."
-      },
-      {
-        "question": "Is Hulm a good POS system for small business in KSA?",
-        "answer": "Yes. A small shop can start on one device, pay monthly and add branches later. No special hardware is required beyond a browser-enabled device and a receipt printer."
+        "answer": "Cloud POS usually runs on a monthly subscription. Hulm starts at SAR 110 per month, excluding 15% VAT, with a 14-day free trial. Printers and scanners are extra and optional."
       },
       {
         "question": "Can I use Hulm in Arabic?",
-        "answer": "Hulm supports bilingual Arabic and English invoice layouts, enabling compliant receipts and clear itemized line items for your customers."
+        "answer": "Hulm supports bilingual Arabic and English invoice layouts, so receipts show clear itemised lines to your customers."
       },
       {
         "question": "How is VAT handled?",
-        "answer": "You set VAT per product during setup. Hulm applies the rate and shows it on each invoice. The standard VAT rate in Saudi Arabia is 15%. Confirm product-specific rules with your tax adviser."
+        "answer": "You set VAT per product during setup. Hulm applies the rate and shows it on every invoice. The standard rate in Saudi Arabia is 15%. Confirm product-specific rules with your tax adviser."
       },
       {
-        "question": "Can I manage branches in Riyadh, Jeddah and Dammam from one account?",
+        "question": "Can I manage Riyadh, Jeddah and Dammam branches from one account?",
         "answer": "Yes. One dashboard shows stock, sales and staff activity for every branch, and user roles control access."
       },
       {
@@ -260,8 +252,8 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
         "answer": "Hulm is cloud-based and needs internet. Keep a mobile hotspot as backup."
       },
       {
-        "question": "How do I get started?",
-        "answer": "Start the free trial, add your products, and message us on WhatsApp. We help with setup and ZATCA invoicing so you can sell the same day."
+        "question": "Is Hulm a good POS for a small business in KSA?",
+        "answer": "Yes. Start on one device, pay monthly and add branches later. No special hardware beyond a browser device and a receipt printer."
       }
     ]
   },

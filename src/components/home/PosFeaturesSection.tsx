@@ -55,8 +55,9 @@ const jobGroups: JobGroup[] = [
       "Returns",
       "Keyboard shortcuts",
       "Shifts and cash",
+      "Offline billing with auto cloud-sync",
     ],
-    footerHighlight: "6 counter tools",
+    footerHighlight: "7 counter tools",
     footerStatus: "Live in Starter",
   },
   {

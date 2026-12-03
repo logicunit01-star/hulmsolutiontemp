@@ -8,7 +8,7 @@ export type LeadPayload = {
   industry?: string;
   message?: string;
   plan?: string;
-  source: "contact" | "demo" | "final_cta";
+  source: "contact" | "demo" | "final_cta" | "industries";
   company_website?: string;
 };
 

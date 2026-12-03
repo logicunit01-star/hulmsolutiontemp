@@ -1,14 +1,19 @@
 import { NextResponse } from "next/server";
+import { sendLeadEmail } from "@/lib/lead-email";
 
 /**
- * Lead capture endpoint used by the contact form, the book-a-demo form and the final CTA form.
+ * Lead capture endpoint used by all site forms (/contact/, final CTA, city demo forms, KSA form).
  *
- * Delivery (configure at least one in Netlify environment variables):
- *   LEAD_WEBHOOK_URL  - receives the lead as JSON (Zapier, Make, n8n, Google Apps Script, CRM)
- *   RESEND_API_KEY + SALES_EMAIL (+ LEAD_FROM_EMAIL) - emails the lead to sales via Resend
- * If neither is configured the endpoint returns 503 and the form falls back to WhatsApp,
- * so a lead is never silently lost.
+ * Delivery channels:
+ *   1. HubSpot Forms API (HUBSPOT_PORTAL_ID + HUBSPOT_FORM_ID)
+ *   2. Email to info@hulmsolutions.com (override via LEAD_TO_EMAIL / SALES_EMAIL):
+ *      - cPanel / standard SMTP: SMTP_HOST + SMTP_USER + SMTP_PASS (+ SMTP_PORT, SMTP_SECURE, LEAD_FROM_EMAIL)
+ *      - Resend API fallback: RESEND_API_KEY (+ LEAD_FROM_EMAIL)
+ *   3. Optional JSON webhook: LEAD_WEBHOOK_URL (Zapier, Make, n8n, CRM)
+ *
+ * If no channel accepts the lead, the endpoint returns 502/503 and the form falls back to WhatsApp.
  */
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type LeadInput = {
@@ -55,7 +60,7 @@ export async function POST(request: Request) {
     submittedAt: new Date().toISOString(),
   };
 
-  if (!lead.name || !/^\+?[\d\s()-]{9,20}$/.test(lead.phone)) {
+  if (!lead.name || !/^\+?[\d\s()-]{7,25}$/.test(lead.phone)) {
     return NextResponse.json({ ok: false, error: "validation" }, { status: 422 });
   }
   if (lead.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) {
@@ -164,29 +169,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const resendKey = process.env.RESEND_API_KEY;
-  const salesEmail = process.env.SALES_EMAIL;
-  if (resendKey && salesEmail) {
-    const lines = Object.entries({ ...lead, attribution: JSON.stringify(lead.attribution) })
-      .filter(([, v]) => v)
-      .map(([k, v]) => `${k}: ${v}`)
-      .join("\n");
-    deliveries.push(
-      fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: process.env.LEAD_FROM_EMAIL || "Hulm Website <website@hulmsolutions.com>",
-          to: salesEmail.split(",").map((s) => s.trim()),
-          reply_to: lead.email || undefined,
-          subject: `New ${lead.source} lead: ${lead.name}${lead.businessName ? ` (${lead.businessName})` : ""}`,
-          text: lines,
-        }),
-      })
-        .then((r) => r.ok)
-        .catch(() => false),
-    );
-  }
+  deliveries.push(sendLeadEmail(lead));
 
   if (!deliveries.length) {
     return NextResponse.json({ ok: false, error: "not_configured" }, { status: 503 });

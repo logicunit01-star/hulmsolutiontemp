@@ -33,7 +33,7 @@ import { homeContent } from "@content/pages/home";
 export const metadata: Metadata = {
   title: { absolute: "POS Software in Karachi from PKR 2,500/mo | Hulm POS" },
   description:
-    "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
+    "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
   alternates: {
     canonical: "/pos-software-karachi/",
     types: SITE_FEEDS,
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: "en_PK",
     title: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
     description:
-      "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
+      "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
     url: "/pos-software-karachi/",
     images: [
       {
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
     description:
-      "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
+      "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
     images: ["/images/product/pos-checkout-screen.webp"],
   },
 };
@@ -132,20 +132,20 @@ const karachiCaseStudies: readonly KarachiCaseStudyItem[] = [
   },
 ];
 
-const LAST_UPDATED_DATE = "December 2, 2026";
-const LAST_UPDATED_ISO = "2026-12-02";
+const LAST_UPDATED_DATE = "December 3, 2026";
+const LAST_UPDATED_ISO = "2026-12-03";
 
 const heroTrustItems = [
   "No card needed",
-  "Urdu WhatsApp support",
-  "Karachi team",
-  "We import your Excel list",
+  "Urdu & English interface",
+  "Works offline, syncs automatically",
+  "Switch to HulmPOS Easily",
 ] as const;
 
 const coreFeatures = [
   {
     title: "Billing",
-    desc: "Barcode scan, cash or card, 80mm and 58mm thermal receipts, plus Offline billing with auto cloud-sync.",
+    desc: "Barcode scan, cash or card, 80mm and 58mm thermal receipts. Keeps billing when the internet drops and syncs to the cloud automatically.",
   },
   {
     title: "Inventory",
@@ -166,6 +166,10 @@ const coreFeatures = [
   {
     title: "Multi-branch",
     desc: "One catalogue, stock transfers and branch-wise reports.",
+  },
+  {
+    title: "Urdu & English",
+    desc: "Switch the POS between Urdu and English anytime. Cashiers work in the language they're comfortable with.",
   },
 ] as const;
 
@@ -239,10 +243,87 @@ const karachiLocalities = [
   "Zamzama Commercial",
 ];
 
+const comparisonRows = [
+  {
+    label: "Price",
+    hulm: "From PKR 2,500/mo",
+    excel: "Free / one-time",
+    generic: "Usually in USD",
+  },
+  {
+    label: "Works offline, auto-sync",
+    hulm: "Yes",
+    excel: "Local only",
+    generic: "Varies",
+  },
+  {
+    label: "Urdu & English",
+    hulm: "Yes",
+    excel: "No",
+    generic: "Often English only",
+  },
+  {
+    label: "Udhaar Khata",
+    hulm: "Yes",
+    excel: "Manual",
+    generic: "Often missing",
+  },
+  {
+    label: "FBR / SRB invoices",
+    hulm: "Yes",
+    excel: "No",
+    generic: "Often not local",
+  },
+  {
+    label: "Karachi support",
+    hulm: "Yes, Urdu WhatsApp",
+    excel: "None",
+    generic: "Remote, overseas",
+  },
+  {
+    label: "Multi-branch",
+    hulm: "Yes, Growth & Business",
+    excel: "Hard",
+    generic: "Yes",
+  },
+] as const;
+
+const hardwareRequirements = [
+  {
+    name: "PC, laptop or tablet",
+    desc: "use what you already have. Runs in any browser.",
+  },
+  {
+    name: "80mm or 58mm thermal printer (USB)",
+    desc: "for receipts.",
+  },
+  {
+    name: "Barcode scanner (USB or wireless)",
+    desc: "for fast billing.",
+  },
+  {
+    name: "Cash drawer (optional)",
+    desc: "opens when the receipt prints.",
+  },
+] as const;
+
+const taxComparisonRows = [
+  {
+    business: "Retail, pharmacy, electronics, jewellery",
+    usually: "FBR (Tier-1 must integrate)",
+    prints: "FBR invoice number and QR code",
+  },
+  {
+    business: "Restaurants, cafes, caterers, salons",
+    usually: "SRB (Sindh service tax)",
+    prints: "Invoice with your SNTN and tax rate",
+  },
+] as const;
+
 const karachiFaqs: readonly FaqDetailsItem[] = [
   {
     q: "How much does POS software cost in Karachi?",
-    a: "Hulm POS Starter costs PKR 2,500 per month for one branch. Hardware and sales tax are extra. Multi-branch plans are quoted by tier. The 14-day trial needs no card.",
+    a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 14-day free trial, no card.",
   },
   {
     q: "Which POS is best for a small shop in Karachi?",
@@ -258,7 +339,7 @@ const karachiFaqs: readonly FaqDetailsItem[] = [
   },
   {
     q: "Does it work without internet or in load-shedding?",
-    a: "Offline billing with auto cloud-sync lets your counter keep selling when broadband drops, syncing receipts automatically once reconnected. Use a 4G hotspot as backup and a UPS for the counter PC and printer.",
+    a: "Yes. Hulm POS keeps billing when the internet drops. Sales are saved on the device and sync to the cloud automatically once you reconnect. Keep a UPS for the PC and printer during load-shedding.",
   },
   {
     q: "What hardware do I need?",
@@ -270,7 +351,27 @@ const karachiFaqs: readonly FaqDetailsItem[] = [
   },
   {
     q: "Can I manage several branches from one POS?",
-    a: "Yes. Higher plans give one catalogue, stock transfers and branch-wise sales reports across your Karachi outlets.",
+    a: "Yes. Growth supports 2 branches and Business supports 5. For 6+ branches, we quote a custom plan.",
+  },
+  {
+    q: "Is Hulm POS available in Urdu?",
+    a: "Yes. Use Hulm POS in Urdu or English and switch anytime.",
+  },
+  {
+    q: "How long does setup take?",
+    a: "Just sign up, sign in and open your dashboard. You can check out in 10 minutes.",
+  },
+  {
+    q: "Is my data safe?",
+    a: "Yes. Your data is stored on cloud-based storage.",
+  },
+  {
+    q: "Is there free POS software in Karachi?",
+    a: "Free tools exist but usually lack FBR/SRB invoices and local support. Hulm POS offers a 14-day free trial with no card, then plans from PKR 2,500/month.",
+  },
+  {
+    q: "Can I move from Excel or another POS?",
+    a: "Yes. Send your .xlsx or .csv and we map and test the import.",
   },
 ];
 
@@ -278,35 +379,55 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Hulm Solutions",
-      url: SITE_URL,
-      logo: `${SITE_URL}/images/logo/hulm-logo-600.png`,
-      sameAs: [
-        "https://www.linkedin.com/company/hulm-solutions/",
-        "https://www.instagram.com/hulmsolutions",
-        "https://www.youtube.com/@Hulmsolutions",
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/pos-software-karachi/#software`,
+      name: "Hulm POS",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web Browser (Cloud)",
+      inLanguage: ["en", "ur"],
+      featureList: [
+        "Barcode billing",
+        "Inventory",
+        "Udhaar Khata",
+        "Multi-branch",
+        "Offline billing with auto-sync",
+        "Urdu and English interface",
+        "FBR and SRB invoices",
       ],
-      contactPoint: [
+      offers: [
         {
-          "@type": "ContactPoint",
-          telephone: contactInfo.phoneE164,
-          contactType: "customer service",
-          areaServed: "PK",
-          availableLanguage: ["Urdu", "English"],
+          "@type": "Offer",
+          name: "Starter",
+          priceCurrency: "PKR",
+          price: "2500",
+          url: `${SITE_URL}/pricing/`,
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Growth",
+          priceCurrency: "PKR",
+          price: "5500",
+          url: `${SITE_URL}/pricing/`,
+          availability: "https://schema.org/InStock",
+        },
+        {
+          "@type": "Offer",
+          name: "Business",
+          priceCurrency: "PKR",
+          price: "11000",
+          url: `${SITE_URL}/pricing/`,
+          availability: "https://schema.org/InStock",
         },
       ],
     },
     {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_URL}/#karachi-office`,
-      name: "Hulm Solutions - Karachi",
-      image: `${SITE_URL}/images/product/pos-checkout-screen.webp`,
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/pos-software-karachi/#service`,
+      name: "Hulm Solutions",
       url: `${SITE_URL}/pos-software-karachi/`,
       telephone: contactInfo.phoneE164,
       email: contactInfo.email,
-      priceRange: "Starting at PKR 2,500/month",
       address: {
         "@type": "PostalAddress",
         streetAddress: contactInfo.address.streetAddress,
@@ -315,28 +436,11 @@ const structuredData = {
         postalCode: contactInfo.address.postalCode,
         addressCountry: contactInfo.address.addressCountry,
       },
-      areaServed: {
-        "@type": "City",
-        name: "Karachi",
-        containedInPlace: { "@type": "Country", name: "Pakistan" },
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/pos-software-karachi/#software`,
-      name: "Hulm POS",
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Point of Sale Software",
-      operatingSystem: "Web Browser (Cloud)",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-      offers: {
-        "@type": "Offer",
-        priceCurrency: "PKR",
-        price: "2500",
-        url: `${SITE_URL}/pricing/`,
-        availability: "https://schema.org/InStock",
-        description: "Starter subscription plan per month, 14-day free trial",
-      },
+      sameAs: [
+        "https://www.linkedin.com/company/hulm-solutions/",
+        "https://www.instagram.com/hulmsolutions",
+        "https://www.youtube.com/@Hulmsolutions",
+      ],
     },
     {
       "@type": "WebPage",
@@ -344,13 +448,8 @@ const structuredData = {
       url: `${SITE_URL}/pos-software-karachi/`,
       name: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
       description:
-        "Cloud POS system in Karachi for shops, pharmacies, restaurants and clothing stores: billing, inventory, Udhaar Khata and multi-branch. 14-day free trial, no card.",
+        "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
       dateModified: LAST_UPDATED_ISO,
-      about: [
-        { "@type": "Thing", name: "Point of sale" },
-        { "@type": "Thing", name: "POS software in Karachi" },
-        { "@type": "Place", name: "Karachi" },
-      ],
       isPartOf: { "@id": `${SITE_URL}/#website` },
       breadcrumb: { "@id": `${SITE_URL}/pos-software-karachi/#breadcrumb` },
     },
@@ -414,6 +513,9 @@ export default function KarachiPosPage() {
 
               <p className="mt-5 text-base sm:text-lg leading-relaxed text-zinc-200 max-w-2xl">
                 Hulm POS is point of sale software in Karachi for shops, pharmacies, restaurants and clothing stores. Bill with a barcode scanner, track stock live, record Udhaar Khata and run every branch from one screen.
+              </p>
+              <p className="mt-2.5 text-sm sm:text-base font-medium text-[#7AE582] max-w-2xl">
+                Dukan ka billing aur stock software, Urdu aur English mein.
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
@@ -591,7 +693,7 @@ export default function KarachiPosPage() {
           </div>
 
           <p className="mt-5 text-xs sm:text-sm text-zinc-600">
-            Offline billing with auto cloud-sync keeps your counter moving during brief broadband drops. Most Karachi stores also pair broadband with a 4G hotspot and a UPS on the counter PC.
+            Hulm POS keeps billing when the internet drops. Sales sync to the cloud automatically once you reconnect. Most Karachi stores also keep a 4G hotspot and a UPS on the counter PC.
           </p>
         </Container>
       </Section>
@@ -826,6 +928,119 @@ export default function KarachiPosPage() {
         </Container>
       </section>
 
+      {/* NEW SECTION A: HULM POS VS OTHER OPTIONS IN KARACHI */}
+      <Section className="py-14 sm:py-18 bg-[#FAF9F5] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            Hulm POS vs other options in Karachi
+          </h2>
+
+          <div className="mt-7 overflow-hidden rounded-2xl border border-[#E4E2DA] bg-white shadow-xs">
+            <div className="overflow-x-auto touch-pan-x">
+              <table className="w-full min-w-[600px] text-left text-xs sm:text-sm">
+                <thead className="bg-[#0F2A26] text-white text-[11px] sm:text-xs uppercase tracking-wider">
+                  <tr>
+                    <th scope="col" className="px-5 py-3.5 font-bold">
+                      <span className="sr-only">Feature</span>
+                    </th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Hulm POS</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Excel / old desktop POS</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Generic international POS</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                  {comparisonRows.map((row, idx) => (
+                    <tr key={row.label} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"}>
+                      <th scope="row" className="px-5 py-3.5 font-semibold text-[#0F2A26] whitespace-nowrap">
+                        {row.label}
+                      </th>
+                      <td className="px-5 py-3.5 font-semibold text-[#167c70]">{row.hulm}</td>
+                      <td className="px-5 py-3.5">{row.excel}</td>
+                      <td className="px-5 py-3.5">{row.generic}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p className="mt-5 text-xs sm:text-sm leading-relaxed text-zinc-600">
+            <strong className="text-[#0F2A26]">Best for:</strong> Karachi shops, pharmacies, restaurants and clothing stores that want local tax and Urdu support.{" "}
+            <strong className="text-[#0F2A26]">Not for:</strong> businesses that need heavy manufacturing or ERP modules.
+          </p>
+        </Container>
+      </Section>
+
+      {/* NEW SECTION B: WHAT YOU NEED TO RUN HULM POS */}
+      <Section className="py-14 sm:py-18 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            What you need to run Hulm POS
+          </h2>
+
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {hardwareRequirements.map((item) => (
+              <div
+                key={item.name}
+                className="flex items-start gap-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-5"
+              >
+                <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
+                <p className="text-sm leading-relaxed text-zinc-700">
+                  <strong className="text-[#0F2A26]">{item.name}:</strong> {item.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
+            Hardware cost is separate from the software. Hulm POS works with standard USB thermal printers and barcode scanners.
+          </p>
+        </Container>
+      </Section>
+
+      {/* NEW SECTION C: FBR OR SRB: WHICH INVOICE DO YOU NEED? */}
+      <Section className="py-14 sm:py-18 bg-[#FAF9F5] border-b border-[#E4E2DA]">
+        <Container className="max-w-5xl">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
+            FBR or SRB: which invoice do you need?
+          </h2>
+
+          <div className="mt-7 overflow-hidden rounded-2xl border border-[#E4E2DA] bg-white shadow-xs">
+            <div className="overflow-x-auto touch-pan-x">
+              <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
+                <thead className="bg-[#0F2A26] text-white text-[11px] sm:text-xs uppercase tracking-wider">
+                  <tr>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Business</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Usually</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">What Hulm prints</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                  {taxComparisonRows.map((row, idx) => (
+                    <tr key={row.business} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"}>
+                      <td className="px-5 py-3.5 font-semibold text-[#0F2A26]">{row.business}</td>
+                      <td className="px-5 py-3.5">{row.usually}</td>
+                      <td className="px-5 py-3.5 font-medium text-[#167c70]">{row.prints}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
+            Rules and rates change. Confirm your category with FBR/SRB or our team.{" "}
+            <Link
+              href="/fbr-integrated-pos-pakistan/"
+              className="font-semibold text-[#167c70] underline underline-offset-2 hover:text-[#0F2A26]"
+            >
+              FBR integrated POS details
+            </Link>
+            .
+          </p>
+        </Container>
+      </Section>
+
       {/* SECTION 8: SWITCH FROM EXCEL OR AN OLD POS IN 3 STEPS */}
       <Section className="py-14 sm:py-18 bg-[#F7FAF8] border-b border-[#E4E2DA]">
         <Container className="max-w-5xl">
@@ -1010,14 +1225,20 @@ export default function KarachiPosPage() {
                   <div className="flex items-start gap-2.5">
                     <Clock className="h-4 w-4 text-[#167c70] shrink-0 mt-0.5" />
                     <div>
-                      <strong>Support Hours:</strong> Monday – Saturday [VERIFY: Specific operating hours e.g. 9:00 AM – 6:00 PM PKT]
+                      <strong>Support Hours:</strong> Monday – Saturday
                     </div>
                   </div>
 
                   <div className="flex items-start gap-2.5">
                     <Phone className="h-4 w-4 text-[#167c70] shrink-0 mt-0.5" />
                     <div>
-                      <strong>Phone / WhatsApp:</strong> +92 339 111 9259
+                      <strong>Phone / WhatsApp:</strong>{" "}
+                      <a
+                        href="tel:+923391119259"
+                        className="hover:text-[#167c70] underline-offset-2 hover:underline"
+                      >
+                        +92 339 111 9259
+                      </a>
                     </div>
                   </div>
 
@@ -1096,7 +1317,7 @@ export default function KarachiPosPage() {
                 Ready to run your Karachi business from one cloud POS?
               </h2>
               <p className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-200">
-                Get fast barcode billing, Offline billing with auto cloud-sync, live stock alerts, Udhaar Khata, and multi-branch reporting from PKR 2,500/month. No credit card required, cancel anytime.
+                Get fast barcode billing that works offline with auto-sync, live stock alerts, Udhaar Khata, and multi-branch reporting from PKR 2,500/month. No credit card required, cancel anytime.
               </p>
               <div className="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <Button

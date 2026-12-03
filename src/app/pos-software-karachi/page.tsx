@@ -153,7 +153,7 @@ const heroTrustItems = [
 const coreFeatures = [
   {
     title: "Billing",
-    desc: "Barcode scan, cash or card, 80mm and 58mm thermal receipts. Keeps billing when the internet drops and syncs to the cloud automatically.",
+    desc: "Barcode scan, cash or card, 80mm and 58mm thermal receipts.",
   },
   {
     title: "Inventory",

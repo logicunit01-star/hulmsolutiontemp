@@ -1434,6 +1434,251 @@ export function BlogCalculatorEnhancer() {
       checkboxes.forEach((cb) => cb.addEventListener("change", updateDiagnostic));
       updateDiagnostic();
     }
+
+    // =========================================================================
+    // 13. Remote Shop Daily Closing & Cash Variance Calculator
+    // =========================================================================
+    const rcalcWidget = document.querySelector<HTMLElement>(".remote-cash-variance-calculator-widget");
+    if (rcalcWidget && rcalcWidget.dataset.rcalcEnhanced !== "true") {
+      rcalcWidget.dataset.rcalcEnhanced = "true";
+
+      const openingEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-opening");
+      const cashSalesEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-cash-sales");
+      const digitalSalesEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-digital-sales");
+      const expensesEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-expenses");
+      const withdrawalsEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-withdrawals");
+      const actualEl = rcalcWidget.querySelector<HTMLInputElement>("#rcalc-actual");
+
+      const outTotalSales = rcalcWidget.querySelector<HTMLElement>("#rcalc-out-total-sales");
+      const outExpected = rcalcWidget.querySelector<HTMLElement>("#rcalc-out-expected");
+      const outVariance = rcalcWidget.querySelector<HTMLElement>("#rcalc-out-variance");
+      const outMonthly = rcalcWidget.querySelector<HTMLElement>("#rcalc-out-monthly");
+      const statusBadge = rcalcWidget.querySelector<HTMLElement>("#rcalc-status-badge");
+      const verdictBox = rcalcWidget.querySelector<HTMLElement>("#rcalc-verdict-box");
+      const presetBtns = Array.from(rcalcWidget.querySelectorAll<HTMLButtonElement>(".rcalc-preset-btn"));
+
+      const fmtPkr = (n: number) => `PKR ${Math.round(Math.abs(n)).toLocaleString()}`;
+      const fmtSignedPkr = (n: number) => {
+        const r = Math.round(n);
+        if (r > 0) return `+PKR ${r.toLocaleString()}`;
+        if (r < 0) return `-PKR ${Math.abs(r).toLocaleString()}`;
+        return "PKR 0";
+      };
+
+      function calculateRemoteCash() {
+        const opening = Math.max(0, parseFloat(openingEl?.value || "0") || 0);
+        const cashSales = Math.max(0, parseFloat(cashSalesEl?.value || "0") || 0);
+        const digitalSales = Math.max(0, parseFloat(digitalSalesEl?.value || "0") || 0);
+        const expenses = Math.max(0, parseFloat(expensesEl?.value || "0") || 0);
+        const withdrawals = Math.max(0, parseFloat(withdrawalsEl?.value || "0") || 0);
+        const actual = Math.max(0, parseFloat(actualEl?.value || "0") || 0);
+
+        const totalSales = cashSales + digitalSales;
+        const expected = opening + cashSales - expenses - withdrawals;
+        const variance = actual - expected;
+        const monthlyImpact = Math.abs(variance) * 26;
+
+        if (outTotalSales) outTotalSales.textContent = fmtPkr(totalSales);
+        if (outExpected) outExpected.textContent = fmtPkr(expected);
+        if (outVariance) {
+          outVariance.textContent = fmtSignedPkr(variance);
+          outVariance.className = `block text-base sm:text-lg font-extrabold font-mono mt-0.5 ${
+            variance === 0 ? "text-[#7AE582]" : variance < 0 ? "text-rose-400" : "text-amber-300"
+          }`;
+        }
+        if (outMonthly) {
+          outMonthly.textContent = variance === 0 ? "PKR 0" : fmtPkr(monthlyImpact);
+          outMonthly.className = `block text-base sm:text-lg font-extrabold font-mono mt-0.5 ${
+            variance === 0 ? "text-emerald-700" : "text-rose-700"
+          }`;
+        }
+
+        if (statusBadge && verdictBox) {
+          if (variance === 0) {
+            statusBadge.textContent = "Drawer Balanced";
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+            verdictBox.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed";
+            verdictBox.innerHTML = `Your physical cash matches the expected closing balance of <strong>${fmtPkr(expected)}</strong> (out of <strong>${fmtPkr(totalSales)}</strong> total sales including digital payments).`;
+          } else if (variance < 0) {
+            statusBadge.textContent = "Shortage Flagged";
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+            verdictBox.className = "p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 leading-relaxed";
+            verdictBox.innerHTML = `Your drawer is short by <strong>${fmtPkr(variance)}</strong>. If this gap repeats across 26 days, it adds up to <strong>${fmtPkr(monthlyImpact)}/month</strong>—far more than HulmPOS Starter (PKR 2,500/mo). Check unrecorded expenses, card payments entered as cash, or undocumented withdrawals.`;
+          } else {
+            statusBadge.textContent = "Overage Flagged";
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            verdictBox.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed";
+            verdictBox.innerHTML = `Your drawer has <strong>${fmtPkr(variance)}</strong> more cash than expected. Common causes include unrecorded cash sales at the counter, a customer bill not entered in the POS, or an opening float miscount.`;
+          }
+        }
+      }
+
+      const presets: Record<string, { opening: number; cashSales: number; digitalSales: number; expenses: number; withdrawals: number; actual: number }> = {
+        shortage: { opening: 5000, cashSales: 35000, digitalSales: 25000, expenses: 3000, withdrawals: 0, actual: 34000 },
+        balanced: { opening: 5000, cashSales: 42000, digitalSales: 18000, expenses: 2500, withdrawals: 0, actual: 44500 },
+        mixed: { opening: 5000, cashSales: 48000, digitalSales: 12000, expenses: 2000, withdrawals: 0, actual: 43000 },
+      };
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = presets[btn.dataset.preset || "shortage"];
+          if (!p) return;
+          if (openingEl) openingEl.value = String(p.opening);
+          if (cashSalesEl) cashSalesEl.value = String(p.cashSales);
+          if (digitalSalesEl) digitalSalesEl.value = String(p.digitalSales);
+          if (expensesEl) expensesEl.value = String(p.expenses);
+          if (withdrawalsEl) withdrawalsEl.value = String(p.withdrawals);
+          if (actualEl) actualEl.value = String(p.actual);
+
+          presetBtns.forEach((b) => {
+            if (b === btn) {
+              b.className = "rcalc-preset-btn px-3 py-1.5 rounded-xl border border-[#167c70] bg-[#167c70] text-white text-xs font-bold transition-colors cursor-pointer";
+            } else {
+              b.className = "rcalc-preset-btn px-3 py-1.5 rounded-xl border border-[#E4E2DA] bg-white text-zinc-700 hover:border-[#167c70] text-xs font-bold transition-colors cursor-pointer";
+            }
+          });
+          calculateRemoteCash();
+        });
+      });
+
+      [openingEl, cashSalesEl, digitalSalesEl, expensesEl, withdrawalsEl, actualEl].forEach((el) => {
+        el?.addEventListener("input", calculateRemoteCash);
+      });
+      calculateRemoteCash();
+    }
+
+    // =========================================================================
+    // 14. Remote Shop Control Readiness Score & HulmPOS Plan Finder
+    // =========================================================================
+    const rrtWidget = document.querySelector<HTMLElement>(".remote-readiness-tool-widget");
+    if (rrtWidget && rrtWidget.dataset.rrtEnhanced !== "true") {
+      rrtWidget.dataset.rrtEnhanced = "true";
+
+      const state: Record<string, string> = {
+        sales: "call",
+        staff: "shared",
+        stock: "paper",
+        scale: "starter",
+      };
+
+      const optBtns = Array.from(rrtWidget.querySelectorAll<HTMLButtonElement>(".rrt-opt-btn"));
+      const scoreBadge = rrtWidget.querySelector<HTMLElement>("#rrt-score-badge");
+      const riskPill = rrtWidget.querySelector<HTMLElement>("#rrt-risk-pill");
+      const headlineEl = rrtWidget.querySelector<HTMLElement>("#rrt-headline");
+      const summaryEl = rrtWidget.querySelector<HTMLElement>("#rrt-summary");
+      const fixesList = rrtWidget.querySelector<HTMLElement>("#rrt-fixes-list");
+      const planPriceEl = rrtWidget.querySelector<HTMLElement>("#rrt-plan-price");
+      const planNameEl = rrtWidget.querySelector<HTMLElement>("#rrt-plan-name");
+      const planNoteEl = rrtWidget.querySelector<HTMLElement>("#rrt-plan-note");
+
+      const planMap: Record<string, { price: string; name: string; note: string }> = {
+        starter: {
+          price: "PKR 2,500/mo",
+          name: "Starter Plan (1 User • 1 Branch)",
+          note: "POS billing, inventory, customer records, reports & FBR integration + 14-day free trial",
+        },
+        growth: {
+          price: "PKR 5,500/mo",
+          name: "Growth Plan (5 Users • 2 Branches)",
+          note: "Multi-branch visibility and individual staff logins across 2 locations + 14-day free trial",
+        },
+        business: {
+          price: "PKR 11,000/mo",
+          name: "Business Plan (10 Users • 5 Branches)",
+          note: "Centralized reporting, staff permissions, and stock control for up to 5 shops",
+        },
+        enterprise: {
+          price: "Custom Pricing",
+          name: "Enterprise Plan (Unlimited Users & Branches)",
+          note: "Tailored multi-branch setup for growing chains across Pakistan",
+        },
+      };
+
+      function updateReadiness() {
+        let score = 10;
+        const fixes: string[] = [];
+
+        if (state.sales === "cloud") score += 30;
+        else if (state.sales === "excel") {
+          score += 15;
+          fixes.push("Replace nightly Excel summaries with live cloud POS sales reports.");
+        } else {
+          fixes.push("Stop relying on phone calls or WhatsApp estimates for daily sales totals.");
+        }
+
+        if (state.staff === "roles") score += 30;
+        else if (state.staff === "basic") {
+          score += 15;
+          fixes.push("Give every cashier and manager an individual account with role permissions.");
+        } else {
+          fixes.push("Eliminate shared logins so every transaction maps to a specific employee.");
+        }
+
+        if (state.stock === "auto") score += 30;
+        else if (state.stock === "manual") {
+          score += 15;
+          fixes.push("Connect checkout billing directly to inventory instead of updating sheets later.");
+        } else {
+          fixes.push("Move product catalogue and supplier purchases off paper into digital stock records.");
+        }
+
+        if (fixes.length === 0) {
+          fixes.push("Review daily cash reconciliation and branch-wise reports consistently each week.");
+          fixes.push("Audit slow-moving SKUs monthly to keep working capital free.");
+        }
+
+        if (scoreBadge) scoreBadge.textContent = `Readiness: ${score}%`;
+
+        if (riskPill && headlineEl && summaryEl) {
+          if (score >= 80) {
+            riskPill.textContent = "Remote-Ready Operations";
+            riskPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 mb-3";
+            headlineEl.textContent = "Strong Visibility When You Are Away";
+            summaryEl.textContent = "Your shop workflows are structured for remote oversight. Keep enforcing daily cash closing and periodic physical stock counts so system records stay accurate.";
+          } else if (score >= 50) {
+            riskPill.textContent = "Partial Visibility (Gaps Exist)";
+            riskPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200 mb-3";
+            headlineEl.textContent = "Manual Delays Are Slowing Decisions";
+            summaryEl.textContent = "You have some structure, but manual spreadsheets or shared logins still create blind spots when you cannot visit the shop in person.";
+          } else {
+            riskPill.textContent = "High Blind-Spot Risk";
+            riskPill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 mb-3";
+            headlineEl.textContent = "Your Shop Still Depends on Manual Reporting";
+            summaryEl.textContent = "Verbal updates, paper stock logs, and shared counter access leave you guessing on sales, cash variance, and stock availability whenever you step away.";
+          }
+        }
+
+        if (fixesList) {
+          fixesList.innerHTML = fixes.map((f) => `<li>${f}</li>`).join("");
+        }
+
+        const plan = planMap[state.scale] || planMap.starter;
+        if (planPriceEl) planPriceEl.textContent = plan.price;
+        if (planNameEl) planNameEl.textContent = plan.name;
+        if (planNoteEl) planNoteEl.textContent = plan.note;
+      }
+
+      optBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rq = btn.dataset.rq;
+          const rval = btn.dataset.rval;
+          if (!rq || !rval) return;
+          state[rq] = rval;
+
+          const siblings = rrtWidget.querySelectorAll<HTMLButtonElement>(`.rrt-opt-btn[data-rq="${rq}"]`);
+          siblings.forEach((sib) => {
+            if (sib === btn) {
+              sib.className = "rrt-opt-btn p-3 rounded-xl border-2 border-[#167c70] bg-[#167c70]/10 text-left text-xs font-bold text-[#0F2A26] cursor-pointer";
+            } else {
+              sib.className = "rrt-opt-btn p-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] text-left text-xs font-bold text-zinc-700 cursor-pointer";
+            }
+          });
+          updateReadiness();
+        });
+      });
+
+      updateReadiness();
+    }
   }, []);
 
   return null;

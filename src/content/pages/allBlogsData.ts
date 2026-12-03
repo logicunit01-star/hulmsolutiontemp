@@ -9,6 +9,7 @@ import { cashDrawerManagementStartEndDayBlog } from "@/content/pages/blogs/cash-
 import { trackCashCardBankTransferPaymentsBlog } from "@/content/pages/blogs/track-cash-card-bank-transfer-payments";
 import { forgetToUpdateStockBlog } from "@/content/pages/blogs/forget-to-update-stock";
 import { oneBranchProfitableAnotherLosingBlog } from "@/content/pages/blogs/one-branch-profitable-another-losing-branch-performance";
+import { manageShopRemotelyBlog } from "@/content/pages/blogs/manage-shop-remotely";
 
 export interface SingleBlogData {
   slug: string;
@@ -28,6 +29,7 @@ export interface SingleBlogData {
 }
 
 export const allBlogsData: Record<string, SingleBlogData> = {
+  "manage-shop-remotely": manageShopRemotelyBlog,
   "one-branch-profitable-another-losing-branch-performance": oneBranchProfitableAnotherLosingBlog,
   "forget-to-update-stock": forgetToUpdateStockBlog,
   "track-cash-card-bank-transfer-payments": trackCashCardBankTransferPaymentsBlog,

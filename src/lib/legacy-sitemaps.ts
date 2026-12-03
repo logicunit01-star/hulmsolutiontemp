@@ -22,6 +22,7 @@ export const newSitePaths = [
   "/blog/track-cash-card-bank-transfer-payments/",
   "/blog/forget-to-update-stock/",
   "/blog/one-branch-profitable-another-losing-branch-performance/",
+  "/blog/manage-shop-remotely/",
 ];
 
 // Non-blog pages were rebuilt with the new site; blog posts keep their original modified date.

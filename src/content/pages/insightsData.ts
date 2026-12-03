@@ -14,6 +14,19 @@ export type Insight = {
 
 export const insightsData: Insight[] = [
   {
+    id: "manage-shop-remotely",
+    title: "You Own the Shop, but You Cannot Be There Every Day. How Can You Manage It Remotely?",
+    slug: "manage-shop-remotely",
+    excerpt: "Cannot visit your shop every day? Manage sales, inventory, employees and multiple branches remotely with HulmPOS cloud POS software.",
+    category: "Retail Operations",
+    date: "2026-12-03",
+    readTime: "9 min read",
+    author: "Aamir Khan",
+    authorSlug: "aamir-khan",
+    imageUrl: "/images/uploads/2026/12/manage-shop-remotely-hero.webp",
+    content: ""
+  },
+  {
     id: "one-branch-profitable-another-losing-branch-performance",
     title: "One Branch Is Making Money, but Is Your Second Branch Losing It?",
     slug: "one-branch-profitable-another-losing-branch-performance",

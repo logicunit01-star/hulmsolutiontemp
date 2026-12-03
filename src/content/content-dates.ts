@@ -85,5 +85,6 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
     ].map((route) => [route, KEYWORD_PASS]),
   ),
   "/pos-software-karachi/": "2026-12-03T16:07:00+05:00",
-  "/pos-software-lahore/": "2026-11-26T17:00:00+05:00",
+  "/pos-software-lahore/": "2026-12-03T18:15:00+05:00",
+  "/pos-software-islamabad/": "2026-12-03T18:15:00+05:00",
 };

@@ -1,0 +1,254 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" fill="none">
+  
+  <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    
+  <g transform="translate(125,92) rotate(-3) scale(0.98)" stroke-width="1.4">
+    <!-- Platform -->
+    <path d="M-76 32 L76 32"/>
+    <!-- Outer Minarets -->
+    <path d="M-68 32 L-65 -26 L-57 -26 L-54 32"/>
+    <path d="M-67 -26 L-55 -26 M-65 -26 L-65 -33 L-57 -33 L-57 -26 M-66 -33 Q-61 -40 -56 -33 M-61 -38 L-61 -43" stroke-width="1.1"/>
+    <path d="M54 32 L57 -26 L65 -26 L68 32"/>
+    <path d="M55 -26 L67 -26 M57 -26 L57 -33 L65 -33 L65 -26 M56 -33 Q61 -40 66 -33 M61 -38 L61 -43" stroke-width="1.1"/>
+    <!-- Main Prayer Hall Facade -->
+    <path d="M-50 32 L-50 2 L50 2 L50 32"/>
+    <!-- Central Pishtaq Portal -->
+    <path d="M-18 32 L-18 -8 L18 -8 L18 32"/>
+    <path d="M-12 32 L-12 10 Q0 0 12 10 L12 32" stroke-width="1.1"/>
+    <!-- Side Arches -->
+    <path d="M-42 32 L-42 14 Q-36 9 -30 14 L-30 32 M-28 32 L-28 14 Q-24 10 -20 14 L-20 32" stroke-width="1"/>
+    <path d="M20 32 L20 14 Q24 10 28 14 L28 32 M30 32 L30 14 Q36 9 42 14 L42 32" stroke-width="1"/>
+    <!-- Three Onion Domes -->
+    <path d="M-15 -8 C-21 -26 -8 -36 0 -40 C8 -36 21 -26 15 -8 M0 -40 L0 -47"/>
+    <path d="M-42 2 C-46 -12 -36 -19 -31 -22 C-26 -19 -17 -12 -21 2 M-31 -22 L-31 -27" stroke-width="1.2"/>
+    <path d="M21 2 C17 -12 26 -19 31 -22 C36 -19 46 -12 42 2 M31 -22 L31 -27" stroke-width="1.2"/>
+  </g>
+
+  <g transform="translate(315,92) rotate(4) scale(1)" stroke-width="1.4">
+    <!-- Star Base Platforms -->
+    <path d="M-38 44 L38 44 M-30 38 L30 38 M-22 32 L22 32"/>
+    <!-- Blooming Petal Base -->
+    <path d="M-16 32 Q-20 18 -10 14 Q-7 22 -6 32"/>
+    <path d="M16 32 Q20 18 10 14 Q7 22 6 32"/>
+    <path d="M-6 32 L-5 12 L5 12 L6 32"/>
+    <!-- Soaring Shaft -->
+    <path d="M-7 12 L-4 -36 L4 -36 L7 12"/>
+    <path d="M0 12 L0 -36" stroke-width="0.9"/>
+    <!-- Balcony Galleries -->
+    <path d="M-10 -8 L10 -8 M-9 -22 L9 -22 M-8 -36 L8 -36"/>
+    <!-- Ribbed Crown Dome & Spire -->
+    <path d="M-6 -36 C-8 -45 8 -45 6 -36"/>
+    <path d="M0 -43 L0 -56"/>
+  </g>
+
+  <g transform="translate(490,95) rotate(-4) scale(0.98)" stroke-width="1.4">
+    <path d="M-62 32 L62 32"/>
+    <!-- Flanking Fluted Towers -->
+    <path d="M-52 32 L-52 -16 L-30 -16 L-30 32"/>
+    <path d="M-46 32 L-46 -16 M-41 32 L-41 -16 M-36 32 L-36 -16" stroke-width="0.9"/>
+    <path d="M-54 -16 L-28 -16 M-50 -16 C-50 -29 -32 -29 -32 -16 M-41 -26 L-41 -33"/>
+    <path d="M30 32 L30 -16 L52 -16 L52 32"/>
+    <path d="M36 32 L36 -16 M41 32 L41 -16 M46 32 L46 -16" stroke-width="0.9"/>
+    <path d="M28 -16 L54 -16 M32 -16 C32 -29 50 -29 50 -16 M41 -26 L41 -33"/>
+    <!-- Central Recessed Mughal Archway -->
+    <path d="M-30 32 L-30 -8 L30 -8 L30 32"/>
+    <path d="M-17 32 L-17 8 Q-17 -3 0 -6 Q17 -3 17 8 L17 32"/>
+    <path d="M-12 32 L-12 12 Q0 4 12 12 L12 32" stroke-width="1"/>
+    <!-- Upper Pavilion Gallery -->
+    <path d="M-24 -8 L-24 -18 L24 -18 L24 -8 M-26 -18 L26 -18" stroke-width="1.1"/>
+    <path d="M-12 -18 C-12 -26 12 -26 12 -18" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(645,92) scale(0.95)" stroke-width="1.3">
+    <path d="M0 22 L0 28"/>
+    <path d="M0 -18 C-7 -10 -9 6 -6 18 C-4 22 4 22 6 18 C9 6 7 -10 0 -18 Z"/>
+    <path d="M0 -12 L0 16 M-3 -2 L3 2 M-4 6 L4 10" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(115,240) rotate(4) scale(1)" stroke-width="1.4">
+    <path d="M-46 30 L46 30"/>
+    <!-- Central Gateway -->
+    <path d="M-26 30 L-26 -6 L26 -6 L26 30"/>
+    <path d="M-15 30 L-15 8 Q-15 -1 0 -4 Q15 -1 15 8 L15 30"/>
+    <!-- Four Corner Minarets (2 foreground, 2 slightly offset) -->
+    <path d="M-38 30 L-36 -20 L-26 -20 L-26 30"/>
+    <path d="M-38 -20 L-24 -20 M-36 -20 C-36 -29 -26 -29 -26 -20 M-31 -27 L-31 -33" stroke-width="1.1"/>
+    <path d="M26 30 L26 -20 L36 -20 L38 30"/>
+    <path d="M24 -20 L38 -20 M26 -20 C26 -29 36 -29 36 -20 M31 -27 L31 -33" stroke-width="1.1"/>
+    <!-- Upper arched window -->
+    <path d="M-6 -6 L-6 -12 L6 -12 L6 -6" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(295,240) rotate(-3) scale(0.98)" stroke-width="1.4">
+    <!-- Marble Terrace & Cascade -->
+    <path d="M-54 28 L54 28 M-48 22 L48 22"/>
+    <path d="M-14 28 L-14 36 L14 36 L14 28 M-8 32 L8 32" stroke-width="1"/>
+    <!-- 3-arched Baradari -->
+    <path d="M-40 22 L-40 -4 L40 -4 L40 22"/>
+    <path d="M-32 22 L-32 7 Q-26 2 -20 7 L-20 22 M-10 22 L-10 6 Q0 0 10 6 L10 22 M20 22 L20 7 Q26 2 32 7 L32 22" stroke-width="1.1"/>
+    <!-- Curved Bangla Roof & Chhatri -->
+    <path d="M-45 -4 Q0 -14 45 -4 L38 -13 Q0 -21 -38 -13 Z"/>
+    <path d="M-12 -15 C-12 -25 12 -25 12 -15 M0 -23 L0 -28" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(475,240) rotate(3) scale(0.98)" stroke-width="1.35">
+    <path d="M-54 28 L54 28"/>
+    <path d="M-48 28 L-48 0 L48 0 L48 28"/>
+    <!-- Central Clock Dome -->
+    <path d="M-16 0 L-16 -16 L16 -16 L16 0"/>
+    <circle cx="0" cy="-8" r="5"/>
+    <path d="M-14 -16 C-14 -34 14 -34 14 -16 M0 -30 L0 -37"/>
+    <!-- Corner cupolas -->
+    <path d="M-46 0 L-46 -10 L-36 -10 L-36 0 M-45 -10 C-45 -18 -37 -18 -37 -10" stroke-width="1.1"/>
+    <path d="M36 0 L36 -10 L46 -10 L46 0 M37 -10 C37 -18 45 -18 45 -10" stroke-width="1.1"/>
+    <!-- Veranda Arches -->
+    <path d="M-38 28 L-38 12 Q-32 7 -26 12 L-26 28 M-20 28 L-20 12 Q-14 7 -8 12 L-8 28 M8 28 L8 12 Q14 7 20 12 L20 28 M26 28 L26 12 Q32 7 38 12 L38 28" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(640,238) rotate(-4) scale(0.92)" stroke-width="1.4">
+    <!-- Star Base Platforms -->
+    <path d="M-38 44 L38 44 M-30 38 L30 38 M-22 32 L22 32"/>
+    <!-- Blooming Petal Base -->
+    <path d="M-16 32 Q-20 18 -10 14 Q-7 22 -6 32"/>
+    <path d="M16 32 Q20 18 10 14 Q7 22 6 32"/>
+    <path d="M-6 32 L-5 12 L5 12 L6 32"/>
+    <!-- Soaring Shaft -->
+    <path d="M-7 12 L-4 -36 L4 -36 L7 12"/>
+    <path d="M0 12 L0 -36" stroke-width="0.9"/>
+    <!-- Balcony Galleries -->
+    <path d="M-10 -8 L10 -8 M-9 -22 L9 -22 M-8 -36 L8 -36"/>
+    <!-- Ribbed Crown Dome & Spire -->
+    <path d="M-6 -36 C-8 -45 8 -45 6 -36"/>
+    <path d="M0 -43 L0 -56"/>
+  </g>
+
+  <g transform="translate(125,395) rotate(-3) scale(0.92)" stroke-width="1.4">
+    <path d="M-62 32 L62 32"/>
+    <!-- Flanking Fluted Towers -->
+    <path d="M-52 32 L-52 -16 L-30 -16 L-30 32"/>
+    <path d="M-46 32 L-46 -16 M-41 32 L-41 -16 M-36 32 L-36 -16" stroke-width="0.9"/>
+    <path d="M-54 -16 L-28 -16 M-50 -16 C-50 -29 -32 -29 -32 -16 M-41 -26 L-41 -33"/>
+    <path d="M30 32 L30 -16 L52 -16 L52 32"/>
+    <path d="M36 32 L36 -16 M41 32 L41 -16 M46 32 L46 -16" stroke-width="0.9"/>
+    <path d="M28 -16 L54 -16 M32 -16 C32 -29 50 -29 50 -16 M41 -26 L41 -33"/>
+    <!-- Central Recessed Mughal Archway -->
+    <path d="M-30 32 L-30 -8 L30 -8 L30 32"/>
+    <path d="M-17 32 L-17 8 Q-17 -3 0 -6 Q17 -3 17 8 L17 32"/>
+    <path d="M-12 32 L-12 12 Q0 4 12 12 L12 32" stroke-width="1"/>
+    <!-- Upper Pavilion Gallery -->
+    <path d="M-24 -8 L-24 -18 L24 -18 L24 -8 M-26 -18 L26 -18" stroke-width="1.1"/>
+    <path d="M-12 -18 C-12 -26 12 -26 12 -18" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(335,395) rotate(3) scale(0.94)" stroke-width="1.4">
+    <!-- Platform -->
+    <path d="M-76 32 L76 32"/>
+    <!-- Outer Minarets -->
+    <path d="M-68 32 L-65 -26 L-57 -26 L-54 32"/>
+    <path d="M-67 -26 L-55 -26 M-65 -26 L-65 -33 L-57 -33 L-57 -26 M-66 -33 Q-61 -40 -56 -33 M-61 -38 L-61 -43" stroke-width="1.1"/>
+    <path d="M54 32 L57 -26 L65 -26 L68 32"/>
+    <path d="M55 -26 L67 -26 M57 -26 L57 -33 L65 -33 L65 -26 M56 -33 Q61 -40 66 -33 M61 -38 L61 -43" stroke-width="1.1"/>
+    <!-- Main Prayer Hall Facade -->
+    <path d="M-50 32 L-50 2 L50 2 L50 32"/>
+    <!-- Central Pishtaq Portal -->
+    <path d="M-18 32 L-18 -8 L18 -8 L18 32"/>
+    <path d="M-12 32 L-12 10 Q0 0 12 10 L12 32" stroke-width="1.1"/>
+    <!-- Side Arches -->
+    <path d="M-42 32 L-42 14 Q-36 9 -30 14 L-30 32 M-28 32 L-28 14 Q-24 10 -20 14 L-20 32" stroke-width="1"/>
+    <path d="M20 32 L20 14 Q24 10 28 14 L28 32 M30 32 L30 14 Q36 9 42 14 L42 32" stroke-width="1"/>
+    <!-- Three Onion Domes -->
+    <path d="M-15 -8 C-21 -26 -8 -36 0 -40 C8 -36 21 -26 15 -8 M0 -40 L0 -47"/>
+    <path d="M-42 2 C-46 -12 -36 -19 -31 -22 C-26 -19 -17 -12 -21 2 M-31 -22 L-31 -27" stroke-width="1.2"/>
+    <path d="M21 2 C17 -12 26 -19 31 -22 C36 -19 46 -12 42 2 M31 -22 L31 -27" stroke-width="1.2"/>
+  </g>
+
+  <g transform="translate(525,395) rotate(-4) scale(0.94)" stroke-width="1.4">
+    <path d="M-46 30 L46 30"/>
+    <!-- Central Gateway -->
+    <path d="M-26 30 L-26 -6 L26 -6 L26 30"/>
+    <path d="M-15 30 L-15 8 Q-15 -1 0 -4 Q15 -1 15 8 L15 30"/>
+    <!-- Four Corner Minarets (2 foreground, 2 slightly offset) -->
+    <path d="M-38 30 L-36 -20 L-26 -20 L-26 30"/>
+    <path d="M-38 -20 L-24 -20 M-36 -20 C-36 -29 -26 -29 -26 -20 M-31 -27 L-31 -33" stroke-width="1.1"/>
+    <path d="M26 30 L26 -20 L36 -20 L38 30"/>
+    <path d="M24 -20 L38 -20 M26 -20 C26 -29 36 -29 36 -20 M31 -27 L31 -33" stroke-width="1.1"/>
+    <!-- Upper arched window -->
+    <path d="M-6 -6 L-6 -12 L6 -12 L6 -6" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(655,398) rotate(4) scale(0.72)" stroke-width="1.4">
+    <!-- Marble Terrace & Cascade -->
+    <path d="M-54 28 L54 28 M-48 22 L48 22"/>
+    <path d="M-14 28 L-14 36 L14 36 L14 28 M-8 32 L8 32" stroke-width="1"/>
+    <!-- 3-arched Baradari -->
+    <path d="M-40 22 L-40 -4 L40 -4 L40 22"/>
+    <path d="M-32 22 L-32 7 Q-26 2 -20 7 L-20 22 M-10 22 L-10 6 Q0 0 10 6 L10 22 M20 22 L20 7 Q26 2 32 7 L32 22" stroke-width="1.1"/>
+    <!-- Curved Bangla Roof & Chhatri -->
+    <path d="M-45 -4 Q0 -14 45 -4 L38 -13 Q0 -21 -38 -13 Z"/>
+    <path d="M-12 -15 C-12 -25 12 -25 12 -15 M0 -23 L0 -28" stroke-width="1.1"/>
+  </g>
+<g transform="translate(230,62)" stroke-width="1.2">
+    <rect x="-4.875" y="-4.875" width="9.75" height="9.75" />
+    <rect x="-4.875" y="-4.875" width="9.75" height="9.75" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.4175"/>
+  </g>
+
+  <g transform="translate(400,150) rotate(6) scale(0.72)" stroke-width="1.3">
+    <path d="M-16 20 L-16 -2 Q-16 -14 0 -22 Q16 -14 16 -2 L16 20 Z"/>
+    <path d="M-11 20 L-11 0 Q-11 -9 0 -15 Q11 -9 11 0 L11 20" stroke-width="1"/>
+    <path d="M-19 20 L19 20 M-18 -22 L18 -22" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(585,68) rotate(-7) scale(0.85)" stroke-width="1.2">
+    <path d="M0 -16 L0 -10"/>
+    <path d="M-4 -10 L4 -10 L7 -4 L5 8 L-5 8 L-7 -4 Z"/>
+    <path d="M-3 8 L3 8 L1 12 L-1 12 Z"/>
+    <path d="M0 -10 L0 8 M-6 -2 L6 -2" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(45,168) rotate(8) scale(0.85)" stroke-width="1.3">
+    <path d="M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z"/>
+    <path d="M9 -3 L10.2 0 L13.2 0 L10.8 1.8 L11.7 4.7 L9 2.9 L6.3 4.7 L7.2 1.8 L4.8 0 L7.8 0 Z" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(205,240) scale(0.85)" stroke-width="1.3">
+    <path d="M0 22 L0 28"/>
+    <path d="M0 -18 C-7 -10 -9 6 -6 18 C-4 22 4 22 6 18 C9 6 7 -10 0 -18 Z"/>
+    <path d="M0 -12 L0 16 M-3 -2 L3 2 M-4 6 L4 10" stroke-width="0.9"/>
+  </g>
+<g transform="translate(388,298)" stroke-width="1.2">
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" />
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.323"/>
+  </g>
+
+  <g transform="translate(565,165) rotate(-5) scale(0.7)" stroke-width="1.3">
+    <path d="M-16 20 L-16 -2 Q-16 -14 0 -22 Q16 -14 16 -2 L16 20 Z"/>
+    <path d="M-11 20 L-11 0 Q-11 -9 0 -15 Q11 -9 11 0 L11 20" stroke-width="1"/>
+    <path d="M-19 20 L19 20 M-18 -22 L18 -22" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(230,320) rotate(7) scale(0.82)" stroke-width="1.2">
+    <path d="M0 -16 L0 -10"/>
+    <path d="M-4 -10 L4 -10 L7 -4 L5 8 L-5 8 L-7 -4 Z"/>
+    <path d="M-3 8 L3 8 L1 12 L-1 12 Z"/>
+    <path d="M0 -10 L0 8 M-6 -2 L6 -2" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(435,315) rotate(-6) scale(0.85)" stroke-width="1.3">
+    <path d="M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z"/>
+    <path d="M9 -3 L10.2 0 L13.2 0 L10.8 1.8 L11.7 4.7 L9 2.9 L6.3 4.7 L7.2 1.8 L4.8 0 L7.8 0 Z" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(590,315) scale(0.82)" stroke-width="1.3">
+    <path d="M0 22 L0 28"/>
+    <path d="M0 -18 C-7 -10 -9 6 -6 18 C-4 22 4 22 6 18 C9 6 7 -10 0 -18 Z"/>
+    <path d="M0 -12 L0 16 M-3 -2 L3 2 M-4 6 L4 10" stroke-width="0.9"/>
+  </g>
+<g transform="translate(42,445)" stroke-width="1.2">
+    <rect x="-4.2250000000000005" y="-4.2250000000000005" width="8.450000000000001" height="8.450000000000001" />
+    <rect x="-4.2250000000000005" y="-4.2250000000000005" width="8.450000000000001" height="8.450000000000001" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.2285"/>
+  </g>
+  </g>
+</svg>

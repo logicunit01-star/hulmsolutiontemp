@@ -1,11 +1,13 @@
-import { CityLandingPage } from "@/components/local/city-page";
-import { cityPages } from "@/content/pages/citySeo";
-import { newPageMetadata } from "@/lib/seo/page-seo";
+import {
+  buildCityPosMetadata,
+  CityPosPage,
+} from "@/components/local/city-pos/city-pos-page";
+import { cityPosConfigs } from "@/content/pages/cityPosData";
 
-const page = cityPages.islamabad;
+const config = cityPosConfigs.islamabad;
 
-export const metadata = newPageMetadata({ path: page.path, title: page.title, description: page.description });
+export const metadata = buildCityPosMetadata(config);
 
-export default function Page() {
-  return <CityLandingPage page={page} />;
+export default function IslamabadPosPage() {
+  return <CityPosPage config={config} />;
 }

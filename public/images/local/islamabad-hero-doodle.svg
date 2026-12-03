@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="470" viewBox="0 0 700 470" fill="none">
+  
+  <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    
+  <g transform="translate(125,92) rotate(-3) scale(0.98)" stroke-width="1.4">
+    <!-- Base terrace -->
+    <path d="M-76 34 L76 34 M-68 28 L68 28"/>
+    <!-- Four Tall Pencil Minarets -->
+    <path d="M-62 28 L-59 -40 L-56 -50 L-53 -40 L-50 28"/>
+    <path d="M-38 28 L-36 -30 L-34 -38 L-32 -30 L-30 28" stroke-width="1.15"/>
+    <path d="M30 28 L32 -30 L34 -38 L36 -30 L38 28" stroke-width="1.15"/>
+    <path d="M50 28 L53 -40 L56 -50 L59 -40 L62 28"/>
+    <!-- Minaret balconies -->
+    <path d="M-61 -18 L-51 -18 M51 -18 L61 -18 M-56 -50 L-56 -56 M56 -50 L56 -56" stroke-width="1"/>
+    <!-- Iconic Folded Triangular Tent Roof -->
+    <path d="M-44 28 L0 -32 L44 28 Z"/>
+    <path d="M-24 28 L0 -32 L24 28" stroke-width="1.1"/>
+    <path d="M0 -32 L0 -42"/>
+    <path d="M-12 28 L0 4 L12 28" stroke-width="1"/>
+    <!-- Horizontal facade rib lines -->
+    <path d="M-26 14 L26 14 M-18 4 L18 4" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(315,92) rotate(4) scale(1)" stroke-width="1.4">
+    <!-- Stepped terrace -->
+    <path d="M-56 34 L56 34 M-46 28 L46 28"/>
+    <!-- Four Outer Sweeping Petals -->
+    <path d="M-18 28 Q-44 6 -36 -28 Q-18 -6 -10 28"/>
+    <path d="M18 28 Q44 6 36 -28 Q18 -6 10 28"/>
+    <path d="M-10 28 Q-20 -12 -14 -42 Q-4 -14 -2 28"/>
+    <path d="M10 28 Q20 -12 14 -42 Q4 -14 2 28"/>
+    <!-- Center Crescent & Star Spire -->
+    <path d="M-2 28 L0 -38 L2 28" stroke-width="1.2"/>
+    <!-- Rib details on petals -->
+    <path d="M-28 -14 Q-24 6 -14 28 M28 -14 Q24 6 14 28" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(485,92) rotate(-3) scale(0.98)" stroke-width="1.4">
+    <!-- Curved Mall Podium -->
+    <path d="M-54 34 L54 34 M-52 34 L-52 16 Q0 10 52 16 L52 34"/>
+    <path d="M-46 24 L46 24" stroke-width="0.95"/>
+    <!-- Left Tower -->
+    <path d="M-38 15 L-38 -28 Q-30 -36 -22 -28 L-22 14"/>
+    <path d="M-35 -18 L-25 -18 M-35 -8 L-25 -8 M-35 2 L-25 2" stroke-width="0.9"/>
+    <!-- Center Tallest Curved Tower -->
+    <path d="M-11 13 L-11 -44 Q0 -54 11 -44 L11 13"/>
+    <path d="M-8 -32 L8 -32 M-8 -20 L8 -20 M-8 -8 L8 -8 M-8 4 L8 4" stroke-width="0.9"/>
+    <path d="M0 -49 L0 -57"/>
+    <!-- Right Tower -->
+    <path d="M22 14 L22 -28 Q30 -36 38 -28 L38 15"/>
+    <path d="M25 -18 L35 -18 M25 -8 L35 -8 M25 2 L35 2" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(642,92) scale(0.95)" stroke-width="1.3">
+    <path d="M0 18 L0 25"/>
+    <path d="M0 -16 L-10 -2 L-4 -2 L-13 10 L-5 10 L-15 18 L15 18 L5 10 L13 10 L4 -2 L10 -2 Z"/>
+  </g>
+
+  <g transform="translate(125,240) rotate(3) scale(0.98)" stroke-width="1.35">
+    <path d="M-62 30 L62 30 M-54 24 L54 24"/>
+    <!-- Main Modernist Block -->
+    <path d="M-50 24 L-50 -14 L50 -14 L50 24"/>
+    <!-- Cantilevered Roof Slab -->
+    <path d="M-55 -14 L55 -14 L55 -20 L-55 -20 Z"/>
+    <!-- Vertical Colonnade Pillars -->
+    <path d="M-40 24 L-40 -14 M-30 24 L-30 -14 M-20 24 L-20 -14 M-10 24 L-10 -14 M0 24 L0 -14 M10 24 L10 -14 M20 24 L20 -14 M30 24 L30 -14 M40 24 L40 -14" stroke-width="1"/>
+    <!-- Flagpole -->
+    <path d="M0 -20 L0 -36 M0 -36 L12 -32 L0 -28" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(305,242) rotate(-3) scale(0.98)" stroke-width="1.35">
+    <!-- Margalla Hills Ridge -->
+    <path d="M-64 26 Q-40 -12 -18 8 Q6 -22 34 6 Q50 -8 64 26"/>
+    <path d="M-48 26 Q-24 4 0 22" stroke-width="0.95"/>
+    <!-- Viewpoint Pavilion -->
+    <path d="M-24 26 L24 26 M-18 26 L-18 8 L18 8 L18 26"/>
+    <path d="M-23 8 Q0 -2 23 8 Z"/>
+    <path d="M-9 26 L-9 8 M0 26 L0 8 M9 26 L9 8" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(480,242) rotate(4) scale(1)" stroke-width="1.35">
+    <path d="M-44 26 L44 26"/>
+    <path d="M-38 26 L-38 -4 L38 -4 L38 26"/>
+    <path d="M-40 -4 L40 -4"/>
+    <!-- Potohari Arches -->
+    <path d="M-28 26 L-28 8 Q-21 2 -14 8 L-14 26 M-7 26 L-7 8 Q0 2 7 8 L7 26 M14 26 L14 8 Q21 2 28 8 L28 26" stroke-width="1"/>
+    <!-- Heritage Dome -->
+    <path d="M-12 -4 C-12 -20 12 -20 12 -4 M0 -16 L0 -23"/>
+    <!-- Side Jharokha Turret -->
+    <path d="M-34 -4 L-34 -12 L-24 -12 L-24 -4 M24 -4 L24 -12 L34 -12 L34 -4" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(640,240) rotate(-4) scale(0.9)" stroke-width="1.4">
+    <!-- Stepped terrace -->
+    <path d="M-56 34 L56 34 M-46 28 L46 28"/>
+    <!-- Four Outer Sweeping Petals -->
+    <path d="M-18 28 Q-44 6 -36 -28 Q-18 -6 -10 28"/>
+    <path d="M18 28 Q44 6 36 -28 Q18 -6 10 28"/>
+    <path d="M-10 28 Q-20 -12 -14 -42 Q-4 -14 -2 28"/>
+    <path d="M10 28 Q20 -12 14 -42 Q4 -14 2 28"/>
+    <!-- Center Crescent & Star Spire -->
+    <path d="M-2 28 L0 -38 L2 28" stroke-width="1.2"/>
+    <!-- Rib details on petals -->
+    <path d="M-28 -14 Q-24 6 -14 28 M28 -14 Q24 6 14 28" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(110,395) rotate(4) scale(0.94)" stroke-width="1.4">
+    <!-- Curved Mall Podium -->
+    <path d="M-54 34 L54 34 M-52 34 L-52 16 Q0 10 52 16 L52 34"/>
+    <path d="M-46 24 L46 24" stroke-width="0.95"/>
+    <!-- Left Tower -->
+    <path d="M-38 15 L-38 -28 Q-30 -36 -22 -28 L-22 14"/>
+    <path d="M-35 -18 L-25 -18 M-35 -8 L-25 -8 M-35 2 L-25 2" stroke-width="0.9"/>
+    <!-- Center Tallest Curved Tower -->
+    <path d="M-11 13 L-11 -44 Q0 -54 11 -44 L11 13"/>
+    <path d="M-8 -32 L8 -32 M-8 -20 L8 -20 M-8 -8 L8 -8 M-8 4 L8 4" stroke-width="0.9"/>
+    <path d="M0 -49 L0 -57"/>
+    <!-- Right Tower -->
+    <path d="M22 14 L22 -28 Q30 -36 38 -28 L38 15"/>
+    <path d="M25 -18 L35 -18 M25 -8 L35 -8 M25 2 L35 2" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(310,395) rotate(-3) scale(0.95)" stroke-width="1.4">
+    <!-- Base terrace -->
+    <path d="M-76 34 L76 34 M-68 28 L68 28"/>
+    <!-- Four Tall Pencil Minarets -->
+    <path d="M-62 28 L-59 -40 L-56 -50 L-53 -40 L-50 28"/>
+    <path d="M-38 28 L-36 -30 L-34 -38 L-32 -30 L-30 28" stroke-width="1.15"/>
+    <path d="M30 28 L32 -30 L34 -38 L36 -30 L38 28" stroke-width="1.15"/>
+    <path d="M50 28 L53 -40 L56 -50 L59 -40 L62 28"/>
+    <!-- Minaret balconies -->
+    <path d="M-61 -18 L-51 -18 M51 -18 L61 -18 M-56 -50 L-56 -56 M56 -50 L56 -56" stroke-width="1"/>
+    <!-- Iconic Folded Triangular Tent Roof -->
+    <path d="M-44 28 L0 -32 L44 28 Z"/>
+    <path d="M-24 28 L0 -32 L24 28" stroke-width="1.1"/>
+    <path d="M0 -32 L0 -42"/>
+    <path d="M-12 28 L0 4 L12 28" stroke-width="1"/>
+    <!-- Horizontal facade rib lines -->
+    <path d="M-26 14 L26 14 M-18 4 L18 4" stroke-width="0.9"/>
+  </g>
+
+  <g transform="translate(500,395) rotate(3) scale(0.94)" stroke-width="1.35">
+    <!-- Margalla Hills Ridge -->
+    <path d="M-64 26 Q-40 -12 -18 8 Q6 -22 34 6 Q50 -8 64 26"/>
+    <path d="M-48 26 Q-24 4 0 22" stroke-width="0.95"/>
+    <!-- Viewpoint Pavilion -->
+    <path d="M-24 26 L24 26 M-18 26 L-18 8 L18 8 L18 26"/>
+    <path d="M-23 8 Q0 -2 23 8 Z"/>
+    <path d="M-9 26 L-9 8 M0 26 L0 8 M9 26 L9 8" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(655,398) rotate(-3) scale(0.72)" stroke-width="1.35">
+    <path d="M-62 30 L62 30 M-54 24 L54 24"/>
+    <!-- Main Modernist Block -->
+    <path d="M-50 24 L-50 -14 L50 -14 L50 24"/>
+    <!-- Cantilevered Roof Slab -->
+    <path d="M-55 -14 L55 -14 L55 -20 L-55 -20 Z"/>
+    <!-- Vertical Colonnade Pillars -->
+    <path d="M-40 24 L-40 -14 M-30 24 L-30 -14 M-20 24 L-20 -14 M-10 24 L-10 -14 M0 24 L0 -14 M10 24 L10 -14 M20 24 L20 -14 M30 24 L30 -14 M40 24 L40 -14" stroke-width="1"/>
+    <!-- Flagpole -->
+    <path d="M0 -20 L0 -36 M0 -36 L12 -32 L0 -28" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(230,62) rotate(-8) scale(0.9)" stroke-width="1.3">
+    <path d="M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z"/>
+    <path d="M9 -3 L10.2 0 L13.2 0 L10.8 1.8 L11.7 4.7 L9 2.9 L6.3 4.7 L7.2 1.8 L4.8 0 L7.8 0 Z" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(398,72) scale(0.82)" stroke-width="1.3">
+    <path d="M0 18 L0 25"/>
+    <path d="M0 -16 L-10 -2 L-4 -2 L-13 10 L-5 10 L-15 18 L15 18 L5 10 L13 10 L4 -2 L10 -2 Z"/>
+  </g>
+<g transform="translate(580,65)" stroke-width="1.2">
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" />
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.323"/>
+  </g>
+
+  <g transform="translate(42,168) scale(0.78)" stroke-width="1.3">
+    <path d="M0 18 L0 25"/>
+    <path d="M0 -16 L-10 -2 L-4 -2 L-13 10 L-5 10 L-15 18 L15 18 L5 10 L13 10 L4 -2 L10 -2 Z"/>
+  </g>
+
+  <g transform="translate(212,312) rotate(-5) scale(0.72)" stroke-width="1.3">
+    <path d="M-16 20 L-16 -2 Q-16 -14 0 -22 Q16 -14 16 -2 L16 20 Z"/>
+    <path d="M-11 20 L-11 0 Q-11 -9 0 -15 Q11 -9 11 0 L11 20" stroke-width="1"/>
+    <path d="M-19 20 L19 20 M-18 -22 L18 -22" stroke-width="1.1"/>
+  </g>
+
+  <g transform="translate(395,305) rotate(9) scale(0.85)" stroke-width="1.3">
+    <path d="M4 -8 A9 9 0 1 0 4 8 A7 7 0 1 1 4 -8 Z"/>
+    <path d="M9 -3 L10.2 0 L13.2 0 L10.8 1.8 L11.7 4.7 L9 2.9 L6.3 4.7 L7.2 1.8 L4.8 0 L7.8 0 Z" stroke-width="1"/>
+  </g>
+<g transform="translate(572,305)" stroke-width="1.2">
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" />
+    <rect x="-4.55" y="-4.55" width="9.1" height="9.1" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.323"/>
+  </g>
+
+  <g transform="translate(585,175) scale(0.82)" stroke-width="1.3">
+    <path d="M0 18 L0 25"/>
+    <path d="M0 -16 L-10 -2 L-4 -2 L-13 10 L-5 10 L-15 18 L15 18 L5 10 L13 10 L4 -2 L10 -2 Z"/>
+  </g>
+
+  <g transform="translate(218,448) rotate(6) scale(0.8)" stroke-width="1.2">
+    <path d="M0 -16 L0 -10"/>
+    <path d="M-4 -10 L4 -10 L7 -4 L5 8 L-5 8 L-7 -4 Z"/>
+    <path d="M-3 8 L3 8 L1 12 L-1 12 Z"/>
+    <path d="M0 -10 L0 8 M-6 -2 L6 -2" stroke-width="0.9"/>
+  </g>
+<g transform="translate(415,452)" stroke-width="1.2">
+    <rect x="-4.2250000000000005" y="-4.2250000000000005" width="8.450000000000001" height="8.450000000000001" />
+    <rect x="-4.2250000000000005" y="-4.2250000000000005" width="8.450000000000001" height="8.450000000000001" transform="rotate(45)"/>
+    <circle cx="0" cy="0" r="1.2285"/>
+  </g>
+  </g>
+</svg>

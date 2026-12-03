@@ -6,10 +6,16 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  Croissant,
   Mail,
   MapPin,
   Phone,
+  Pill,
   Play,
+  Shirt,
+  ShoppingCart,
+  Smartphone,
+  Utensils,
 } from "lucide-react";
 
 import { DashboardTabs } from "@/components/home/DashboardTabs";
@@ -19,6 +25,7 @@ import {
 } from "@/components/local/karachi/karachi-case-studies-carousel";
 import { KarachiDemoForm } from "@/components/local/karachi/karachi-demo-form";
 import { KarachiPageTracker } from "@/components/local/karachi/karachi-page-tracker";
+import { MobileCardCarousel } from "@/components/local/karachi/mobile-card-carousel";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { FaqDetails, type FaqDetailsItem } from "@/components/seo/faq-details";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -140,6 +147,7 @@ const heroTrustItems = [
   "Urdu & English interface",
   "Works offline, syncs automatically",
   "Switch to HulmPOS Easily",
+  "FBR invoicing",
 ] as const;
 
 const coreFeatures = [
@@ -171,6 +179,14 @@ const coreFeatures = [
     title: "Urdu & English",
     desc: "Switch the POS between Urdu and English anytime. Cashiers work in the language they're comfortable with.",
   },
+  {
+    title: "FBR invoicing",
+    desc: "Print FBR invoice numbers and QR codes for eligible Tier-1 retailers, plus SRB-ready invoices for services.",
+  },
+  {
+    title: "Offline mode",
+    desc: "Keep billing when the internet drops. Sales save locally and auto-sync to the cloud once reconnected.",
+  },
 ] as const;
 
 const businessTypes = [
@@ -178,31 +194,37 @@ const businessTypes = [
     title: "Retail and supermarkets",
     desc: "Barcodes, scales, cash drawer reconciliation",
     href: "/industries/retail-store/",
+    icon: ShoppingCart,
   },
   {
     title: "Pharmacies and medical stores",
     desc: "Batch numbers and expiry alerts",
     href: "/industries/pharmacy-store/",
+    icon: Pill,
   },
   {
     title: "Restaurants and cafes",
     desc: "KOT, tables, takeaway, SRB invoices",
     href: "/industries/restaurant-pos/",
+    icon: Utensils,
   },
   {
     title: "Clothing stores",
     desc: "Size and colour variants, tag printing",
     href: "/industries/clothing-store/",
+    icon: Shirt,
   },
   {
     title: "Bakeries",
     desc: "Weighed items, cake orders, daily production",
     href: "/industries/bakery-pos-system/",
+    icon: Croissant,
   },
   {
     title: "Electronics and mobile shops",
     desc: "IMEI, warranty and repair tickets",
     href: "/industries/electric-store/",
+    icon: Smartphone,
   },
 ] as const;
 
@@ -292,18 +314,26 @@ const hardwareRequirements = [
   {
     name: "PC, laptop or tablet",
     desc: "use what you already have. Runs in any browser.",
+    image: "/images/local/hardware-pc-tablet.jpg",
+    alt: "Laptop and tablet side by side on a retail counter running cloud POS software",
   },
   {
     name: "80mm or 58mm thermal printer (USB)",
     desc: "for receipts.",
+    image: "/images/local/hardware-thermal-printer.jpg",
+    alt: "Matte black 80mm USB thermal receipt printer with paper receipt",
   },
   {
     name: "Barcode scanner (USB or wireless)",
     desc: "for fast billing.",
+    image: "/images/local/hardware-barcode-scanner.jpg",
+    alt: "Handheld wireless and USB barcode scanner beside a barcoded product box",
   },
   {
     name: "Cash drawer (optional)",
     desc: "opens when the receipt prints.",
+    image: "/images/local/hardware-cash-drawer.jpg",
+    alt: "Electronic POS cash drawer slightly open showing cash and coin compartments",
   },
 ] as const;
 
@@ -599,17 +629,22 @@ export default function KarachiPosPage() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <MobileCardCarousel
+            itemCount={coreFeatures.length}
+            itemLabel="features"
+            gridClassName="gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3"
+            className="mt-8"
+          >
             {coreFeatures.map((feat) => (
               <div
                 key={feat.title}
-                className="rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-5 sm:p-6"
+                className="w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none shrink-0 sm:shrink snap-center rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-5 sm:p-6"
               >
                 <h3 className="text-base font-bold text-[#0F2A26]">{feat.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-zinc-600">{feat.desc}</p>
               </div>
             ))}
-          </div>
+          </MobileCardCarousel>
         </Container>
       </Section>
 
@@ -641,23 +676,31 @@ export default function KarachiPosPage() {
           </h2>
 
           <div className="mt-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {businessTypes.map((biz) => (
-              <Link
-                key={biz.title}
-                href={biz.href}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-[#E4E2DA] bg-white px-5 py-4 transition-colors hover:border-[#167c70]"
-              >
-                <div>
-                  <h3 className="text-sm sm:text-base font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
-                    {biz.title}
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm text-zinc-600">{biz.desc}</p>
-                </div>
-                <span className="shrink-0 text-xs sm:text-sm font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
-                  Open
-                </span>
-              </Link>
-            ))}
+            {businessTypes.map((biz) => {
+              const Icon = biz.icon;
+              return (
+                <Link
+                  key={biz.title}
+                  href={biz.href}
+                  className="group flex items-center justify-between gap-4 rounded-xl border border-[#E4E2DA] bg-white px-5 py-4 transition-colors hover:border-[#167c70]"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#CBE0D5] bg-[#EAF4EF] text-[#167c70] transition-colors group-hover:bg-[#167c70] group-hover:border-[#167c70] group-hover:text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="text-sm sm:text-base font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
+                        {biz.title}
+                      </h3>
+                      <p className="mt-1 text-xs sm:text-sm text-zinc-600">{biz.desc}</p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 text-xs sm:text-sm font-bold text-[#0F2A26] group-hover:text-[#167c70] transition-colors">
+                    Open
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </Container>
       </Section>
@@ -721,8 +764,35 @@ export default function KarachiPosPage() {
             </div>
           </div>
 
+          <h3 className="mt-8 text-lg sm:text-xl font-bold text-[#0F2A26]">
+            FBR or SRB: which invoice do you need?
+          </h3>
+
+          <div className="mt-4 overflow-hidden rounded-2xl border border-[#E4E2DA] bg-white shadow-xs">
+            <div className="overflow-x-auto touch-pan-x">
+              <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
+                <thead className="bg-[#0F2A26] text-white text-[11px] sm:text-xs uppercase tracking-wider">
+                  <tr>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Business</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">Usually</th>
+                    <th scope="col" className="px-5 py-3.5 font-bold">What Hulm prints</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-200 text-zinc-700">
+                  {taxComparisonRows.map((row, idx) => (
+                    <tr key={row.business} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"}>
+                      <td className="px-5 py-3.5 font-semibold text-[#0F2A26]">{row.business}</td>
+                      <td className="px-5 py-3.5">{row.usually}</td>
+                      <td className="px-5 py-3.5 font-medium text-[#167c70]">{row.prints}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <p className="mt-5 text-xs sm:text-sm text-zinc-600">
-            We check your tax category during onboarding. NTN, STRN and SNTN print with itemised tax on every receipt.
+            We check your tax category during onboarding. NTN, STRN and SNTN print with itemised tax on every receipt. Rules and rates change. Confirm your category with FBR/SRB or our team.
           </p>
 
           <div className="mt-6">
@@ -978,65 +1048,40 @@ export default function KarachiPosPage() {
             What you need to run Hulm POS
           </h2>
 
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <MobileCardCarousel
+            itemCount={hardwareRequirements.length}
+            itemLabel="items"
+            gridClassName="gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            className="mt-7"
+          >
             {hardwareRequirements.map((item) => (
               <div
                 key={item.name}
-                className="flex items-start gap-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-5"
+                className="w-[80vw] max-w-[300px] sm:w-auto sm:max-w-none shrink-0 sm:shrink snap-center overflow-hidden rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] flex flex-col"
               >
-                <CheckCircle2 className="h-5 w-5 text-[#167c70] shrink-0 mt-0.5" />
-                <p className="text-sm leading-relaxed text-zinc-700">
-                  <strong className="text-[#0F2A26]">{item.name}:</strong> {item.desc}
-                </p>
+                <div className="relative h-28 w-full overflow-hidden border-b border-[#E4E2DA] bg-white">
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    width={1376}
+                    height={768}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 80vw"
+                  />
+                </div>
+                <div className="flex items-start gap-2.5 p-4">
+                  <CheckCircle2 className="h-4 w-4 text-[#167c70] shrink-0 mt-0.5" />
+                  <p className="text-xs sm:text-sm leading-relaxed text-zinc-700">
+                    <strong className="text-[#0F2A26]">{item.name}:</strong> {item.desc}
+                  </p>
+                </div>
               </div>
             ))}
-          </div>
+          </MobileCardCarousel>
 
           <p className="mt-5 text-xs sm:text-sm text-zinc-600">
             Hardware cost is separate from the software. Hulm POS works with standard USB thermal printers and barcode scanners.
-          </p>
-        </Container>
-      </Section>
-
-      {/* NEW SECTION C: FBR OR SRB: WHICH INVOICE DO YOU NEED? */}
-      <Section className="py-14 sm:py-18 bg-[#FAF9F5] border-b border-[#E4E2DA]">
-        <Container className="max-w-5xl">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26]">
-            FBR or SRB: which invoice do you need?
-          </h2>
-
-          <div className="mt-7 overflow-hidden rounded-2xl border border-[#E4E2DA] bg-white shadow-xs">
-            <div className="overflow-x-auto touch-pan-x">
-              <table className="w-full min-w-[560px] text-left text-xs sm:text-sm">
-                <thead className="bg-[#0F2A26] text-white text-[11px] sm:text-xs uppercase tracking-wider">
-                  <tr>
-                    <th scope="col" className="px-5 py-3.5 font-bold">Business</th>
-                    <th scope="col" className="px-5 py-3.5 font-bold">Usually</th>
-                    <th scope="col" className="px-5 py-3.5 font-bold">What Hulm prints</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-200 text-zinc-700">
-                  {taxComparisonRows.map((row, idx) => (
-                    <tr key={row.business} className={idx % 2 === 0 ? "bg-white" : "bg-[#FAF9F5]"}>
-                      <td className="px-5 py-3.5 font-semibold text-[#0F2A26]">{row.business}</td>
-                      <td className="px-5 py-3.5">{row.usually}</td>
-                      <td className="px-5 py-3.5 font-medium text-[#167c70]">{row.prints}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <p className="mt-5 text-xs sm:text-sm text-zinc-600">
-            Rules and rates change. Confirm your category with FBR/SRB or our team.{" "}
-            <Link
-              href="/fbr-integrated-pos-pakistan/"
-              className="font-semibold text-[#167c70] underline underline-offset-2 hover:text-[#0F2A26]"
-            >
-              FBR integrated POS details
-            </Link>
-            .
           </p>
         </Container>
       </Section>

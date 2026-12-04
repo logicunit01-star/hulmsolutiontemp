@@ -628,12 +628,14 @@ export function UsaLandingPage() {
         <Container className="relative z-10 max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column */}
-            <div className="lg:col-span-7 space-y-5 lg:pr-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#071734]/70 px-3.5 py-1 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-slate-200 mb-0">
-                POS SYSTEM USA &middot; POINT OF SALE SOFTWARE FOR SMALL BUSINESS
-              </p>
+            <div className="lg:col-span-7 flex flex-col gap-6 sm:gap-7 lg:pr-6">
+              <div>
+                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#071734]/70 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-slate-200 mb-0">
+                  POS SYSTEM USA &middot; POINT OF SALE SOFTWARE FOR SMALL BUSINESS
+                </p>
+              </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[48px] font-bold leading-[1.12] tracking-[-0.025em] text-white max-w-2xl">
+              <h1 className="text-3xl sm:text-4xl lg:text-[48px] font-bold leading-[1.15] tracking-[-0.025em] text-white max-w-2xl">
                 Cloud Based POS System for U.S. Small Businesses
               </h1>
 
@@ -641,7 +643,7 @@ export function UsaLandingPage() {
                 Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard. Plans from $25 per month.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 pt-1">
                 <Button
                   asChild
                   size="lg"
@@ -661,7 +663,7 @@ export function UsaLandingPage() {
               </div>
 
               {/* Hero Proof Pills */}
-              <ul className="flex flex-wrap items-center gap-2 pt-1 max-w-xl">
+              <ul className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 max-w-xl">
                 {heroBadges.map((badge) => (
                   <li
                     key={badge}
@@ -693,7 +695,7 @@ export function UsaLandingPage() {
             BUILT FOR U.S. BUSINESSES
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
             {businessTiles.map((item) => {
               const Icon = item.icon;
               return (
@@ -713,7 +715,7 @@ export function UsaLandingPage() {
 
       {/* 5. SXO QUICK-ANSWER BLOCK */}
       <Section className="py-10 sm:py-14 bg-white">
-        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10 space-y-5">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10 space-y-6 sm:space-y-8">
           <div className="rounded-2xl border border-[#CBD8EA] bg-[#EEF3F9] p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-[#0F2749] tracking-tight mb-3">
               What is the best POS system for a small business?
@@ -760,7 +762,7 @@ export function UsaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-12">
             {features.map((feat) => (
               <div
                 key={feat.title}
@@ -780,9 +782,9 @@ export function UsaLandingPage() {
               How a sale moves through Hulm
             </h3>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               {/* Left side: 4 steps in a 2x2 grid */}
-              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                 {saleSteps.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -917,11 +919,11 @@ export function UsaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-7">
             {retailSubVerticals.map((card) => (
               <div
                 key={card.title}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 shadow-2xs"
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-2xs"
               >
                 <h3 className="text-base font-bold text-[#0F2749] mb-1.5">{card.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
@@ -931,7 +933,7 @@ export function UsaLandingPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             {retailChipLinks.map((chip) => (
               <Link
                 key={chip.href + chip.label}
@@ -967,7 +969,7 @@ export function UsaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-7">
             {hospitalityCards.map((card) => (
               <div
                 key={card.title}
@@ -990,7 +992,7 @@ export function UsaLandingPage() {
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             {hospitalityChipLinks.map((chip) => (
               <Link
                 key={chip.href + chip.label}
@@ -1040,9 +1042,9 @@ export function UsaLandingPage() {
       {/* 10. PAYMENTS, SALES TAX & 50-STATE U.S. GRID */}
       <Section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
         <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Side: Heading + Card payments & Sales tax */}
-            <div className="lg:col-span-5 space-y-5">
+            <div className="lg:col-span-5 space-y-6">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
                   PAYMENTS AND SALES TAX
@@ -1052,7 +1054,7 @@ export function UsaLandingPage() {
                 </h2>
               </div>
 
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs">
                   <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
                     Card payments
@@ -1146,7 +1148,7 @@ export function UsaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-10">
             {compareCards.map((col) => (
               <article
                 key={col.name}
@@ -1225,7 +1227,7 @@ export function UsaLandingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
             {pricingPlans.map((plan) => (
               <article
                 key={plan.name}
@@ -1308,7 +1310,7 @@ export function UsaLandingPage() {
             Start selling in 3 steps
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {onboardingSteps.map((step) => (
               <div
                 key={step.number}
@@ -1366,7 +1368,7 @@ export function UsaLandingPage() {
                 Featured across software review platforms &amp; directories
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="flex flex-wrap items-center gap-4 sm:gap-5">
               {directoryLogos.map((dir) => (
                 <a
                   key={dir.name}
@@ -1410,7 +1412,7 @@ export function UsaLandingPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {usaCaseStudies.map((cs) => (
               <article
                 key={cs.href}

@@ -99,7 +99,7 @@ export function UsaForm({
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="relative space-y-3.5">
+      <form onSubmit={handleSubmit} className="relative space-y-4">
         {/* Invisible honeypot */}
         <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
           <label htmlFor="usa-cta-website">Company website</label>

@@ -30,15 +30,6 @@ const META_TITLE = "Cloud Based POS System for Small Business in USA | HulmPOS";
 const META_DESCRIPTION =
   "Cloud based POS system in USA for retail stores, restaurants, bars and salons. Get best POS system for small business free trial now.";
 
-const jumpLinks = [
-  { label: "Retail", href: "#retail" },
-  { label: "Restaurants and bars", href: "#restaurants-bars" },
-  { label: "Salons", href: "#salons" },
-  { label: "Compare", href: "#compare" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
-];
-
 const heroBadges = [
   "50 states",
   "USD pricing",
@@ -613,74 +604,28 @@ export function UsaLandingPage() {
         14-day free trial &middot; No credit card &middot; Month-to-month plans &middot; Setup help by phone, chat and WhatsApp
       </div>
 
-      {/* 2. QUICK SECTION JUMP BAR (Mobile-friendly wrapping pills, >=48px tap targets, no carousel) */}
-      <div className="bg-white border-b border-slate-200">
-        <Container className="py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <nav aria-label="USA page sections" className="flex flex-wrap items-center gap-2">
-            {jumpLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center min-h-[48px] px-4 rounded-full border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-[#0F2749] hover:border-[#0F2749] hover:bg-slate-50 transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <a
-            href="#trial-form"
-            className="inline-flex items-center min-h-[48px] px-5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs sm:text-sm font-bold transition-colors"
-          >
-            Start free trial
-          </a>
-        </Container>
-      </div>
-
-      {/* 3. HERO SECTION — Executive USA Flag Composition */}
-      <section className="relative overflow-hidden bg-[#0A2146] text-white border-b-4 border-[#991B2B] py-12 sm:py-16 lg:py-20">
-        {/* Layer 1: 13 USA Flag Horizontal Stripes (Deep Crimson + Muted Dusk-White) */}
+      {/* 2. HERO SECTION — Starry Navy & Bottom Stripes */}
+      <section className="relative overflow-hidden bg-[#0E2850] text-white py-12 sm:py-16 lg:py-20">
+        {/* Staggered 5-pointed star field across the hero */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            backgroundImage:
-              "linear-gradient(to bottom, #991B2B 0%, #991B2B 7.692%, #B8C3D4 7.692%, #B8C3D4 15.384%, #991B2B 15.384%, #991B2B 23.076%, #B8C3D4 23.076%, #B8C3D4 30.768%, #991B2B 30.768%, #991B2B 38.46%, #B8C3D4 38.46%, #B8C3D4 46.152%, #991B2B 46.152%, #991B2B 53.844%, #B8C3D4 53.844%, #B8C3D4 61.536%, #991B2B 61.536%, #991B2B 69.228%, #B8C3D4 69.228%, #B8C3D4 76.92%, #991B2B 76.92%, #991B2B 84.612%, #B8C3D4 84.612%, #B8C3D4 92.304%, #991B2B 92.304%, #991B2B 100%)",
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='84' viewBox='0 0 96 84'%3E%3Cg fill='%23ffffff' fill-opacity='0.08'%3E%3Cpolygon points='24,8 27.06,16.79 36.36,16.98 28.95,22.61 31.64,31.52 24,26.2 16.36,31.52 19.05,22.61 11.64,16.98 20.94,16.79'/%3E%3Cpolygon points='72,50 75.06,58.79 84.36,58.98 76.95,64.61 79.64,73.52 72,68.2 64.36,73.52 67.05,64.61 59.64,58.98 68.94,58.79'/%3E%3C/g%3E%3C/svg%3E")`,
+            backgroundSize: "96px 84px",
           }}
         />
-        {/* Executive dark navy glaze over stripes so the white trial card & borders pop cleanly */}
+        {/* Subtle red & navy horizontal stripes band along the bottom of the hero */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#081A36]/55"
-        />
-
-        {/* Layer 2: Star-Spangled Navy Canton (covers left text column cleanly on desktop & upper block on mobile) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 w-full h-[54%] lg:w-[60%] lg:h-[76.92%] bg-[#0A2146] shadow-[8px_8px_32px_rgba(4,12,28,0.45)]"
-        >
-          {/* Staggered 5-pointed white stars field */}
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='66' viewBox='0 0 76 66'%3E%3Cg fill='%23ffffff' fill-opacity='0.14'%3E%3Cpolygon points='19,5 21.6,12.4 29.4,12.6 23.2,17.3 25.4,24.8 19,20.3 12.6,24.8 14.8,17.3 8.6,12.6 16.4,12.4'/%3E%3Cpolygon points='57,38 59.6,45.4 67.4,45.6 61.2,50.3 63.4,57.8 57,53.3 50.6,57.8 52.8,50.3 46.6,45.6 54.4,45.4'/%3E%3C/g%3E%3C/svg%3E")`,
-              backgroundSize: "76px 66px",
-            }}
-          />
-          {/* Subtle studio vignette inside canton for crisp white text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0E2C5E]/35 via-transparent to-[#06142B]/55" />
-        </div>
-
-        {/* Layer 3: Subtle waving fabric-fold lighting across the entire flag */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32"
           style={{
             backgroundImage:
-              "linear-gradient(108deg, rgba(255,255,255,0.05) 0%, rgba(4,12,28,0.28) 28%, rgba(255,255,255,0.06) 54%, rgba(4,12,28,0.32) 78%, rgba(255,255,255,0.04) 100%)",
+              "repeating-linear-gradient(to bottom, rgba(168, 28, 42, 0.55) 0px, rgba(168, 28, 42, 0.55) 14px, rgba(11, 33, 68, 0.35) 14px, rgba(11, 33, 68, 0.35) 28px)",
           }}
         />
 
-        <Container className="relative z-10">
+        <Container className="relative z-10 max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column */}
             <div className="lg:col-span-7 space-y-5 lg:pr-6">
@@ -743,7 +688,7 @@ export function UsaLandingPage() {
 
       {/* 4. BUILT FOR U.S. BUSINESSES */}
       <Section className="py-10 sm:py-12 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-4">
             BUILT FOR U.S. BUSINESSES
           </p>
@@ -768,7 +713,7 @@ export function UsaLandingPage() {
 
       {/* 5. SXO QUICK-ANSWER BLOCK */}
       <Section className="py-10 sm:py-14 bg-white">
-        <Container className="max-w-6xl space-y-5">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10 space-y-5">
           <div className="rounded-2xl border border-[#CBD8EA] bg-[#EEF3F9] p-6 sm:p-8">
             <h2 className="text-xl sm:text-2xl font-bold text-[#0F2749] tracking-tight mb-3">
               What is the best POS system for a small business?
@@ -802,7 +747,7 @@ export function UsaLandingPage() {
 
       {/* 6. FEATURES + 4-STEP SALE FLOW + SAMPLE RECEIPT */}
       <Section className="py-12 sm:py-16 bg-slate-50 border-y border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-4xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               FEATURES
@@ -952,7 +897,7 @@ export function UsaLandingPage() {
 
       {/* 7. RETAIL SECTION */}
       <Section id="retail" className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-4xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               RETAIL
@@ -1002,7 +947,7 @@ export function UsaLandingPage() {
 
       {/* 8. RESTAURANTS, BARS AND COFFEE SHOPS */}
       <Section id="restaurants-bars" className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-4xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               RESTAURANTS, BARS AND COFFEE SHOPS
@@ -1061,7 +1006,7 @@ export function UsaLandingPage() {
 
       {/* 9. SALONS AND SERVICES */}
       <Section id="salons" className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-4xl">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               SALONS AND SERVICES
@@ -1094,7 +1039,7 @@ export function UsaLandingPage() {
 
       {/* 10. PAYMENTS, SALES TAX & 50-STATE U.S. GRID */}
       <Section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Side: Heading + Card payments & Sales tax */}
             <div className="lg:col-span-5 space-y-5">
@@ -1185,7 +1130,7 @@ export function UsaLandingPage() {
 
       {/* 11. COMPARE SECTION */}
       <Section id="compare" className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-4xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               COMPARE
@@ -1267,7 +1212,7 @@ export function UsaLandingPage() {
 
       {/* 12. PRICING IN USD */}
       <Section id="pricing" className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-3xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               PRICING IN USD
@@ -1358,7 +1303,7 @@ export function UsaLandingPage() {
 
       {/* 13. START SELLING IN 3 STEPS */}
       <Section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2749] mb-6">
             Start selling in 3 steps
           </h2>
@@ -1384,7 +1329,7 @@ export function UsaLandingPage() {
 
       {/* 14. ABOUT HULM, LISTED ON LOGOS & CASE STUDIES */}
       <Section className="py-12 sm:py-16 bg-white border-b border-slate-200">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="max-w-3xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               ABOUT HULM
@@ -1520,7 +1465,7 @@ export function UsaLandingPage() {
 
       {/* 15. FAQ SECTION (12 FAQs matching FAQPage JSON-LD word-for-word) */}
       <Section id="faq" className="py-12 sm:py-16 bg-white">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               FAQ
@@ -1536,7 +1481,7 @@ export function UsaLandingPage() {
 
       {/* 16. BOTTOM CONVERSION CTA */}
       <section className="bg-[#0C2344] text-white py-12 sm:py-16">
-        <Container className="max-w-6xl">
+        <Container className="max-w-6xl pl-6 pr-5 sm:pl-10 sm:pr-8 lg:pl-12 lg:pr-10">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
               Ready to run your U.S. stores on one cloud POS?

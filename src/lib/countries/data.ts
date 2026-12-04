@@ -461,7 +461,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     },
     "hero": {
       "h1": "Cloud Based POS System for U.S. Small Businesses",
-      "subtitle": "Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard.",
+      "subtitle": "Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard. Plans from $25 per month.",
       "rating": "4.9/5",
       "reviewsCount": "100+ Verified Businesses",
       "uptime": "99.9%"
@@ -583,11 +583,11 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     "faqs": [
       {
         "question": "What is a cloud based POS system?",
-        "answer": "A cloud based POS system stores sales, stock and customer data online instead of on one computer. You log in from any browser to ring up sales, check inventory and view reports across locations. Hulm needs internet, so keep a hotspot as backup."
+        "answer": "A cloud based POS system stores sales, stock and customer data online instead of on one computer. You log in from any browser to ring up sales, check inventory and view reports across locations. If the internet drops, built-in offline mode lets you keep billing and syncs the data automatically when online."
       },
       {
         "question": "What is the best POS system for small business?",
-        "answer": "One that is cloud based, billed monthly, easy to learn and covers checkout, inventory, sales tax and reports. Hulm POS fits that for retail, restaurants, bars, coffee shops and salons on month-to-month USD plans."
+        "answer": "One that is cloud based, billed monthly, easy to learn and covers checkout, inventory, sales tax and reports. Hulm POS fits that for retail, restaurants, bars, coffee shops and salons, from $25 per month."
       },
       {
         "question": "What is the best POS system for a retail store?",
@@ -599,7 +599,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "Do you have a bar, coffee shop or food truck POS system?",
-        "answer": "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen. Food trucks should carry a mobile hotspot."
+        "answer": "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen—even through signal gaps on the road."
       },
       {
         "question": "Is there a salon POS system?",
@@ -611,7 +611,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "How much does a small business POS system cost?",
-        "answer": "Hulm offers month-to-month USD plans with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional. Request a USD quote from our team for your user and location count."
+        "answer": "Hulm plans start at $25 per month with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional."
       },
       {
         "question": "Do I need a touch screen POS system?",

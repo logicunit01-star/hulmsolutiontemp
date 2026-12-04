@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -43,6 +44,7 @@ const heroBadges = [
   "USD pricing",
   "Sales tax by location",
   "Any browser or touch screen",
+  "Offline mode · syncs when online",
   "Multi-location",
   "No card needed",
 ];
@@ -61,7 +63,10 @@ const howToChoosePoints = [
   { label: "Your devices:", text: "works on a touch screen POS system, tablet, laptop or phone you own." },
   { label: "Inventory by location:", text: "live stock and low-stock alerts." },
   { label: "Industry tools:", text: "tables and tips, appointments, or product variants." },
-  { label: "Backup plan:", text: "what happens if the internet drops." },
+  {
+    label: "Backup plan:",
+    text: "offline mode keeps billing going if the internet drops and syncs your data automatically when online.",
+  },
   { label: "Support:", text: "a real person by phone or chat." },
 ];
 
@@ -116,13 +121,6 @@ const saleSteps = [
     description: "Stock and sales update in your dashboard.",
     icon: BarChart3,
   },
-];
-
-const receiptRows = [
-  { label: "Item A x2", amount: "$24.00" },
-  { label: "Item B x1", amount: "$11.50" },
-  { label: "Sales tax (8.25%)", amount: "$2.93" },
-  { label: "Tip (18%)", amount: "$6.39" },
 ];
 
 const retailSubVerticals = [
@@ -185,7 +183,7 @@ const hospitalityCards = [
     title: "Food truck POS system",
     href: "/mobile-pos/",
     description:
-      "Runs on a phone or tablet with a small menu and fast checkout. Bring a mobile hotspot for signal gaps.",
+      "Runs on a phone or tablet with a small menu, fast checkout, and offline mode that syncs your data automatically when online.",
     bullets: ["Short menu, quick tender", "Daily sales summary"],
   },
 ];
@@ -262,7 +260,7 @@ const compareCards = [
     name: "Hulm POS",
     highlighted: true,
     summary:
-      "Flat monthly plans in USD. Runs in any browser. Card payments through your payment provider. 14-day free trial, no card. Needs internet.",
+      "Flat monthly plans from $25. Runs in any browser with offline mode—when online, your data syncs automatically. Card payments through your payment provider. 14-day free trial, no card.",
   },
   {
     name: "Square",
@@ -289,18 +287,19 @@ const feeBars = [
   { label: "Square Plus", price: "$49", widthPercent: 33, isHulm: false },
   { label: "Lightspeed Basic", price: "$89", widthPercent: 60, isHulm: false },
   { label: "Square Premium", price: "$149", widthPercent: 100, isHulm: false },
-  { label: "Hulm POS", price: "USD quote", widthPercent: 40, isHulm: true },
+  { label: "Hulm POS", price: "$25", widthPercent: 17, isHulm: true },
 ];
 
 const pricingPlans = [
   {
     name: "STARTER",
     badge: null,
-    priceLabel: "USD quote",
-    cadence: "monthly",
+    priceLabel: "$25",
+    cadence: "month",
     capacity: "1 user · 1 location",
     features: [
       "POS billing and cash management",
+      "Offline mode (syncs data when online)",
       "Basic inventory",
       "Customer records and reports",
       "Phone and WhatsApp support",
@@ -313,8 +312,8 @@ const pricingPlans = [
   {
     name: "GROWTH",
     badge: "Best value",
-    priceLabel: "USD quote",
-    cadence: "monthly",
+    priceLabel: "$50",
+    cadence: "month",
     capacity: "5 users · 2 locations",
     features: [
       "Everything in Starter",
@@ -330,8 +329,8 @@ const pricingPlans = [
   {
     name: "BUSINESS",
     badge: null,
-    priceLabel: "USD quote",
-    cadence: "monthly",
+    priceLabel: "$100",
+    cadence: "month",
     capacity: "10 users · 5 locations",
     features: [
       "Everything in Growth",
@@ -383,29 +382,85 @@ const onboardingSteps = [
   },
 ];
 
-const directoryLinks = [
-  { label: "Product Hunt", href: "https://www.producthunt.com/products/hulm-solutions-pos" },
-  { label: "GoodFirms", href: "https://www.goodfirms.co/software/hulm-pos" },
-  { label: "SoftwareSuggest", href: "https://www.softwaresuggest.com/hulm-pos" },
-  { label: "SaaSworthy", href: "https://www.saasworthy.com/product/hulm-pos" },
-  { label: "SourceForge", href: "https://sourceforge.net/software/product/Hulm-POS/" },
+const directoryLogos = [
+  {
+    name: "Product Hunt",
+    href: "https://www.producthunt.com/products/hulm-solutions-pos",
+    src: "/images/home/trusted/product-hunt.webp",
+    alt: "Hulm POS on Product Hunt",
+    width: 260,
+    height: 61,
+    className: "h-7 sm:h-8 w-auto object-contain",
+  },
+  {
+    name: "GoodFirms",
+    href: "https://www.goodfirms.co/software/hulm-pos",
+    src: "/images/home/trusted/goodfirms-partner.webp",
+    alt: "GoodFirms Partner Badge - Hulm POS",
+    width: 200,
+    height: 225,
+    className: "h-9 sm:h-10 w-auto object-contain",
+  },
+  {
+    name: "SoftwareSuggest",
+    href: "https://www.softwaresuggest.com/hulm-pos",
+    src: "/images/home/trusted/softwaresuggest.svg",
+    alt: "SoftwareSuggest Software Review - Hulm POS",
+    width: 145,
+    height: 46,
+    className: "h-7 sm:h-8 w-auto object-contain",
+  },
+  {
+    name: "SaaSworthy",
+    href: "https://www.saasworthy.com/product/hulm-pos",
+    src: "/images/home/trusted/saasworthy.svg",
+    alt: "SaaSworthy Software Review - Hulm POS",
+    width: 176,
+    height: 38,
+    className: "h-7 sm:h-8 w-auto object-contain",
+  },
+  {
+    name: "SourceForge",
+    href: "https://sourceforge.net/software/product/Hulm-POS/",
+    src: "/images/home/trusted/sourceforge.svg",
+    alt: "SourceForge Software Review - Hulm POS",
+    width: 653,
+    height: 103,
+    className: "h-5 sm:h-6 w-auto object-contain",
+  },
 ];
 
-const caseStudyChips = [
+const usaCaseStudies = [
   {
-    label: "Cupcake Queen bakery, 4 branches",
+    title: "Cupcake Queen Bakery, Doha",
+    industry: "BAKERY & CONFECTIONERY",
+    metric: "100% Branch Sync",
+    summary:
+      "Replaced disconnected branch registers and a WhatsApp order book across 4 branches with one cloud POS for custom cakes, deposits, and perishable stock control.",
     href: "/pos-case-studies/cupcake-queen-bakery-pos-qatar/",
   },
   {
-    label: "CarePlus pharmacy",
+    title: "CarePlus Pharmacy, Islamabad",
+    industry: "PHARMACY & HEALTHCARE",
+    metric: "45% Less Expiry Loss",
+    summary:
+      "Tracked 6,500+ pharmaceutical SKUs with batch and expiry alerts, dual box-and-strip unit pricing, and faster prescription checkout during evening clinic peaks.",
     href: "/pos-case-studies/careplus-pharmacy-pos-islamabad/",
   },
   {
-    label: "Smash and Grill restaurant",
+    title: "Smash & Grill, Islamabad",
+    industry: "RESTAURANT & QSR",
+    metric: "75s Ticket Firing",
+    summary:
+      "Unified dine-in, takeaway, and delivery aggregator orders onto one terminal with Kitchen Display Systems (KDS) and automated recipe-level ingredient deduction.",
     href: "/pos-case-studies/smash-and-grill-burger-pos-islamabad/",
   },
   {
-    label: "Farhan Caterers",
+    title: "Farhan Caterers, Karachi",
+    industry: "CATERING & HOSPITALITY",
+    metric: "3x Event Capacity",
+    summary:
+      "Moved from a diary and spreadsheets to Hulm POS for advance event bookings, guest-count ingredient costing, and automated billing.",
     href: "/pos-case-studies/farhan-caterers-pos-karachi/",
   },
 ];
@@ -414,11 +469,11 @@ const caseStudyChips = [
 export const usaFaqs: FaqDetailsItem[] = [
   {
     q: "What is a cloud based POS system?",
-    a: "A cloud based POS system stores sales, stock and customer data online instead of on one computer. You log in from any browser to ring up sales, check inventory and view reports across locations. Hulm needs internet, so keep a hotspot as backup.",
+    a: "A cloud based POS system stores sales, stock and customer data online instead of on one computer. You log in from any browser to ring up sales, check inventory and view reports across locations. If the internet drops, built-in offline mode lets you keep billing and syncs the data automatically when online.",
   },
   {
     q: "What is the best POS system for small business?",
-    a: "One that is cloud based, billed monthly, easy to learn and covers checkout, inventory, sales tax and reports. Hulm POS fits that for retail, restaurants, bars, coffee shops and salons on month-to-month USD plans.",
+    a: "One that is cloud based, billed monthly, easy to learn and covers checkout, inventory, sales tax and reports. Hulm POS fits that for retail, restaurants, bars, coffee shops and salons, from $25 per month.",
   },
   {
     q: "What is the best POS system for a retail store?",
@@ -430,7 +485,7 @@ export const usaFaqs: FaqDetailsItem[] = [
   },
   {
     q: "Do you have a bar, coffee shop or food truck POS system?",
-    a: "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen. Food trucks should carry a mobile hotspot.",
+    a: "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen—even through signal gaps on the road.",
   },
   {
     q: "Is there a salon POS system?",
@@ -442,7 +497,7 @@ export const usaFaqs: FaqDetailsItem[] = [
   },
   {
     q: "How much does a small business POS system cost?",
-    a: "Hulm offers month-to-month USD plans with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional. Request a USD quote from our team for your user and location count.",
+    a: "Hulm plans start at $25 per month with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional.",
   },
   {
     q: "Do I need a touch screen POS system?",
@@ -460,27 +515,6 @@ export const usaFaqs: FaqDetailsItem[] = [
     q: "Is a cloud POS secure?",
     a: "Hulm runs over encrypted HTTPS connections, and user roles control staff access. Card payments are handled by your payment provider. Ask our team for current security details.",
   },
-];
-
-const footerIndustryLinks = [
-  { label: "Retail", href: "/industries/retail-store/" },
-  { label: "Restaurant", href: "/industries/restaurant-pos/" },
-  { label: "Coffee shop", href: "/industries/cafe/" },
-  { label: "Salon", href: "/industries/salon-pos/" },
-  { label: "Pharmacy", href: "/industries/pharmacy-store/" },
-  { label: "Bakery", href: "/industries/bakery-pos-system/" },
-  { label: "Jewelry", href: "/industries/jewellery-shop/" },
-];
-
-const footerRegionalLinks = [
-  { label: "Saudi Arabia", href: "/pos-software-ksa/" },
-  { label: "UAE", href: "/pos-software-uae/" },
-  { label: "Qatar", href: "/pos-software-qatar/" },
-  { label: "Karachi", href: "/pos-software-karachi/" },
-  { label: "Islamabad", href: "/pos-software-islamabad/" },
-  { label: "Lahore", href: "/pos-software-lahore/" },
-  { label: "Pricing", href: "/pricing/" },
-  { label: "Privacy", href: "/privacy-policy/" },
 ];
 
 export function UsaLandingPage() {
@@ -520,13 +554,32 @@ export function UsaLandingPage() {
         url: PAGE_URL,
         description: META_DESCRIPTION,
         areaServed: { "@type": "Country", name: "United States" },
-        offers: {
-          "@type": "Offer",
-          url: `${PAGE_URL}#pricing`,
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          description: "Month-to-month USD plans with a 14-day free trial and no credit card required.",
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Starter Plan",
+            price: "25",
+            priceCurrency: "USD",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Growth Plan",
+            price: "50",
+            priceCurrency: "USD",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Business Plan",
+            price: "100",
+            priceCurrency: "USD",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+        ],
         provider: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
@@ -640,7 +693,7 @@ export function UsaLandingPage() {
               </h1>
 
               <p className="text-sm sm:text-base lg:text-[17px] leading-relaxed text-slate-100 max-w-xl font-normal mb-0">
-                Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard. Month-to-month USD plans with a 14-day free trial.
+                Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard. Plans from $25 per month.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -721,7 +774,7 @@ export function UsaLandingPage() {
               What is the best POS system for a small business?
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed text-slate-700 mb-5">
-              The best POS system for a small business is cloud based, easy to learn and billed monthly without a long contract. It should handle fast checkout, inventory, sales tax by location, customer records and reports on a touch screen, tablet or phone, and it should grow when you open a second store. Hulm POS covers all of this on month-to-month USD plans with a 14-day free trial.
+              The best POS system for a small business is cloud based, easy to learn and billed monthly without a long contract. It should handle fast checkout, inventory, sales tax by location, customer records and reports on a touch screen, tablet or phone, and it should grow when you open a second store. Hulm POS covers all of this from $25 per month with a 14-day free trial.
             </p>
 
             <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-3">
@@ -758,7 +811,7 @@ export function UsaLandingPage() {
               Cloud based POS system features for U.S. stores
             </h2>
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-0">
-              Hulm works as an electronic point of sale system in any browser. Use a touch screen POS system, an iPad or Android tablet, a laptop or a phone. Cloud-based POS USA merchants can also add a receipt printer, barcode scanner and cash drawer.
+              Hulm works as an electronic point of sale system in any browser. Use a touch screen POS system, an iPad or Android tablet, a laptop or a phone. Cloud-based POS USA merchants can also add a receipt printer, barcode scanner and cash drawer, and rely on offline mode to keep ringing up sales and sync data when back online.
             </p>
           </div>
 
@@ -777,53 +830,122 @@ export function UsaLandingPage() {
           </div>
 
           {/* How a sale moves through Hulm */}
-          <h3 className="text-lg sm:text-xl font-bold text-[#0F2749] mb-4">
-            How a sale moves through Hulm
-          </h3>
+          <div className="pt-2">
+            <h3 className="text-lg sm:text-xl font-bold text-[#0F2749] mb-5">
+              How a sale moves through Hulm
+            </h3>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            {saleSteps.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="rounded-xl border border-slate-200 bg-white p-5 text-center shadow-2xs"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-slate-100 text-[#0F2749] mx-auto mb-3 flex items-center justify-center">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              {/* Left side: 4 steps in a 2x2 grid */}
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {saleSteps.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.step}
+                      className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="w-10 h-10 rounded-lg bg-[#EEF3F9] text-[#0F2749] mb-3.5 flex items-center justify-center">
+                          <Icon className="w-5 h-5" aria-hidden="true" />
+                        </div>
+                        <div className="text-base font-bold text-[#0F2749] mb-1.5">{item.step}</div>
+                        <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right side: Realistic thermal POS receipt */}
+              <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
+                <div className="w-full max-w-[350px]">
+                  <div className="relative bg-white border border-slate-200 rounded-t-lg px-6 pt-6 pb-7 shadow-[0_16px_40px_-12px_rgba(15,39,73,0.16)] font-mono text-xs text-slate-800">
+                    {/* Thermal receipt header */}
+                    <div className="text-center pb-4 border-b border-dashed border-slate-300">
+                      <div className="font-sans text-sm font-extrabold uppercase tracking-wider text-[#0F2749]">
+                        Main Street Market
+                      </div>
+                      <div className="text-[11px] text-slate-500 mt-0.5">
+                        Register 2 &middot; POS Receipt #1042
+                      </div>
+                    </div>
+
+                    {/* Itemized lines */}
+                    <div className="py-3.5 space-y-2 border-b border-dashed border-slate-300">
+                      <div className="flex items-center justify-between gap-4">
+                        <span>Item A x2</span>
+                        <span className="tabular-nums font-medium">$24.00</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span>Item B x1</span>
+                        <span className="tabular-nums font-medium">$11.50</span>
+                      </div>
+                    </div>
+
+                    {/* Subtotal, tax & tip */}
+                    <div className="py-3.5 space-y-2 border-b border-dashed border-slate-300 text-slate-600">
+                      <div className="flex items-center justify-between gap-4">
+                        <span>Subtotal</span>
+                        <span className="tabular-nums">$35.50</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span>Sales tax (8.25%)</span>
+                        <span className="tabular-nums">$2.93</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-4">
+                        <span>Tip (18%)</span>
+                        <span className="tabular-nums">$6.39</span>
+                      </div>
+                    </div>
+
+                    {/* Total */}
+                    <div className="py-3.5 flex items-center justify-between gap-4 text-sm font-bold text-[#0F2749] border-b border-dashed border-slate-300">
+                      <span className="font-sans uppercase tracking-wide">Total</span>
+                      <span className="tabular-nums text-base">$44.82</span>
+                    </div>
+
+                    {/* Payment & receipt footer */}
+                    <div className="pt-3.5 text-center space-y-2.5">
+                      <div className="flex items-center justify-between text-[11px] text-slate-500">
+                        <span>Card (EMV / Tap)</span>
+                        <span className="font-semibold text-[#167c70]">Approved</span>
+                      </div>
+                      {/* Decorative receipt barcode strip */}
+                      <div
+                        aria-hidden="true"
+                        className="mx-auto h-7 w-40 opacity-75"
+                        style={{
+                          backgroundImage:
+                            "repeating-linear-gradient(to right, #0F2749 0px, #0F2749 2px, transparent 2px, transparent 4px, #0F2749 4px, #0F2749 5px, transparent 5px, transparent 8px, #0F2749 8px, #0F2749 11px, transparent 11px, transparent 13px)",
+                        }}
+                      />
+                      <p className="text-[10px] uppercase tracking-[0.18em] text-slate-500 mb-0">
+                        Thank you for your business
+                      </p>
+                    </div>
+
+                    {/* Serrated paper bottom edge */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-0 right-0 -bottom-2 h-2.5"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(135deg, #ffffff 50%, transparent 50%), linear-gradient(225deg, #ffffff 50%, transparent 50%)",
+                        backgroundSize: "12px 10px",
+                        backgroundRepeat: "repeat-x",
+                      }}
+                    />
                   </div>
-                  <div className="text-sm font-bold text-[#0F2749] mb-1">{item.step}</div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                    {item.description}
+
+                  <p className="text-[11px] text-slate-500 text-center mt-4 mb-0">
+                    Sample layout only. Tax rates are set per location in your account.
                   </p>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Sample Receipt Card */}
-          <div className="max-w-md mx-auto">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs font-mono text-xs sm:text-[13px] text-slate-800">
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
-                <span className="font-bold text-[#0F2749] font-sans">Main Street Market</span>
-                <span className="text-slate-500 font-sans">Register 2</span>
-              </div>
-              <div className="space-y-2">
-                {receiptRows.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-4">
-                    <span>{row.label}</span>
-                    <span className="tabular-nums">{row.amount}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 font-bold text-[#0F2749]">
-                <span className="font-sans">Total</span>
-                <span className="tabular-nums">$44.82</span>
               </div>
             </div>
-            <p className="text-[11px] text-slate-500 text-center mt-2.5 mb-0">
-              Sample layout only. Tax rates are set per location in your account.
-            </p>
           </div>
         </Container>
       </Section>
@@ -973,82 +1095,89 @@ export function UsaLandingPage() {
       {/* 10. PAYMENTS, SALES TAX & 50-STATE U.S. GRID */}
       <Section className="py-12 sm:py-16 bg-slate-50 border-b border-slate-200">
         <Container className="max-w-6xl">
-          <div className="max-w-3xl mb-8">
-            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
-              PAYMENTS AND SALES TAX
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2749]">
-              Card payments and sales tax, explained plainly
-            </h2>
-          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            {/* Left Side: Heading + Card payments & Sales tax */}
+            <div className="lg:col-span-5 space-y-5">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
+                  PAYMENTS AND SALES TAX
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2749] mb-0">
+                  Card payments and sales tax, explained plainly
+                </h2>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs">
-              <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
-                Card payments
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                Chip (EMV) and contactless payments run through your payment provider and terminal. Hulm records each payment against the sale. Confirm your supported provider and terminal with our team before rollout.
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-2xs">
-              <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
-                Sales tax
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                U.S. sales tax is set by state and local jurisdictions, so rates differ by store. You set the rates for each location with our team, and every sale keeps its tax. Confirm rates with your accountant.
-              </p>
-            </div>
-          </div>
-
-          {/* 50-State Grid Map */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-2xs">
-            <h3 className="text-base sm:text-lg font-bold text-[#0F2749] text-center mb-6">
-              One POS for stores in any U.S. state
-            </h3>
-
-            {/* Mobile: clean 5-column responsive grid (fits within viewport without horizontal swipe) */}
-            <div className="grid grid-cols-5 gap-1.5 sm:hidden">
-              {US_STATES_MAP.map((st) => (
-                <div
-                  key={st.code}
-                  title={`${st.name}${st.noStateTax ? " (No statewide sales tax)" : ""}`}
-                  aria-label={`${st.name}${st.noStateTax ? ", no statewide sales tax" : ""}`}
-                  className={`h-11 rounded-md flex items-center justify-center text-xs font-bold text-white ${
-                    st.noStateTax ? "bg-[#B91C1C]" : "bg-[#0F2749]"
-                  }`}
-                >
-                  {st.code}
+              <div className="space-y-4">
+                <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
+                    Card payments
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+                    Chip (EMV) and contactless payments run through your payment provider and terminal. Hulm records each payment against the sale. Confirm your supported provider and terminal with our team before rollout.
+                  </p>
                 </div>
-              ))}
-            </div>
 
-            {/* Tablet/Desktop: Geographic 11-column U.S. tile map */}
-            <div className="hidden sm:grid grid-cols-11 gap-1.5 max-w-2xl mx-auto">
-              {US_STATES_MAP.map((st) => (
-                <div
-                  key={st.code}
-                  style={{ gridColumnStart: st.col, gridRowStart: st.row }}
-                  title={`${st.name}${st.noStateTax ? " (No statewide sales tax)" : ""}`}
-                  aria-label={`${st.name}${st.noStateTax ? ", no statewide sales tax" : ""}`}
-                  className={`h-11 rounded-md flex items-center justify-center text-xs font-bold text-white shadow-2xs ${
-                    st.noStateTax ? "bg-[#B91C1C]" : "bg-[#0F2749]"
-                  }`}
-                >
-                  {st.code}
+                <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
+                    Sales tax
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+                    U.S. sales tax is set by state and local jurisdictions, so rates differ by store. You set the rates for each location with our team, and every sale keeps its tax. Confirm rates with your accountant.
+                  </p>
                 </div>
-              ))}
+              </div>
             </div>
 
-            <div className="mt-6 flex items-start sm:items-center justify-center gap-2 text-xs text-slate-600 max-w-2xl mx-auto">
-              <span
-                aria-hidden="true"
-                className="w-3 h-3 rounded-xs bg-[#B91C1C] shrink-0 mt-0.5 sm:mt-0"
-              />
-              <span>
-                No statewide sales tax (AK, DE, MT, NH, OR). Other states set their own rates, and local taxes can add more. Whether you run one POS in USA retail or multiple branches, Hulm saves the rate you set for each store.
-              </span>
+            {/* Right Side: 50-State Grid Map */}
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-2xs">
+                <h3 className="text-base sm:text-lg font-bold text-[#0F2749] text-center mb-5">
+                  One POS for stores in any U.S. state
+                </h3>
+
+                {/* Mobile: clean 5-column responsive grid (fits within viewport without horizontal swipe) */}
+                <div className="grid grid-cols-5 gap-1.5 sm:hidden">
+                  {US_STATES_MAP.map((st) => (
+                    <div
+                      key={st.code}
+                      title={`${st.name}${st.noStateTax ? " (No statewide sales tax)" : ""}`}
+                      aria-label={`${st.name}${st.noStateTax ? ", no statewide sales tax" : ""}`}
+                      className={`h-10 rounded-md flex items-center justify-center text-xs font-bold text-white ${
+                        st.noStateTax ? "bg-[#B91C1C]" : "bg-[#0F2749]"
+                      }`}
+                    >
+                      {st.code}
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablet/Desktop: Geographic 11-column U.S. tile map */}
+                <div className="hidden sm:grid grid-cols-11 gap-1.5">
+                  {US_STATES_MAP.map((st) => (
+                    <div
+                      key={st.code}
+                      style={{ gridColumnStart: st.col, gridRowStart: st.row }}
+                      title={`${st.name}${st.noStateTax ? " (No statewide sales tax)" : ""}`}
+                      aria-label={`${st.name}${st.noStateTax ? ", no statewide sales tax" : ""}`}
+                      className={`h-9 xl:h-10 rounded-md flex items-center justify-center text-[11px] font-bold text-white shadow-2xs ${
+                        st.noStateTax ? "bg-[#B91C1C]" : "bg-[#0F2749]"
+                      }`}
+                    >
+                      {st.code}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
+                  <span
+                    aria-hidden="true"
+                    className="w-3 h-3 rounded-xs bg-[#B91C1C] shrink-0 mt-0.5"
+                  />
+                  <span>
+                    No statewide sales tax (AK, DE, MT, NH, OR). Other states set their own rates, and local taxes can add more. Whether you run one POS in USA retail or multiple branches, Hulm saves the rate you set for each store.
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
@@ -1253,17 +1382,17 @@ export function UsaLandingPage() {
         </Container>
       </Section>
 
-      {/* 14. ABOUT HULM & CASE STUDIES */}
+      {/* 14. ABOUT HULM, LISTED ON LOGOS & CASE STUDIES */}
       <Section className="py-12 sm:py-16 bg-white border-b border-slate-200">
         <Container className="max-w-6xl">
-          <div className="max-w-4xl">
+          <div className="max-w-3xl mb-8">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-2">
               ABOUT HULM
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2749] mb-3">
               Who builds Hulm POS
             </h2>
-            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-4">
+            <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-0">
               Hulm POS is built by{" "}
               <Link
                 href="/about/"
@@ -1280,67 +1409,112 @@ export function UsaLandingPage() {
               </Link>
               , email ({contactInfo.email}) or WhatsApp ({contactInfo.phoneDisplay}).
             </p>
+          </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 mb-6">
-              Listed on{" "}
-              {directoryLinks.map((dir, index) => (
-                <React.Fragment key={dir.label}>
-                  <a
-                    href={dir.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
-                  >
-                    {dir.label}
-                  </a>
-                  {index < directoryLinks.length - 2
-                    ? ", "
-                    : index === directoryLinks.length - 2
-                      ? " and "
-                      : "."}
-                </React.Fragment>
-              ))}
-            </p>
-
-            <h3 className="text-sm sm:text-base font-bold text-[#0F2749] mb-3">
-              See Hulm in action (case studies from other markets)
-            </h3>
-
-            <div className="flex flex-wrap gap-2.5 mb-6">
-              {caseStudyChips.map((cs) => (
-                <Link
-                  key={cs.href}
-                  href={cs.href}
-                  className="inline-flex items-center min-h-[48px] px-4 rounded-full border border-[#0F2749]/30 bg-white text-xs sm:text-sm font-semibold text-[#0F2749] hover:border-[#0F2749] hover:bg-slate-50 transition-colors"
-                >
-                  {cs.label}
-                </Link>
-              ))}
+          {/* 1. Listed on: showing logos */}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 sm:p-6 mb-10">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-4">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#0F2749]">
+                Listed on
+              </span>
+              <span className="text-xs text-slate-500">
+                Featured across software review platforms &amp; directories
+              </span>
             </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
-              <p className="text-sm font-bold text-[#0F2749] mb-1">
-                Verified customer stories &amp; editorial review
-              </p>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                Explore documented retail, bakery, pharmacy and restaurant rollouts on our{" "}
-                <Link
-                  href="/pos-case-studies/"
-                  className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              {directoryLogos.map((dir) => (
+                <a
+                  key={dir.name}
+                  href={dir.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={dir.name}
+                  aria-label={`${dir.name} — Hulm POS`}
+                  className="inline-flex items-center justify-center min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:border-[#0F2749]/40 hover:shadow-xs transition-all"
                 >
-                  POS case studies
-                </Link>{" "}
-                directory. Reviewed by{" "}
-                <Link
-                  href="/editorial-policy/"
-                  className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
-                >
-                  Hulm Editorial Team
-                </Link>
-                . Updated December 2026.
-              </p>
+                  <Image
+                    src={dir.src}
+                    alt={dir.alt}
+                    width={dir.width}
+                    height={dir.height}
+                    unoptimized={dir.src.endsWith(".svg")}
+                    loading="lazy"
+                    className={dir.className}
+                  />
+                </a>
+              ))}
             </div>
           </div>
+
+          {/* 2. Showing case studies (matching site case study card style) */}
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#B91C1C] mb-1">
+                CASE STUDIES
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold text-[#0F2749] mb-0">
+                See Hulm in action (case studies from other markets)
+              </h3>
+            </div>
+            <Link
+              href="/pos-case-studies/"
+              className="inline-flex items-center gap-1.5 min-h-[48px] text-xs sm:text-sm font-semibold text-[#0F2749] underline underline-offset-4 hover:text-[#B91C1C]"
+            >
+              <span>All case studies</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {usaCaseStudies.map((cs) => (
+              <article
+                key={cs.href}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 shadow-2xs hover:border-[#0F2749]/45 transition-colors"
+              >
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#B91C1C] mb-0">
+                    CASE STUDY &middot; {cs.industry}
+                  </p>
+                  <h4 className="mt-2.5 text-lg font-bold text-[#0F2749] leading-snug">
+                    {cs.title}
+                  </h4>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 mb-0">
+                    {cs.summary}
+                  </p>
+                </div>
+
+                <div className="mt-5 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <span className="text-[11px] font-bold text-[#0F2749] bg-white border border-slate-200 px-3 py-1 rounded-full whitespace-nowrap shrink-0">
+                    {cs.metric}
+                  </span>
+                  <Link
+                    href={cs.href}
+                    className="inline-flex items-center gap-1.5 min-h-[48px] text-sm font-semibold text-[#0F2749] underline underline-offset-4 hover:text-[#B91C1C] whitespace-nowrap shrink-0"
+                  >
+                    <span>Read the case study</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-5 text-xs text-slate-500 mb-0">
+            Reviewed by{" "}
+            <Link
+              href="/author/"
+              className="underline underline-offset-2 text-slate-600 hover:text-[#0F2749]"
+            >
+              Hulm Solutions Editorial Team
+            </Link>
+            . Updated December 2026.{" "}
+            <Link
+              href="/editorial-policy/"
+              className="underline underline-offset-2 text-slate-600 hover:text-[#0F2749]"
+            >
+              Editorial Policy
+            </Link>
+          </p>
         </Container>
       </Section>
 
@@ -1360,10 +1534,10 @@ export function UsaLandingPage() {
         </Container>
       </Section>
 
-      {/* 16. BOTTOM CONVERSION CTA & PAGE FOOTER LINKS BAND */}
+      {/* 16. BOTTOM CONVERSION CTA */}
       <section className="bg-[#0C2344] text-white py-12 sm:py-16">
         <Container className="max-w-6xl">
-          <div className="text-center max-w-2xl mx-auto pb-10 border-b border-white/15">
+          <div className="text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-2">
               Ready to run your U.S. stores on one cloud POS?
             </h2>
@@ -1390,56 +1564,6 @@ export function UsaLandingPage() {
                 <Link href="/book-a-demo/">Book a live demo</Link>
               </Button>
             </div>
-          </div>
-
-          {/* Regional & Industry Links matching Page 6 */}
-          <div className="pt-8 space-y-3 text-xs sm:text-[13px] text-slate-300">
-            <p className="mb-0">
-              <strong className="text-white">Hulm POS</strong> &ndash; cloud based POS system and point of sale software USA for retail, restaurants, bars and salons.
-            </p>
-            <p className="mb-0">
-              <a
-                href={`mailto:${contactInfo.email}`}
-                className="underline underline-offset-2 hover:text-white"
-              >
-                {contactInfo.email}
-              </a>{" "}
-              &middot; WhatsApp{" "}
-              <a
-                href={`https://wa.me/${contactInfo.whatsappNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-2 hover:text-white"
-              >
-                {contactInfo.phoneDisplay}
-              </a>{" "}
-              &middot; Hulm Solutions, Karachi, Pakistan &middot;{" "}
-              <Link href="/contact/" className="underline underline-offset-2 hover:text-white">
-                Contact &amp; onboarding support
-              </Link>
-            </p>
-            <p className="mb-0 leading-relaxed">
-              <strong className="text-white">POS by business:</strong>{" "}
-              {footerIndustryLinks.map((link, i) => (
-                <React.Fragment key={link.href}>
-                  <Link href={link.href} className="underline underline-offset-2 hover:text-white">
-                    {link.label}
-                  </Link>
-                  {i < footerIndustryLinks.length - 1 ? " · " : ""}
-                </React.Fragment>
-              ))}
-            </p>
-            <p className="mb-0 leading-relaxed">
-              <strong className="text-white">Hulm worldwide:</strong>{" "}
-              {footerRegionalLinks.map((link, i) => (
-                <React.Fragment key={link.href}>
-                  <Link href={link.href} className="underline underline-offset-2 hover:text-white">
-                    {link.label}
-                  </Link>
-                  {i < footerRegionalLinks.length - 1 ? " · " : ""}
-                </React.Fragment>
-              ))}
-            </p>
           </div>
         </Container>
       </section>

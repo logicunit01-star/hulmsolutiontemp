@@ -456,12 +456,12 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       "Tip & Gratuity Management"
     ],
     "meta": {
-      "title": "Best Point of Sale (POS) Software in USA | Hulm POS",
-      "description": "Discover Point of Sale (POS) Software designed to simplify businesses operations with Cloud Based POS software in USA. Get Free POS Demo Now!"
+      "title": "Cloud Based POS System for Small Business in USA | HulmPOS",
+      "description": "Cloud based POS system in USA for retail stores, restaurants, bars and salons. Get best POS system for small business free trial now."
     },
     "hero": {
-      "h1": "Best Point of Sale (POS) Software in USA",
-      "subtitle": "Replace manual billing, separate inventory records and disconnected reports with Hulm, cloud-based POS software in USA that keeps sales, stock, customers and reporting in one place.",
+      "h1": "Cloud Based POS System for U.S. Small Businesses",
+      "subtitle": "Hulm is a cloud based POS system and point of sale software in the USA for retail stores, restaurants, bars, coffee shops and salons. Check out customers on any touch screen, track inventory live, set sales tax by location and see every store in one dashboard.",
       "rating": "4.9/5",
       "reviewsCount": "100+ Verified Businesses",
       "uptime": "99.9%"
@@ -582,36 +582,52 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     ],
     "faqs": [
       {
-        "question": "How does Hulm POS software in USA handle sales tax?",
-        "answer": "U.S. sales tax is set by states and local jurisdictions, so rates differ by location. Hulm lets you configure the tax rates that apply to each store during setup, and every sale is recorded with its tax for reporting. Confirm the rates and rules for your business with your accountant or state tax authority."
+        "question": "What is a cloud based POS system?",
+        "answer": "A cloud based POS system stores sales, stock and customer data online instead of on one computer. You log in from any browser to ring up sales, check inventory and view reports across locations. Hulm needs internet, so keep a hotspot as backup."
       },
       {
-        "question": "What is the best point of sale software for small businesses in the USA?",
-        "answer": "The best point of sale system for a U.S. small business handles fast checkout, sales tax by location, inventory, customer records and reporting across stores. Hulm is cloud POS software that runs in any web browser, so a store in the USA can start without special terminals."
+        "question": "What is the best POS system for small business?",
+        "answer": "One that is cloud based, billed monthly, easy to learn and covers checkout, inventory, sales tax and reports. Hulm POS fits that for retail, restaurants, bars, coffee shops and salons on month-to-month USD plans."
       },
       {
-        "question": "Can I manage stores in more than one state?",
-        "answer": "Yes. Multi-location control lets you run several branches from one dashboard, with stock, sales and reports for each location and tax settings configured for where each store sells."
+        "question": "What is the best POS system for a retail store?",
+        "answer": "Look for barcode scanning, product variants, live stock by location, purchase orders and low-stock alerts. Hulm covers these for boutiques, grocery, convenience, liquor, supermarket and furniture stores."
       },
       {
-        "question": "Which card payments can I accept?",
-        "answer": "Card payments, including EMV chip and NFC contactless where your terminal supports them, are processed by your payment provider, and Hulm records each payment against the sale. Confirm your provider and terminal with our team before rollout."
+        "question": "What is the best POS for a restaurant?",
+        "answer": "A restaurant POS system should handle tables, modifiers, split checks, tips and kitchen tickets without slowing service. Compare those features and total monthly cost. Hulm offers a 14-day free trial to test them."
       },
       {
-        "question": "How do I get started with Hulm in the USA?",
-        "answer": "Register for the 14-day free trial (no credit card required), verify your account by email, choose the apps you need and log in with the credentials sent to you. You can also book a live demo on WhatsApp."
+        "question": "Do you have a bar, coffee shop or food truck POS system?",
+        "answer": "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen. Food trucks should carry a mobile hotspot."
       },
       {
-        "question": "Is a cloud POS system in the USA secure?",
-        "answer": "Hulm runs over encrypted HTTPS connections, with user roles and permissions controlling staff access. Card payments are processed by your payment provider. Ask the team for current security details for your deployment."
+        "question": "Is there a salon POS system?",
+        "answer": "Yes. Hulm records the stylist, services, product sales and tips on one ticket, with client history and staff commissions."
       },
       {
-        "question": "Cloud vs traditional point of sale software in the USA: which is better?",
-        "answer": "Cloud point of sale software gives you remote access to sales and stock, automatic updates and lower upfront costs. Hulm needs an internet connection, so keep a mobile hotspot as backup. A traditional on-premise POS only suits sites with no reliable internet."
+        "question": "How does Hulm handle sales tax in the USA?",
+        "answer": "U.S. sales tax is set by states and local jurisdictions. You set the rates for each store during setup, and every sale is saved with its tax. Confirm rates and rules with your accountant."
       },
       {
-        "question": "What hardware do I need for a POS system in the USA?",
-        "answer": "Any PC, laptop or tablet with a modern web browser runs the Hulm POS system. Add a receipt printer, barcode scanner, cash drawer or label printer as your counter needs; standard POS hardware integrates easily. If you accept cards, use the card terminal from your bank or payment provider."
+        "question": "How much does a small business POS system cost?",
+        "answer": "Hulm offers month-to-month USD plans with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional. Request a USD quote from our team for your user and location count."
+      },
+      {
+        "question": "Do I need a touch screen POS system?",
+        "answer": "No. Hulm runs in a modern browser, so a touch screen, iPad, Android tablet, laptop or phone all work. Add a receipt printer, scanner or cash drawer if your counter needs them."
+      },
+      {
+        "question": "Can I accept card payments?",
+        "answer": "Yes. Chip (EMV) and contactless payments run through your payment provider and terminal, and Hulm records each payment against the sale. Confirm your provider with our team before rollout."
+      },
+      {
+        "question": "Can I switch from Square, Clover or another POS?",
+        "answer": "Yes. Export your product catalog as a spreadsheet and import it into Hulm. Our team helps with setup so you can go live on a quiet day."
+      },
+      {
+        "question": "Is a cloud POS secure?",
+        "answer": "Hulm runs over encrypted HTTPS connections, and user roles control staff access. Card payments are handled by your payment provider. Ask our team for current security details."
       }
     ]
   },

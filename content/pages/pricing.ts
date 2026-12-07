@@ -197,7 +197,7 @@ export const pricingContent = {
   },
   finalCta: {
     eyebrow: "Need help choosing?",
-    heading: "Bring your branches and workflow—we’ll narrow the options",
+    heading: "Bring your branches and workflow, and we’ll narrow the options",
     description:
       "Start a 14-day trial or book a pricing walkthrough focused on your team size, locations and operational requirements.",
     primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },

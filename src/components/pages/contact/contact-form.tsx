@@ -90,8 +90,8 @@ export function ContactForm({ contact }: ContactFormProps) {
               })}
             </div>
             <p className="text-xs sm:text-sm text-zinc-500">
-              New to Hulm? Read <Link href="/about/" className="font-semibold text-[#167c70] underline underline-offset-2">about Hulm Solutions</Link> or see{" "}
-              <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] underline underline-offset-2">customer stories</Link>.
+              New to Hulm? Read <Link href="/about/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">about Hulm Solutions</Link> or see{" "}
+              <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">customer stories</Link>.
             </p>
           </div>
           

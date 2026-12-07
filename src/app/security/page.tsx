@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   robots: draftRobots,
 };
 
-const link = "font-medium text-[#167c70] hover:underline";
+const link = "font-medium text-[#167c70] hover:text-[#0F2A26] transition-colors";
 
 const sections: LegalSection[] = [
   {

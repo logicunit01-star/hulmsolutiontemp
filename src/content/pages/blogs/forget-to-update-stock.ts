@@ -297,7 +297,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
 <div class="my-6 rounded-2xl border border-amber-200 bg-amber-50/80 p-5">
   <div class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-1">Important Operating Distinction:</div>
   <p class="text-xs sm:text-sm text-amber-950 font-normal m-0 leading-relaxed">
-    Stock records stay useful only when staff record sales, returns, purchases, transfers, and damaged goods correctly. A POS system cannot account for products that leave the store without being rung up. Establishing cashier accountability and shift closing procedures &mdash; such as our <a href="/blog/cash-drawer-management-start-end-day/" class="text-[#167c70] font-semibold underline">Start Day and End Day cash drawer SOP</a> &mdash; ensures data integrity remains 100%.
+    Stock records stay useful only when staff record sales, returns, purchases, transfers, and damaged goods correctly. A POS system cannot account for products that leave the store without being rung up. Establishing cashier accountability and shift closing procedures, such as our <a href="/blog/cash-drawer-management-start-end-day/" class="text-[#167c70] font-semibold underline">Start Day and End Day cash drawer SOP</a>, ensures data integrity remains 100%.
   </p>
 </div>
 

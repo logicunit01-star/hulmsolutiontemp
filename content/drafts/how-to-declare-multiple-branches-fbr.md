@@ -17,7 +17,7 @@ secondaryKeywords:
 
 # How to Declare Multiple Branches and POS Terminals on FBR's Portal
 
-Expanding a retail brand across multiple shopping districts—such as opening branches across Gulberg, DHA, and Model Town in Lahore—requires strict adherence to the Federal Board of Revenue's (FBR) Tier-1 integration guidelines. Under federal sales tax regulations, retailers must register every physical business premise and each individual POS checkout terminal with the tax authority.
+Expanding a retail brand across multiple shopping districts, such as opening branches across Gulberg, DHA, and Model Town in Lahore, requires strict adherence to the Federal Board of Revenue's (FBR) Tier-1 integration guidelines. Under federal sales tax regulations, retailers must register every physical business premise and each individual POS checkout terminal with the tax authority.
 
 Modern [cloud POS software in Lahore](https://hulmsolutions.com/pos-software-lahore/) simplifies multi-location management by routing sales through distinct terminal IDs linked to your central FBR taxpayer profile.
 

@@ -101,7 +101,7 @@ export function LeadForm({
               >
                 {COUNTRY_CODES.map((c) => (
                   <option key={c.iso} value={c.iso}>
-                    {c.flag} {c.dial_code} — {c.name}
+                    {c.flag} {c.dial_code} - {c.name}
                   </option>
                 ))}
               </select>
@@ -176,7 +176,7 @@ export function LeadForm({
             href={fallback}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 font-semibold text-[#125f57] underline underline-offset-2"
+            className="mt-3 inline-flex items-center gap-2 font-semibold text-[#125f57] hover:text-[#0F2A26] transition-colors"
           >
             <WhatsAppIcon size={16} className="h-4 w-4" /> Send on WhatsApp
           </a>
@@ -184,8 +184,8 @@ export function LeadForm({
       ) : null}
       <p className="text-xs leading-5 text-zinc-500">
         We use these details only to reply to your request. See our{" "}
-        <Link href="/privacy-policy/" className="underline underline-offset-2 hover:text-[#167c70]">privacy policy</Link> and{" "}
-        <Link href="/terms-and-conditions/" className="underline underline-offset-2 hover:text-[#167c70]">terms and conditions</Link>.
+        <Link href="/privacy-policy/" className="hover:text-[#167c70] transition-colors">privacy policy</Link> and{" "}
+        <Link href="/terms-and-conditions/" className="hover:text-[#167c70] transition-colors">terms and conditions</Link>.
       </p>
     </form>
   );

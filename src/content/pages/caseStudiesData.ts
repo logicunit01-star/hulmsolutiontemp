@@ -102,7 +102,7 @@ export const caseStudiesData: CaseStudy[] = [
       author: "Mustafa Sheikh",
       role: "Owner, The Laptop Store"
     },
-    conclusion: "For The Laptop Store, the POS switch wasn't just about speed at the counter—it removed a recurring monthly compliance burden and gave Mustafa real-time visibility into stock. FBR compliance and inventory accuracy now operate seamlessly in tandem.",
+    conclusion: "For The Laptop Store, the POS switch wasn't just about speed at the counter; it removed a recurring monthly compliance burden and gave Mustafa real-time visibility into stock. FBR compliance and inventory accuracy now operate seamlessly in tandem.",
     faqs: [
       {
         question: "How long does implementation take for a computer retailer?",
@@ -152,7 +152,7 @@ export const caseStudiesData: CaseStudy[] = [
     implementationSteps: [
       {
         title: "Product Mix & Warranty Workflow Review",
-        description: "Reviewed the full product mix—laptops, keyboards, mice, headphones—to right-size inventory alert thresholds per category and mapped the warranty process to eliminate paper logs."
+        description: "Reviewed the full product mix (laptops, keyboards, mice, headphones) to right-size inventory alert thresholds per category and mapped the warranty process to eliminate paper logs."
       },
       {
         title: "Digital Receipt Lookup Setup",
@@ -211,7 +211,7 @@ export const caseStudiesData: CaseStudy[] = [
       type: "Medical Equipment Manufacturer & Distributor",
       location: "Karachi, Pakistan",
       size: "Large (12+ years in operation)",
-      description: "Elate CC Pvt Ltd supplies hospitals and clinics with medical devices, surgical instruments, and hospital linens—a catalog that spans thousands of SKUs, many requiring strict batch and expiry tracking."
+      description: "Elate CC Pvt Ltd supplies hospitals and clinics with medical devices, surgical instruments, and hospital linens, a catalog that spans thousands of SKUs, many requiring strict batch and expiry tracking."
     },
     challenge: "Spreadsheets could not keep pace with batch numbers and expiry dates across thousands of medical line items, manual order tracking caused hospital delivery delays, and tax reporting complexity was mounting.",
     challengePoints: [
@@ -337,7 +337,7 @@ export const caseStudiesData: CaseStudy[] = [
     faqs: [
       {
         question: "Can Hulm POS handle custom cake orders and deposit tracking?",
-        answer: "Yes. Hulm's custom-order calendar module tracks deposits, pickup or delivery dates, and flags scheduling conflicts—built specifically for bakeries that combine a retail counter with made-to-order cakes and event catering."
+        answer: "Yes. Hulm's custom-order calendar module tracks deposits, pickup or delivery dates, and flags scheduling conflicts, built specifically for bakeries that combine a retail counter with made-to-order cakes and event catering."
       },
       {
         question: "Can multi-branch bakeries see consolidated reports?",
@@ -349,7 +349,7 @@ export const caseStudiesData: CaseStudy[] = [
       },
       {
         question: "Does the system help reduce bakery food waste?",
-        answer: "Yes. Ingredients and finished goods can be tagged with expiry dates, with low-stock and near-expiry alerts to help reduce waste—a critical capability for food businesses."
+        answer: "Yes. Ingredients and finished goods can be tagged with expiry dates, with low-stock and near-expiry alerts to help reduce waste, a critical capability for food businesses."
       }
     ]
   },
@@ -595,7 +595,7 @@ export const caseStudiesData: CaseStudy[] = [
       }
     ],
     "quote": {
-      "text": "In pharmacy retail, selling an expired medicine is not just a financial loss—it's a patient safety hazard. Hulm POS alerts us 60 days before any medicine expires, allowing us to return it to the distributor for full credit. It paid for itself in the first two months.",
+      "text": "In pharmacy retail, selling an expired medicine is not just a financial loss; it's a patient safety hazard. Hulm POS alerts us 60 days before any medicine expires, allowing us to return it to the distributor for full credit. It paid for itself in the first two months.",
       "author": "Dr. Tariq Mehmood",
       "role": "Chief Pharmacist & Co-Owner, CarePlus Pharmacy"
     },
@@ -800,7 +800,7 @@ export const caseStudiesData: CaseStudy[] = [
       type: "Automotive Spare Parts & Hardware Wholesaler & Retailer",
       location: "Lahore, Pakistan (Badami Bagh Auto Market)",
       size: "Flagship Counter, 2 Warehouses, 14,000+ SKUs, 40+ Mechanic Workshop Accounts",
-      description: "Located in Badami Bagh—Pakistan's largest automotive aftermarket wholesale market—Al-Madina Auto Parts supplies engine components, brake pads, suspension kits, filters, and lubricants to auto mechanics, fleet operators, and walk-in car owners. The business manages thousands of Japanese, European, and local automotive applications with fast daily wholesale turnovers."
+      description: "Located in Badami Bagh, Pakistan's largest automotive aftermarket wholesale market, Al-Madina Auto Parts supplies engine components, brake pads, suspension kits, filters, and lubricants to auto mechanics, fleet operators, and walk-in car owners. The business manages thousands of Japanese, European, and local automotive applications with fast daily wholesale turnovers."
     },
     challenge: "Staff spent 5 to 10 minutes per inquiry cross-referencing paper catalogs for vehicle compatibility, customer credit (Khata) disputes delayed cash flow, and manual FBR tax reconciliation caused regulatory headaches.",
     challengePoints: [

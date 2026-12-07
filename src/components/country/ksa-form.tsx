@@ -131,15 +131,15 @@ export function KsaForm({
                 onChange={(e) => setCountryIso(e.target.value)}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-sm"
               >
-                <option value="SA">🇸🇦 +966 — Saudi Arabia</option>
-                <option value="AE">🇦🇪 +971 — United Arab Emirates</option>
-                <option value="QA">🇶🇦 +974 — Qatar</option>
-                <option value="KW">🇰🇼 +965 — Kuwait</option>
-                <option value="BH">🇧🇭 +973 — Bahrain</option>
-                <option value="OM">🇴🇲 +968 — Oman</option>
+                <option value="SA">🇸🇦 +966 - Saudi Arabia</option>
+                <option value="AE">🇦🇪 +971 - United Arab Emirates</option>
+                <option value="QA">🇶🇦 +974 - Qatar</option>
+                <option value="KW">🇰🇼 +965 - Kuwait</option>
+                <option value="BH">🇧🇭 +973 - Bahrain</option>
+                <option value="OM">🇴🇲 +968 - Oman</option>
                 {COUNTRY_CODES.filter((c) => !["SA", "AE", "QA", "KW", "BH", "OM"].includes(c.iso)).map((c) => (
                   <option key={c.iso} value={c.iso}>
-                    {c.flag} {c.dial_code} — {c.name}
+                    {c.flag} {c.dial_code} - {c.name}
                   </option>
                 ))}
               </select>

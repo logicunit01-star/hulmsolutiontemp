@@ -1210,7 +1210,7 @@ export function BlogCalculatorEnhancer() {
           }
 
           if (heavyStock.length > 0) {
-            summaryHtml += `Inventory note: <strong>${esc(heavyStock[0].name)}</strong> carries stock valued at ${(heavyStock[0].stockMonths * 100).toFixed(0)}% of monthly sales&mdash;review slow-moving items and branch transfers.`;
+            summaryHtml += `Inventory note: <strong>${esc(heavyStock[0].name)}</strong> carries stock valued at ${(heavyStock[0].stockMonths * 100).toFixed(0)}% of monthly sales; review slow-moving items and branch transfers.`;
           } else {
             summaryHtml += `Review discount rates, rent/payroll ratios, and stock movement weekly to protect margins across every branch.`;
           }
@@ -1503,7 +1503,7 @@ export function BlogCalculatorEnhancer() {
             statusBadge.textContent = "Shortage Flagged";
             statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
             verdictBox.className = "p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 leading-relaxed";
-            verdictBox.innerHTML = `Your drawer is short by <strong>${fmtPkr(variance)}</strong>. If this gap repeats across 26 days, it adds up to <strong>${fmtPkr(monthlyImpact)}/month</strong>—far more than HulmPOS Starter (PKR 2,500/mo). Check unrecorded expenses, card payments entered as cash, or undocumented withdrawals.`;
+            verdictBox.innerHTML = `Your drawer is short by <strong>${fmtPkr(variance)}</strong>. If this gap repeats across 26 days, it adds up to <strong>${fmtPkr(monthlyImpact)}/month</strong>, far more than HulmPOS Starter (PKR 2,500/mo). Check unrecorded expenses, card payments entered as cash, or undocumented withdrawals.`;
           } else {
             statusBadge.textContent = "Overage Flagged";
             statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";

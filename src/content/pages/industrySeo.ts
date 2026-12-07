@@ -140,7 +140,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage medicine barcode scanning, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Pharmacy Store Workflow",
-      problems: "Everyday Pharmacy Store Problems—and How HulmPOS Helps",
+      problems: "Everyday Pharmacy Store Problems and How HulmPOS Helps",
       features: "Pharmacy Store POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Pharmacy?",
@@ -175,7 +175,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage bread and pastry sales, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Bakery Workflow",
-      problems: "Everyday Bakery Problems—and How HulmPOS Helps",
+      problems: "Everyday Bakery Problems and How HulmPOS Helps",
       features: "Bakery POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Bakery?",
@@ -210,7 +210,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage salon checkout, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Salon & Spa Workflow",
-      problems: "Everyday Salon & Spa Problems—and How HulmPOS Helps",
+      problems: "Everyday Salon & Spa Problems and How HulmPOS Helps",
       features: "Salon & Spa POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Salon?",
@@ -244,7 +244,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage size and colour variants, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Clothing Store Workflow",
-      problems: "Everyday Clothing Store Problems—and How HulmPOS Helps",
+      problems: "Everyday Clothing Store Problems and How HulmPOS Helps",
       features: "Clothing Store POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Clothing Store?",
@@ -350,7 +350,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage gold and silver inventory, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Jewellery Shop Workflow",
-      problems: "Everyday Jewellery Shop Problems—and How HulmPOS Helps",
+      problems: "Everyday Jewellery Shop Problems and How HulmPOS Helps",
       features: "Jewellery Shop POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Jewellery Shop?",
@@ -384,7 +384,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage electrical supplies inventory, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Electrical Store Workflow",
-      problems: "Everyday Electrical Store Problems—and How HulmPOS Helps",
+      problems: "Everyday Electrical Store Problems and How HulmPOS Helps",
       features: "Electrical Store POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Electrical Store?",
@@ -418,7 +418,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage showroom inventory, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Furniture Store Workflow",
-      problems: "Everyday Furniture Store Problems—and How HulmPOS Helps",
+      problems: "Everyday Furniture Store Problems and How HulmPOS Helps",
       features: "Furniture Store POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Furniture Store?",
@@ -452,7 +452,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage toys and games inventory, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Toy Store Workflow",
-      problems: "Everyday Toy Store Problems—and How HulmPOS Helps",
+      problems: "Everyday Toy Store Problems and How HulmPOS Helps",
       features: "Toy Store POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Toy Store?",
@@ -486,7 +486,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       "Manage finished goods, stock and daily sales with a POS workflow shaped around your business.",
     h2: {
       overview: "How HulmPOS Fits Your Manufacturing Industry Workflow",
-      problems: "Everyday Manufacturing Industry Problems—and How HulmPOS Helps",
+      problems: "Everyday Manufacturing Industry Problems and How HulmPOS Helps",
       features: "Manufacturing Industry POS Features for Daily Operations",
       who: "Who Is HulmPOS Suitable For?",
       benefits: "Why Consider HulmPOS for Your Manufacturing Business?",

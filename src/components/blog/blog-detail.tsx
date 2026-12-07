@@ -292,7 +292,7 @@ export function BlogDetail() {
                   Before comparing vendors, evaluate these 5 operational questions:
                 </p>
                 <div className="space-y-2.5 text-sm text-zinc-700 mb-6 pl-4 border-l-2 border-[#167c70]/30">
-                  <p>1. What do I need to track — SKUs, batches, expiry dates?</p>
+                  <p>1. What do I need to track (SKUs, batches, expiry dates)?</p>
                   <p>2. Will I also sell online, and do I need inventory synced across both?</p>
                   <p>3. What’s my realistic monthly budget, including hardware?</p>
                   <p>4. Do I need staff role permissions and shift tracking from day one?</p>

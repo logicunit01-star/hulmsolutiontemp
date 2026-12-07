@@ -124,7 +124,7 @@ export function KarachiCaseStudiesCarousel({ items }: KarachiCaseStudiesCarousel
               </span>
               <Link
                 href={cs.href}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#167c70] underline underline-offset-4 hover:text-[#0F2A26] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#167c70] hover:text-[#0F2A26] whitespace-nowrap shrink-0"
               >
                 Read the case study <ArrowRight className="h-3.5 w-3.5 shrink-0" />
               </Link>

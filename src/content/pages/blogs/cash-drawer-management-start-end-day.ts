@@ -16,11 +16,11 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
     { title: "Visual Problem: Recorded Sales vs. Cash in Drawer", href: "#visual-cash-drawer-problem" },
     { title: "Why Does Your Cash Drawer Become Difficult to Manage?", href: "#why-cash-drawers-become-hard-to-manage" },
     { title: "How HulmPOS Helps You Manage Daily Cash (4-Step Workflow)", href: "#how-hulmpos-helps-manage-daily-cash" },
-    { title: "Step 1: Start Day — Record Opening Cash Before the First Sale", href: "#step-1-start-day-record-opening-cash" },
+    { title: "Step 1: Start Day - Record Opening Cash Before the First Sale", href: "#step-1-start-day-record-opening-cash" },
     { title: "Step 2: Record Every Sale Through HulmPOS", href: "#step-2-record-every-sale-through-pos" },
     { title: "Visual Breakdown: Where Did the Rs. 9,000 Go?", href: "#visual-payment-split-breakdown" },
     { title: "Step 3: Keep Track of Cash Going In and Out", href: "#step-3-keep-track-of-cash-movements" },
-    { title: "Step 4: End Day — Count Physical Cash and Enter the Actual Amount", href: "#step-4-end-day-closing-cash-count" },
+    { title: "Step 4: End Day - Count Physical Cash and Enter the Actual Amount", href: "#step-4-end-day-closing-cash-count" },
     { title: "Three Numbers Every Shop Owner Must Understand", href: "#three-numbers-every-owner-must-understand" },
     { title: "Interactive Tool: Daily Cash Drawer Reconciliation Calculator", href: "#interactive-daily-cash-calculator" },
     { title: "Interactive Tool: Cash Denomination Counter for Retail Till", href: "#interactive-cash-denomination-counter" },
@@ -256,7 +256,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
 
 <hr class="my-8 border-[#E4E2DA]" />
 
-<h3 id="step-1-start-day-record-opening-cash" class="text-xl sm:text-2xl font-bold text-[#0F2A26] mt-8 mb-3">Step 1: Start Day — Record Your Opening Cash Before the First Sale</h3>
+<h3 id="step-1-start-day-record-opening-cash" class="text-xl sm:text-2xl font-bold text-[#0F2A26] mt-8 mb-3">Step 1: Start Day: Record Your Opening Cash Before the First Sale</h3>
 
 <p class="wp-block-paragraph font-normal">Before unlocking your shop doors to morning customers, count the physical banknotes and coins available in the drawer. This is your <strong>cash float</strong>, needed to return change to early shoppers:</p>
 
@@ -449,7 +449,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
 
 <hr class="my-8 border-[#E4E2DA]" />
 
-<h3 id="step-4-end-day-closing-cash-count" class="text-xl sm:text-2xl font-bold text-[#0F2A26] mt-8 mb-3">Step 4: End Day — Count Physical Cash and Enter the Actual Amount</h3>
+<h3 id="step-4-end-day-closing-cash-count" class="text-xl sm:text-2xl font-bold text-[#0F2A26] mt-8 mb-3">Step 4: End Day: Count Physical Cash and Enter the Actual Amount</h3>
 
 <p class="wp-block-paragraph font-normal">Now the business day is finished. Shutter down. Instead of pocketing the drawer cash and guessing whether profits were made, cashiers complete the <strong>End Day</strong> closing routine:</p>
 

@@ -53,7 +53,7 @@ export default function CaseStudiesPage() {
             POS case studies: real results by industry and country
           </h1>
           <p className="text-base sm:text-lg text-zinc-600 font-normal leading-relaxed max-w-2xl mx-auto">
-            Read real POS case studies from businesses using Hulm POS—from FBR-integrated retail, apparel, and computer stores to gourmet burger chains, specialty cafes, supermarkets, pharmacies, fine jewellery, and automotive distributors in Karachi, Lahore, Islamabad, Dubai, and Doha.
+            Read real POS case studies from businesses using Hulm POS, from FBR-integrated retail, apparel, and computer stores to gourmet burger chains, specialty cafes, supermarkets, pharmacies, fine jewellery, and automotive distributors in Karachi, Lahore, Islamabad, Dubai, and Doha.
           </p>
         </div>
       </section>

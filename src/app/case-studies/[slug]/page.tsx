@@ -445,7 +445,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                 <div className="mt-3 text-center">
                   <Link
                     href="/contact/"
-                    className="text-[11px] text-white/70 hover:text-white transition-colors underline underline-offset-4"
+                    className="text-[11px] text-white/70 hover:text-white transition-colors"
                   >
                     Or schedule a live demo
                   </Link>

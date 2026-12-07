@@ -370,7 +370,7 @@ export function LahoreDemoForm({
                 href={fallbackUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-[#167c70] underline ml-1"
+                className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors ml-1"
               >
                 Click here to submit via WhatsApp directly.
               </a>

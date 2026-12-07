@@ -247,7 +247,7 @@ export function CaseStudiesDirectory({ studies }: CaseStudiesDirectoryProps) {
 
               <div className="pt-4 border-t border-[#E4E2DA] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div className="text-xs text-zinc-500 italic max-w-md line-clamp-1">
-                  &ldquo;{featuredStory.quote.text}&rdquo; —{" "}
+                  &ldquo;{featuredStory.quote.text}&rdquo; -{" "}
                   <span className="font-semibold text-[#0F2A26] not-italic">
                     {featuredStory.quote.author}
                   </span>
@@ -364,7 +364,7 @@ export function CaseStudiesDirectory({ studies }: CaseStudiesDirectoryProps) {
                 <div className="relative pl-3 border-l-2 border-[#167c70] text-xs text-zinc-600 italic line-clamp-2 mb-5 font-normal">
                   &ldquo;{study.quote.text}&rdquo;
                   <span className="block not-italic font-semibold text-[#0F2A26] text-[11px] mt-1">
-                    — {study.quote.author}
+                    - {study.quote.author}
                   </span>
                 </div>
 

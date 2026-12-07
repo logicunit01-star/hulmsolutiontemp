@@ -2,17 +2,26 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
+  Armchair,
   ArrowRight,
   BarChart3,
+  Building2,
   Coffee,
   CreditCard,
+  Package,
   Percent,
   ScanBarcode,
   Scissors,
+  Shirt,
   ShoppingBag,
+  ShoppingBasket,
+  ShoppingCart,
+  Store,
   Truck,
+  Users,
   Utensils,
   Wine,
+  Zap,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -66,28 +75,34 @@ const features = [
     title: "Fast checkout",
     description:
       "Barcode scanning, discounts, held orders, split tenders and receipts by print, text or email.",
+    icon: Zap,
   },
   {
     title: "Live inventory",
     description:
       "Stock by location, low-stock alerts, purchase orders and spreadsheet import and export.",
+    icon: Package,
   },
   {
     title: "Sales tax by location",
     description: "Set the rates for each store. Every sale is saved with its tax.",
+    icon: Percent,
   },
   {
     title: "Customers and loyalty",
     description: "Purchase history, customer profiles and reward points for repeat shoppers.",
+    icon: Users,
   },
   {
     title: "Multi-location control",
     description:
       "Run stores in more than one state from one dashboard, with staff roles and limits.",
+    icon: Building2,
   },
   {
     title: "Reports",
     description: "Sales, margins, best sellers, cashier performance and expenses, on any device.",
+    icon: BarChart3,
   },
 ];
 
@@ -118,26 +133,32 @@ const retailSubVerticals = [
   {
     title: "Grocery store POS",
     description: "Fast barcode lines, weighed items and live stock for high-volume shelves.",
+    icon: ShoppingBasket,
   },
   {
     title: "Convenience store POS",
     description: "Quick tenders, low-stock alerts and shift totals for busy counters.",
+    icon: Store,
   },
   {
     title: "Supermarket point of sale system",
     description: "Multiple registers, many SKUs and branch-wise reports.",
+    icon: ShoppingCart,
   },
   {
     title: "Liquor store POS system",
     description: "SKU-heavy inventory with case and single-unit pricing.",
+    icon: Wine,
   },
   {
     title: "Furniture point of sale",
     description: "Deposits, showroom stock and delivery details on the order.",
+    icon: Armchair,
   },
   {
     title: "Boutiques and clothing",
     description: "Size and color variants, labels and exchanges.",
+    icon: Shirt,
   },
 ];
 
@@ -156,12 +177,14 @@ const hospitalityCards = [
     description:
       "Full-service and quick-service flows for any POS system restaurant team: tables, courses, takeaway and delivery.",
     bullets: ["Item modifiers and special requests", "Split checks and tips", "Kitchen tickets"],
+    icon: Utensils,
   },
   {
     title: "Bar POS system",
     href: "/industries/restaurant-pos/",
     description: "Fast reorders, split checks and shift totals for busy nights.",
     bullets: ["Open tabs and repeat rounds", "Bartender and server reports"],
+    icon: Wine,
   },
   {
     title: "Coffee shop POS system",
@@ -169,6 +192,7 @@ const hospitalityCards = [
     description:
       "A coffee shop point of sale system built for the morning line: quick buttons, modifiers and loyalty.",
     bullets: ["One-tap drinks and add-ons", "Reward points for regulars"],
+    icon: Coffee,
   },
   {
     title: "Food truck POS system",
@@ -176,6 +200,7 @@ const hospitalityCards = [
     description:
       "Runs on a phone or tablet with a small menu, fast checkout, and offline mode that syncs your data automatically when online.",
     bullets: ["Short menu, quick tender", "Daily sales summary"],
+    icon: Truck,
   },
 ];
 
@@ -251,7 +276,7 @@ const compareCards = [
     name: "Hulm POS",
     highlighted: true,
     summary:
-      "Flat monthly plans from $25. Runs in any browser with offline mode—when online, your data syncs automatically. Card payments through your payment provider. 14-day free trial, no card.",
+      "Flat monthly plans from $25. Runs in any browser with offline mode; when online, your data syncs automatically. Card payments through your payment provider. 14-day free trial, no card.",
   },
   {
     name: "Square",
@@ -476,7 +501,7 @@ export const usaFaqs: FaqDetailsItem[] = [
   },
   {
     q: "Do you have a bar, coffee shop or food truck POS system?",
-    a: "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen—even through signal gaps on the road.",
+    a: "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen, even through signal gaps on the road.",
   },
   {
     q: "Is there a salon POS system?",
@@ -763,17 +788,25 @@ export function UsaLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-12">
-            {features.map((feat) => (
-              <div
-                key={feat.title}
-                className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs"
-              >
-                <h3 className="text-base font-bold text-[#0F2749] mb-2">{feat.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                  {feat.description}
-                </p>
-              </div>
-            ))}
+            {features.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF3F9] border border-[#CBD8EA]/70 text-[#0F2749] flex items-center justify-center shrink-0">
+                      <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base font-bold text-[#0F2749] mb-0">{feat.title}</h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+                    {feat.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           {/* How a sale moves through Hulm */}
@@ -911,7 +944,7 @@ export function UsaLandingPage() {
               A{" "}
               <Link
                 href="/industries/retail-store/"
-                className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+                className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
               >
                 POS system for retail store
               </Link>{" "}
@@ -920,17 +953,25 @@ export function UsaLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-7">
-            {retailSubVerticals.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-2xs"
-              >
-                <h3 className="text-base font-bold text-[#0F2749] mb-1.5">{card.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
-                  {card.description}
-                </p>
-              </div>
-            ))}
+            {retailSubVerticals.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6 shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF3F9] border border-[#CBD8EA]/70 text-[#0F2749] flex items-center justify-center shrink-0">
+                      <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base font-bold text-[#0F2749] mb-0">{card.title}</h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
+                    {card.description}
+                  </p>
+                </div>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -961,7 +1002,7 @@ export function UsaLandingPage() {
               A{" "}
               <Link
                 href="/industries/restaurant-pos/"
-                className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+                className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
               >
                 restaurant POS system
               </Link>{" "}
@@ -970,26 +1011,34 @@ export function UsaLandingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 mb-7">
-            {hospitalityCards.map((card) => (
-              <div
-                key={card.title}
-                className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs"
-              >
-                <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
-                  <Link href={card.href} className="hover:text-[#B91C1C] transition-colors">
-                    {card.title}
-                  </Link>
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
-                  {card.description}
-                </p>
-                <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4 marker:text-[#0F2749]">
-                  {card.bullets.map((b) => (
-                    <li key={b}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {hospitalityCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.title}
+                  className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs"
+                >
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF3F9] border border-[#CBD8EA]/70 text-[#0F2749] flex items-center justify-center shrink-0">
+                      <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-0">
+                      <Link href={card.href} className="hover:text-[#B91C1C] transition-colors">
+                        {card.title}
+                      </Link>
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3">
+                    {card.description}
+                  </p>
+                  <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-4 marker:text-[#0F2749]">
+                    {card.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </div>
 
           <div className="flex flex-wrap gap-3">
@@ -1020,7 +1069,7 @@ export function UsaLandingPage() {
               A{" "}
               <Link
                 href="/industries/salon-pos/"
-                className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+                className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
               >
                 salon POS system
               </Link>{" "}
@@ -1056,18 +1105,28 @@ export function UsaLandingPage() {
 
               <div className="space-y-5">
                 <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs">
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
-                    Card payments
-                  </h3>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF3F9] border border-[#CBD8EA]/70 text-[#0F2749] flex items-center justify-center shrink-0">
+                      <CreditCard className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-0">
+                      Card payments
+                    </h3>
+                  </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
                     Chip (EMV) and contactless payments run through your payment provider and terminal. Hulm records each payment against the sale. Confirm your supported provider and terminal with our team before rollout.
                   </p>
                 </div>
 
                 <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 shadow-2xs">
-                  <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-2">
-                    Sales tax
-                  </h3>
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="w-9 h-9 rounded-lg bg-[#EEF3F9] border border-[#CBD8EA]/70 text-[#0F2749] flex items-center justify-center shrink-0">
+                      <Percent className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-0">
+                      Sales tax
+                    </h3>
+                  </div>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-0">
                     U.S. sales tax is set by state and local jurisdictions, so rates differ by store. You set the rates for each location with our team, and every sale keeps its tax. Confirm rates with your accountant.
                   </p>
@@ -1294,7 +1353,7 @@ export function UsaLandingPage() {
             Prices in USD, excluding applicable sales tax. Card processing fees are set by your payment provider. Month-to-month plans; confirm contract and cancellation terms with our team.{" "}
             <Link
               href="/pricing/"
-              className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+              className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
             >
               See the full plan comparison
             </Link>
@@ -1341,16 +1400,18 @@ export function UsaLandingPage() {
             </h2>
             <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed mb-0">
               Hulm POS is built by{" "}
-              <Link
-                href="/about/"
-                className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+              <a
+                href="https://logic-unit.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
               >
-                Hulm Solutions
-              </Link>
+                Logic-unit
+              </a>
               , a software company based in Karachi, Pakistan, serving merchants who use our point of sale software in USA, the Gulf and South Asia. Reach our onboarding team via{" "}
               <Link
                 href="/contact/"
-                className="font-semibold text-[#0F2749] underline underline-offset-2 hover:text-[#B91C1C]"
+                className="font-semibold text-[#0F2749] hover:text-[#B91C1C]"
               >
                 contact page
               </Link>
@@ -1376,7 +1437,7 @@ export function UsaLandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={dir.name}
-                  aria-label={`${dir.name} — Hulm POS`}
+                  aria-label={`${dir.name} - Hulm POS`}
                   className="inline-flex items-center justify-center min-h-[48px] px-4 py-2.5 rounded-xl border border-slate-200 bg-white shadow-2xs hover:border-[#0F2749]/40 hover:shadow-xs transition-all"
                 >
                   <Image
@@ -1405,7 +1466,7 @@ export function UsaLandingPage() {
             </div>
             <Link
               href="/pos-case-studies/"
-              className="inline-flex items-center gap-1.5 min-h-[48px] text-xs sm:text-sm font-semibold text-[#0F2749] underline underline-offset-4 hover:text-[#B91C1C]"
+              className="inline-flex items-center gap-1.5 min-h-[48px] text-xs sm:text-sm font-semibold text-[#0F2749] hover:text-[#B91C1C]"
             >
               <span>All case studies</span>
               <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1436,7 +1497,7 @@ export function UsaLandingPage() {
                   </span>
                   <Link
                     href={cs.href}
-                    className="inline-flex items-center gap-1.5 min-h-[48px] text-sm font-semibold text-[#0F2749] underline underline-offset-4 hover:text-[#B91C1C] whitespace-nowrap shrink-0"
+                    className="inline-flex items-center gap-1.5 min-h-[48px] text-sm font-semibold text-[#0F2749] hover:text-[#B91C1C] whitespace-nowrap shrink-0"
                   >
                     <span>Read the case study</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -1450,14 +1511,14 @@ export function UsaLandingPage() {
             Reviewed by{" "}
             <Link
               href="/author/"
-              className="underline underline-offset-2 text-slate-600 hover:text-[#0F2749]"
+              className="text-slate-600 hover:text-[#0F2749]"
             >
               Hulm Solutions Editorial Team
             </Link>
             . Updated December 2026.{" "}
             <Link
               href="/editorial-policy/"
-              className="underline underline-offset-2 text-slate-600 hover:text-[#0F2749]"
+              className="text-slate-600 hover:text-[#0F2749]"
             >
               Editorial Policy
             </Link>

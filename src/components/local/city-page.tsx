@@ -157,7 +157,7 @@ export function CityLandingPage({ page }: { page: CityPage }) {
             <p className="mt-8 text-center text-sm text-zinc-600">
               <CheckCircle2 className="mr-1 inline h-4 w-4 text-[#167c70]" aria-hidden="true" />
               See how other Pakistani businesses use Hulm in our{" "}
-              <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] underline underline-offset-2">
+              <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">
                 POS customer stories
               </Link>
               .

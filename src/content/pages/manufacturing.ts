@@ -6,7 +6,7 @@ export const manufacturingContent = {
   hero: {
     badge: "Manufacturing POS",
     headline: "Manufacturing Industry POS System",
-    description: "Streamline sales, track inventory, and boost customer satisfaction with our Toys Store POS System—perfect for busy seasons and growing your toy business effortlessly.",
+    description: "Streamline sales, track inventory, and boost customer satisfaction with our Toys Store POS System, perfect for busy seasons and growing your toy business effortlessly.",
     primaryCTA: {
       text: "Start for free",
       href: "https://app.hulmsolutions.com/Register"
@@ -114,7 +114,7 @@ export const manufacturingContent = {
   },
   cta: {
     heading: "Streamline Production with Smart POS for Manufacturers!",
-    description: "Drive efficiency with HULM Solutions—faster billing, smarter inventory, and seamless operations that power your manufacturing growth.",
+    description: "Drive efficiency with HULM Solutions: faster billing, smarter inventory, and seamless operations that power your manufacturing growth.",
     primaryCTA: {
       text: "Start for free",
       href: "https://app.hulmsolutions.com/Register"

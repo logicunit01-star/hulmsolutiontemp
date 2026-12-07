@@ -17,12 +17,12 @@ export const logisticsContent = {
     whatIsHeading: "What Is Logistics Management Software?",
     whatIsContent: [
       "Logistics management software is a centralized digital system that helps businesses plan, execute, monitor, and optimize the movement, storage, and delivery of goods. It replaces disconnected tools and manual processes with a single platform that provides real-time visibility and operational control.",
-      "A modern logistics management system software connects fleet operations, warehouse activities, delivery workflows, documentation, and third-party logistics partners — ensuring every process works together efficiently."
+      "A modern logistics management system software connects fleet operations, warehouse activities, delivery workflows, documentation, and third-party logistics partners, ensuring every process works together efficiently."
     ]
   },
   overview: {
     heading: "All-in-One Logistics Management System Software",
-    description: "Our platform is built to manage end-to-end logistics operations from a single dashboard. It adapts to your business size, industry, and operational complexity — without forcing rigid workflows.",
+    description: "Our platform is built to manage end-to-end logistics operations from a single dashboard. It adapts to your business size, industry, and operational complexity without forcing rigid workflows.",
     designedFor: [
       "Logistics companies",
       "Manufacturers & distributors",

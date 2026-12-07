@@ -61,9 +61,9 @@ function Content() {
         </a>
       </div>
       <p className="mt-8 text-sm text-zinc-500">
-        While you wait: <Link href="/features/" className="font-semibold text-[#167c70] underline underline-offset-2">see POS features</Link>,{" "}
-        <Link href="/pricing/" className="font-semibold text-[#167c70] underline underline-offset-2">compare pricing</Link> or{" "}
-        <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] underline underline-offset-2">read customer stories</Link>.
+        While you wait: <Link href="/features/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">see POS features</Link>,{" "}
+        <Link href="/pricing/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">compare pricing</Link> or{" "}
+        <Link href="/pos-case-studies/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">read customer stories</Link>.
       </p>
     </section>
   );

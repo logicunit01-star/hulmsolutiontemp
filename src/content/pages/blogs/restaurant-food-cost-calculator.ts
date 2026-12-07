@@ -78,11 +78,11 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 
 <p class="wp-block-paragraph">This is why every restaurant needs to calculate food costs before setting menu prices. A restaurant food cost calculator helps you understand how much each dish costs to prepare, what percentage of its selling price goes toward ingredients, and what price you should charge to reach your target food cost percentage.</p>
 
-<p class="wp-block-paragraph">In this guide, you&apos;ll learn how to calculate food costs, price menu items, identify unprofitable dishes, and manage restaurant costs more effectively &mdash; with practical examples using Pakistani Rupees (PKR).</p>
+<p class="wp-block-paragraph">In this guide, you&apos;ll learn how to calculate food costs, price menu items, identify unprofitable dishes, and manage restaurant costs more effectively, with practical examples using Pakistani Rupees (PKR).</p>
 
 <figure class="my-8">
   <img src="/images/uploads/2026/11/restaurant-food-cost-calculator-menu-pricing.webp" alt="Restaurant owner reviewing food costs and menu prices using a laptop" width="1280" height="720" class="rounded-2xl border border-[#E4E2DA] w-full shadow-md" />
-  <figcaption class="text-xs text-zinc-500 mt-2 text-center">Restaurant Food Cost Calculator: Reviewing recipe costs and menu pricing strategies &mdash; Hulm Solutions</figcaption>
+  <figcaption class="text-xs text-zinc-500 mt-2 text-center">Restaurant Food Cost Calculator: Reviewing recipe costs and menu pricing strategies - Hulm Solutions</figcaption>
 </figure>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
@@ -124,7 +124,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
   (Rs. 180 &divide; Rs. 600) &times; 100 = <strong>30.0% Food Cost</strong>
 </div>
 
-<p class="wp-block-paragraph">This means 30% of the selling price goes toward ingredients. The remaining 70% is not pure profit. It must also cover labor, rent, electricity, gas, packaging, marketing, delivery commissions, and other operating expenses&mdash;which is why pairing accurate costing with a POS offering Offline billing with auto cloud-sync keeps every order accounted for.</p>
+<p class="wp-block-paragraph">This means 30% of the selling price goes toward ingredients. The remaining 70% is not pure profit. It must also cover labor, rent, electricity, gas, packaging, marketing, delivery commissions, and other operating expenses, which is why pairing accurate costing with a POS offering Offline billing with auto cloud-sync keeps every order accounted for.</p>
 
 <h2 class="wp-block-heading" id="restaurant-food-cost-calculator-menu-prices">Restaurant Food Cost Calculator: Calculate Your Menu Prices</h2>
 
@@ -209,7 +209,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
       </tr>
       <tr>
         <td class="p-3.5 font-medium text-zinc-900">Spices and other ingredients</td>
-        <td class="p-3.5">&mdash;</td>
+        <td class="p-3.5">-</td>
         <td class="p-3.5 font-semibold text-[#0F2A26]">Rs. 12</td>
       </tr>
       <tr class="bg-[#FAF9F5] font-bold">
@@ -350,7 +350,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 <p class="wp-block-paragraph">Follow these six steps to calculate the food cost of any restaurant menu item accurately:</p>
 
 <h3 class="wp-block-heading">Step 1: List Every Single Ingredient</h3>
-<p class="wp-block-paragraph">Write down everything required to prepare one dish &mdash; don&apos;t calculate only the expensive protein. For example, a gourmet burger contains far more than just minced beef:</p>
+<p class="wp-block-paragraph">Write down everything required to prepare one dish; don&apos;t calculate only the expensive protein. For example, a gourmet burger contains far more than just minced beef:</p>
 <ul class="wp-block-list">
   <li>Burger bun (artisan or brioche)</li>
   <li>Chicken or beef patty</li>
@@ -360,7 +360,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
   <li>Cooking oil or butter on the grill</li>
   <li>Seasoning, salt, pepper, and marinade spices</li>
 </ul>
-<p class="wp-block-paragraph">Small ingredients &mdash; sauces, cooking oil, spices, and garnishes &mdash; look trivial in isolation, but when you sell hundreds of portions a day, uncounted condiments quickly bleed profits.</p>
+<p class="wp-block-paragraph">Small ingredients (sauces, cooking oil, spices, and garnishes) look trivial in isolation, but when you sell hundreds of portions a day, uncounted condiments quickly bleed profits.</p>
 
 <h3 class="wp-block-heading">Step 2: Calculate the Purchase Cost Per Unit</h3>
 <p class="wp-block-paragraph">Find the cost of each ingredient based on its bulk purchase invoice:</p>
@@ -410,7 +410,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 <p class="wp-block-paragraph">You can test a consumer-friendly menu price of <strong>Rs. 670</strong> or <strong>Rs. 690</strong>.</p>
 
 <h3 class="wp-block-heading">Step 6: Review Your Menu Prices Regularly</h3>
-<p class="wp-block-paragraph">Ingredient costs change constantly. Cooking oil, poultry, dairy, produce, and imported seasonings fluctuate with market inflation. If your recipe cost climbs from Rs. 155 to Rs. 190 but your selling price stays fixed at Rs. 450, your food cost jumps from 34.4% to 42.2% &mdash; quietly consuming your profits.</p>
+<p class="wp-block-paragraph">Ingredient costs change constantly. Cooking oil, poultry, dairy, produce, and imported seasonings fluctuate with market inflation. If your recipe cost climbs from Rs. 155 to Rs. 190 but your selling price stays fixed at Rs. 450, your food cost jumps from 34.4% to 42.2%, quietly consuming your profits.</p>
 
 <p class="wp-block-paragraph">Review ingredient costs and recipe profitability at least monthly, rather than relying on figures calculated six months ago, and keep counter orders flowing with Offline billing with auto cloud-sync.</p>
 
@@ -482,7 +482,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
   <p>&bull; Gross Contribution After Ingredients: <code>Rs. 1,000 &minus; Rs. 300 = Rs. 700</code></p>
 </div>
 
-<p class="wp-block-paragraph">That <strong>Rs. 700</strong> is your <em>gross contribution margin</em> &mdash; not your final net profit. From that Rs. 700, your restaurant must still pay for:</p>
+<p class="wp-block-paragraph">That <strong>Rs. 700</strong> is your <em>gross contribution margin</em>, not your final net profit. From that Rs. 700, your restaurant must still pay for:</p>
 
 <ul class="wp-block-list">
   <li>Chef, kitchen staff, and server salaries</li>
@@ -701,7 +701,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 
 <h2 class="wp-block-heading" id="how-restaurant-pos-software-helps-control-food-costs">How Restaurant POS Software Helps Control Food Costs</h2>
 
-<p class="wp-block-paragraph">Calculating food costs on a spreadsheet works fine when you have a tiny 5-item menu. But as your restaurant grows &mdash; with dozens of menu dishes, ingredient substitutions, multiple suppliers, and hundreds of daily transactions &mdash; manual spreadsheet management becomes slow and error-prone.</p>
+<p class="wp-block-paragraph">Calculating food costs on a spreadsheet works fine when you have a tiny 5-item menu. But as your restaurant grows, with dozens of menu dishes, ingredient substitutions, multiple suppliers, and hundreds of daily transactions, manual spreadsheet management becomes slow and error-prone.</p>
 
 <p class="wp-block-paragraph">A specialized <a href="/industries/restaurant-pos/">restaurant POS system</a> coordinates your daily front-of-house and back-of-house operations in real time:</p>
 
@@ -714,7 +714,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
   <li><strong>Centralized operations:</strong> Monitor sales and register transactions without waiting for manual paper reports, supported by Offline billing with auto cloud-sync.</li>
 </ul>
 
-<p class="wp-block-paragraph">Note: A POS system does not automatically eliminate kitchen waste on its own &mdash; standardized kitchen prep, portion discipline, and accurate system configuration remain essential.</p>
+<p class="wp-block-paragraph">Note: A POS system does not automatically eliminate kitchen waste on its own; standardized kitchen prep, portion discipline, and accurate system configuration remain essential.</p>
 
 <h2 class="wp-block-heading" id="manage-your-restaurant-operations-with-hulmpos">Manage Your Restaurant Operations With HulmPOS</h2>
 
@@ -826,7 +826,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
       <strong>Q8. Can POS software calculate restaurant food costs?</strong>
     </div>
     <div class="schema-faq-answer">
-      <strong>Ans.</strong> Modern POS systems with inventory and recipe management modules&mdash;alongside Offline billing with auto cloud-sync&mdash;can calculate theoretical food cost when recipes, portion quantities, and supplier invoice costs are properly entered. A POS system that only records cash billing without recipe configuration should not be assumed to calculate recipe-level food costs automatically.
+      <strong>Ans.</strong> Modern POS systems with inventory and recipe management modules, alongside Offline billing with auto cloud-sync, can calculate theoretical food cost when recipes, portion quantities, and supplier invoice costs are properly entered. A POS system that only records cash billing without recipe configuration should not be assumed to calculate recipe-level food costs automatically.
     </div>
   </div>
 
@@ -862,7 +862,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 <div class="my-8 p-6 sm:p-8 rounded-2xl bg-[#0F2A26] text-white text-center shadow-xl border border-[#167c70]/20">
   <h3 class="text-xl sm:text-2xl font-bold !text-white mb-2">Better Cost Tracking. Smarter Menu Decisions.</h3>
   <p class="!text-white/85 text-xs sm:text-sm max-w-xl mx-auto mb-6 leading-relaxed font-normal">
-    Take control of your restaurant margins with Offline billing with auto cloud-sync. Start your 14-day free trial with HulmPOS today &mdash; subscriptions starting at PKR 2,500/month.
+    Take control of your restaurant margins with Offline billing with auto cloud-sync. Start your 14-day free trial with HulmPOS today; subscriptions starting at PKR 2,500/month.
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
     <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold">Start 14-Day Free Trial &rarr;</a>

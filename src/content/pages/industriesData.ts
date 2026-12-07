@@ -236,7 +236,7 @@ export const industriesData: Record<string, IndustryData> = {
     "faqs": [
       {
         "question": "How can a Retail POS help my business grow?",
-        "answer": "Our Retail POS automates sales, inventory, and customer management, so you spend less time on manual tasks and more time growing your business. Get real-time insights, faster checkouts, and smarter decision-making—all from one platform."
+        "answer": "Our Retail POS automates sales, inventory, and customer management, so you spend less time on manual tasks and more time growing your business. Get real-time insights, faster checkouts, and smarter decision-making, all from one platform."
       },
       {
         "question": "Will I always know what's in stock?",
@@ -268,12 +268,12 @@ export const industriesData: Record<string, IndustryData> = {
     "image": "/images/industries/restaurant.jpg",
     "cardTitle": "POS For Restaurants",
     "cardDesc": "Explore how the right POS system can improve restaurant operations, speed, and customer satisfaction.",
-    "metaTitle": "Restaurant POS Software — The Complete Point of Sale System for Pakistani Restaurants | Hulm",
-    "metaDescription": "Hulm is a cloud-based restaurant POS system built for the rush — digital floor plans, KOT routing, split bills, and FBR integration.",
+    "metaTitle": "Restaurant POS Software: The Complete Point of Sale System for Pakistani Restaurants | Hulm",
+    "metaDescription": "Hulm is a cloud-based restaurant POS system built for the rush, with digital floor plans, KOT routing, split bills, and FBR integration.",
     "hero": {
       "badge": "Hospitality & Dining POS",
-      "headline": "Restaurant POS Software — The Complete Point of Sale System for Pakistani Restaurants",
-      "description": "Hulm is a cloud-based restaurant POS system built for the rush — digital floor plans, KOT routing, split bills, and FBR integration designed specifically for Pakistani restaurants.",
+      "headline": "Restaurant POS Software: The Complete Point of Sale System for Pakistani Restaurants",
+      "description": "Hulm is a cloud-based restaurant POS system built for the rush, with digital floor plans, KOT routing, split bills, and FBR integration designed specifically for Pakistani restaurants.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -301,7 +301,7 @@ export const industriesData: Record<string, IndustryData> = {
     },
     "overview": {
       "heading": "Powerful POS Dashboard with Easy to Use Interface",
-      "description": "Designed specifically for restaurants, cafes, and food chains in Pakistan. Take dine-in orders, process takeaways, manage deliveries, route tickets to kitchen printers, and stay FBR-integrated — all from one fast screen.",
+      "description": "Designed specifically for restaurants, cafes, and food chains in Pakistan. Take dine-in orders, process takeaways, manage deliveries, route tickets to kitchen printers, and stay FBR-integrated, all from one fast screen.",
       "points": [
         "Interactive visual table floor plans with live seating statuses",
         "Direct kitchen ticket (KOT) routing to grill, fryer, and beverage stations",
@@ -351,7 +351,7 @@ export const industriesData: Record<string, IndustryData> = {
       },
       {
         "question": "Can I manage my own delivery riders with Hulm?",
-        "answer": "Yes. Using the Logistics Management module, you can assign delivery orders directly from the POS to your own rider fleet and track them live — instead of paying aggregator commissions."
+        "answer": "Yes. Using the Logistics Management module, you can assign delivery orders directly from the POS to your own rider fleet and track them live instead of paying aggregator commissions."
       }
     ],
     "finalCta": {
@@ -465,7 +465,7 @@ export const industriesData: Record<string, IndustryData> = {
     "hero": {
       "badge": "Manufacturing & Industrial POS",
       "headline": "Manufacturing Industry POS System",
-      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Manufacturing Industry POS System—perfect for production units, warehouses, and factories.",
+      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Manufacturing Industry POS System, perfect for production units, warehouses, and factories.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -556,7 +556,7 @@ export const industriesData: Record<string, IndustryData> = {
     "finalCta": {
       "heading": "We’re Here to Help Your Business Thrive",
       "subheading": "Streamline Production with Smart POS for Manufacturers!",
-      "description": "Drive efficiency with Hulm Solutions—faster billing, smarter inventory, and seamless operations that power your manufacturing business.",
+      "description": "Drive efficiency with Hulm Solutions: faster billing, smarter inventory, and seamless operations that power your manufacturing business.",
       "primaryCtaText": "Start for free",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Talk to sales",
@@ -658,7 +658,7 @@ export const industriesData: Record<string, IndustryData> = {
     "finalCta": {
       "heading": "We’re Here to Help Your Business Thrive",
       "subheading": "Upgrade your furniture business with smart POS software today!",
-      "description": "Furnish your success with Hulm Solutions—faster billing, smart inventory control, and seamless operations for your furniture showroom.",
+      "description": "Furnish your success with Hulm Solutions: faster billing, smart inventory control, and seamless operations for your furniture showroom.",
       "primaryCtaText": "Start for free",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Talk to sales",
@@ -760,7 +760,7 @@ export const industriesData: Record<string, IndustryData> = {
     "finalCta": {
       "heading": "We’re Here to Help Your Business Thrive",
       "subheading": "Upgrade your electrical business with smart POS software today!",
-      "description": "Power up your electrical business with Hulm Solutions—faster billing, smart inventory control, and seamless operations that drive sales.",
+      "description": "Power up your electrical business with Hulm Solutions: faster billing, smart inventory control, and seamless operations that drive sales.",
       "primaryCtaText": "Start for free",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Talk to sales",
@@ -862,7 +862,7 @@ export const industriesData: Record<string, IndustryData> = {
     "finalCta": {
       "heading": "We’re Here to Help Your Business Thrive",
       "subheading": "Style your success with powerful POS software today!",
-      "description": "Stay on trend with Hulm Solutions—fast checkout, smart stock control, and seamless operations for your clothing brand.",
+      "description": "Stay on trend with Hulm Solutions: fast checkout, smart stock control, and seamless operations for your clothing brand.",
       "primaryCtaText": "Start for free",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Talk to sales",
@@ -877,11 +877,11 @@ export const industriesData: Record<string, IndustryData> = {
     "cardTitle": "POS For Cafe",
     "cardDesc": "Discover how POS systems can help the cafe streamline operations and optimize workflows.",
     "metaTitle": "Cafe POS System Best POS for Cafe Management | Hulm Solutions",
-    "metaDescription": "Streamline sales, track inventory, and boost customer satisfaction with our Cafe POS System—perfect for fast-paced cafes and coffee shops.",
+    "metaDescription": "Streamline sales, track inventory, and boost customer satisfaction with our Cafe POS System, perfect for fast-paced cafes and coffee shops.",
     "hero": {
       "badge": "Cafe & Coffee Shop POS",
       "headline": "Cafe POS System Best POS for Cafe Management",
-      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Cafe POS System—perfect for fast-paced coffee shops and cafes.",
+      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Cafe POS System, perfect for fast-paced coffee shops and cafes.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -889,7 +889,7 @@ export const industriesData: Record<string, IndustryData> = {
     },
     "overview": {
       "heading": "What is a Cafe Point of Sale System?",
-      "description": "A cafe point of sale (POS) system is software and hardware designed specifically for cafés and coffee shops to handle order processing (dine-in, takeaway, delivery), menu customization (sizes, milk, syrups, add-ons), payment handling, and real-time recipe ingredient depletion. Unlike generic POS systems, this kind of system understands the unique needs of cafés—fast service, high order volume during peak hours, and complex beverage customization.",
+      "description": "A cafe point of sale (POS) system is software and hardware designed specifically for cafés and coffee shops to handle order processing (dine-in, takeaway, delivery), menu customization (sizes, milk, syrups, add-ons), payment handling, and real-time recipe ingredient depletion. Unlike generic POS systems, this kind of system understands the unique needs of cafés: fast service, high order volume during peak hours, and complex beverage customization.",
       "points": [
         "Order processing for dine-in, quick takeaway and delivery orders",
         "Rapid drink modifiers for milk types, syrups, espresso shots, and sugar levels",
@@ -978,7 +978,7 @@ export const industriesData: Record<string, IndustryData> = {
     "finalCta": {
       "heading": "We’re Here to Help Your Business Thrive",
       "subheading": "Get Started with the Best Cafe POS Software",
-      "description": "Elevate your coffee experience with Hulm Solutions—faster orders, precise ingredient control, and happy regular customers.",
+      "description": "Elevate your coffee experience with Hulm Solutions: faster orders, precise ingredient control, and happy regular customers.",
       "primaryCtaText": "Start for free",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Talk to sales",
@@ -993,11 +993,11 @@ export const industriesData: Record<string, IndustryData> = {
     "cardTitle": "POS For Toys Store",
     "cardDesc": "Discover how POS systems can help the toys store streamline operations and optimize workflows.",
     "metaTitle": "Toy Store POS System & Software in Pakistan | Hulm Solutions",
-    "metaDescription": "Running a toy store is no child’s play—it needs efficient inventory management, good sales, and adaptability to seasonal demands. Hulm Toy Store POS delivers.",
+    "metaDescription": "Running a toy store is no child’s play; it needs efficient inventory management, good sales, and adaptability to seasonal demands. Hulm Toy Store POS delivers.",
     "hero": {
       "badge": "Toy & Hobby Retail POS",
       "headline": "Toy Store POS System & Software in Pakistan",
-      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Toys Store POS System—perfect for busy holiday seasons and growing your toy business effortlessly.",
+      "description": "Streamline sales, track inventory, and boost customer satisfaction with our Toys Store POS System, perfect for busy holiday seasons and growing your toy business effortlessly.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -1005,7 +1005,7 @@ export const industriesData: Record<string, IndustryData> = {
     },
     "overview": {
       "heading": "Simplify Your Toy Store with Hulm POS",
-      "description": "Running a toy store is no child’s play—it needs efficient inventory management, good sales, and adaptability to seasonal demands. Hulm Solutions provides the most appropriate Toys Store POS System, which is specifically tailored for toy stores. Whether you are operating a small store or a chain of stores, our POS for toy store owners automates billing, boosts sales, and enhances customer satisfaction.",
+      "description": "Running a toy store is no child’s play; it needs efficient inventory management, good sales, and adaptability to seasonal demands. Hulm Solutions provides the most appropriate Toys Store POS System, which is specifically tailored for toy stores. Whether you are operating a small store or a chain of stores, our POS for toy store owners automates billing, boosts sales, and enhances customer satisfaction.",
       "points": [
         "Organize thousands of toy SKUs by age group, category, and brand",
         "1-click barcode generation and label printing for unbarcoded toys",
@@ -1119,11 +1119,11 @@ export const industriesData: Record<string, IndustryData> = {
     "cardTitle": "POS For Bakery",
     "cardDesc": "Discover how POS systems can help the bakery streamline operations and optimize workflows.",
     "metaTitle": "Hulm Bakery POS System The Secret Ingredient to Your Bakery’s Success | Hulm",
-    "metaDescription": "Deliver speed, precision, and delightful experiences—from custom cake requests to morning rush-hour service with Hulm Bakery POS.",
+    "metaDescription": "Deliver speed, precision, and delightful experiences, from custom cake requests to morning rush-hour service with Hulm Bakery POS.",
     "hero": {
       "badge": "Bakery & Patisserie POS",
       "headline": "Hulm Bakery POS System The Secret Ingredient to Your Bakery’s Success",
-      "description": "Deliver speed, precision, and delightful experiences—from custom cake requests to morning rush-hour service with our specialized bakery point-of-sale software.",
+      "description": "Deliver speed, precision, and delightful experiences, from custom cake requests to morning rush-hour service with our specialized bakery point-of-sale software.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -1245,11 +1245,11 @@ export const industriesData: Record<string, IndustryData> = {
     "cardTitle": "POS For Jewelry Shop",
     "cardDesc": "Discover how POS systems can help the jewelry shop streamline operations and optimize workflows.",
     "metaTitle": "Best Jewelry POS System & Software | Hulm Solutions",
-    "metaDescription": "Streamline sales, manage precious metals inventory, and delight customers with our Jewelry POS System—tailored for gold, diamond, and luxury jewelers.",
+    "metaDescription": "Streamline sales, manage precious metals inventory, and delight customers with our Jewelry POS System, tailored for gold, diamond, and luxury jewelers.",
     "hero": {
       "badge": "Jewelry & Precious Metals POS",
       "headline": "Best Jewelry POS System & Software",
-      "description": "Streamline sales, manage precious metals inventory, and delight customers with our Jewelry POS System—specifically tailored for jewelry stores and luxury boutiques.",
+      "description": "Streamline sales, manage precious metals inventory, and delight customers with our Jewelry POS System, specifically tailored for jewelry stores and luxury boutiques.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
@@ -1368,11 +1368,11 @@ export const industriesData: Record<string, IndustryData> = {
     "cardTitle": "POS For Salon/Spa",
     "cardDesc": "Discover how POS systems can help the salon/spa streamline operations and optimize workflows.",
     "metaTitle": "Salon & Spa POS | Salon POS System and Software | Hulm Solutions",
-    "metaDescription": "Manage your entire salon or spa with our smart, easy-to-use salon pos system—appointments, billing, staff commissions, and inventory.",
+    "metaDescription": "Manage your entire salon or spa with our smart, easy-to-use salon pos system: appointments, billing, staff commissions, and inventory.",
     "hero": {
       "badge": "Salon, Spa & Wellness POS",
       "headline": "Salon & Spa POS | Salon POS System and Software",
-      "description": "Manage your entire salon or spa with our smart, easy-to-use salon POS system—online appointment scheduling, fast billing, automated stylist commissions, and retail product sales.",
+      "description": "Manage your entire salon or spa with our smart, easy-to-use salon POS system: online appointment scheduling, fast billing, automated stylist commissions, and retail product sales.",
       "primaryCtaText": "Start Free 14-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",

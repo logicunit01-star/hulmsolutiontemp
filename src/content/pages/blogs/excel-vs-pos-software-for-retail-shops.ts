@@ -668,7 +668,7 @@ export const excelVsPosRetailBlog: SingleBlogData = {
 
 <p class="wp-block-paragraph">Instead of calculating every transaction manually, the software handles the supported billing calculations.</p>
 
-<p class="wp-block-paragraph">For a busy shop, a consistent checkout process&mdash;paired with Offline billing with auto cloud-sync during internet hiccups&mdash;can help employees serve customers more efficiently.</p>
+<p class="wp-block-paragraph">For a busy shop, a consistent checkout process, paired with Offline billing with auto cloud-sync during internet hiccups, can help employees serve customers more efficiently.</p>
 
 <h3 class="wp-block-heading">Inventory Updates Connected to Sales</h3>
 

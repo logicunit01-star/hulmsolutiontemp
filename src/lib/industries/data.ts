@@ -25,7 +25,7 @@ export const industriesData: Record<string, IndustryData> = {
     hero: {
       badge: "Manufacturing POS",
       headline: "Manufacturing Industry POS System",
-      subheadline: "Streamline operations, track inventory, and boost efficiency with our dedicated Manufacturing POS System—perfect for production units and growing your business effortlessly.",
+      subheadline: "Streamline operations, track inventory, and boost efficiency with our dedicated Manufacturing POS System, perfect for production units and growing your business effortlessly.",
     },
     whatIs: {
       headline: "HULM POS: The Ultimate Manufacturing Solution",

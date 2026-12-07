@@ -84,7 +84,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
 
 <figure class="my-8">
   <img src="/images/uploads/2026/11/hulmpos-one-platform-better-retail-management.webp" alt="One Platform. Better Retail Management. Actual HulmPOS dashboard interface screenshot" class="rounded-2xl border border-[#E4E2DA] w-full shadow-md" />
-  <figcaption class="text-xs text-zinc-500 mt-2 text-center">One Platform. Better Retail Management. &mdash; HulmPOS Cloud Retail Interface</figcaption>
+  <figcaption class="text-xs text-zinc-500 mt-2 text-center">One Platform. Better Retail Management: HulmPOS Cloud Retail Interface</figcaption>
 </figure>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
@@ -1082,7 +1082,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
   <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start your 14-day free trial today &rarr;</a>
 </div>
 
-<p class="text-sm font-semibold text-[#167c70] italic mb-8">Hulm Solutions &mdash; Making Retail Management Simpler.</p>
+<p class="text-sm font-semibold text-[#167c70] italic mb-8">Hulm Solutions: Making Retail Management Simpler.</p>
 
 <div class="my-8 rounded-2xl border border-[#E4E2DA] bg-white p-6 shadow-xs">
   <h3 class="text-lg font-bold text-[#0F2A26] mb-1">About the Author</h3>

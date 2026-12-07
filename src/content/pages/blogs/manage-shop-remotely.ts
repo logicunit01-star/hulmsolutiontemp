@@ -373,7 +373,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
         <span>&bull;</span> Free Interactive Calculator
       </div>
       <h3 class="text-xl sm:text-2xl font-extrabold text-[#0F2A26] tracking-tight m-0">Remote Shop Daily Closing &amp; Cash Variance Calculator</h3>
-      <p class="text-xs sm:text-sm text-zinc-600 mt-1 mb-0 font-normal">Verify what your shop&apos;s closing cash drawer should hold before accepting a WhatsApp total&mdash;and see what repeated daily gaps cost per month.</p>
+      <p class="text-xs sm:text-sm text-zinc-600 mt-1 mb-0 font-normal">Verify what your shop&apos;s closing cash drawer should hold before accepting a WhatsApp total, and see what repeated daily gaps cost per month.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2 shrink-0">
       <button type="button" data-preset="shortage" class="rcalc-preset-btn px-3 py-1.5 rounded-xl border border-[#167c70] bg-[#167c70] text-white text-xs font-bold transition-colors cursor-pointer">Blog Example (-3,000)</button>

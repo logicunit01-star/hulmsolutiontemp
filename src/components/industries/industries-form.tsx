@@ -155,7 +155,7 @@ export function IndustriesForm({
             {status === "failed" ? (
               <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
                 We couldn&apos;t send the form just now.{" "}
-                <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
+                <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="font-semibold hover:opacity-80">
                   Send via WhatsApp instead
                 </a>
               </div>

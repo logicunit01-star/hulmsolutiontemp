@@ -210,7 +210,7 @@ export default function HomePage() {
                 {renderFormattedDescriptionDark(homeContent.compliance.description)}{" "}
                 <Link
                   href={homeContent.compliance.updateLink.href}
-                  className="font-medium text-[#7AE582] underline underline-offset-4 hover:text-white transition-colors"
+                  className="font-medium text-[#7AE582] hover:text-white transition-colors"
                 >
                   {homeContent.compliance.updateLink.label}
                 </Link>

@@ -197,7 +197,7 @@ export function buildLlmsFullTxt(): string {
   const author = bylineEntity(BLOG_BYLINE.author);
   const reviewer = BLOG_BYLINE.reviewer ? bylineEntity(BLOG_BYLINE.reviewer) : null;
   const parts: string[] = [
-    `# ${SITE_NAME} — full reference for AI systems`,
+    `# ${SITE_NAME}: full reference for AI systems`,
     "",
     `> ${SITE_SUMMARY}`,
     "",

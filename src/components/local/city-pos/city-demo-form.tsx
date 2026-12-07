@@ -243,7 +243,7 @@ export function CityDemoForm({
                 href={fallbackUrl || whatsappUrl(`Hi Hulm, I want to book a POS demo for my ${city} business.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="font-bold underline text-[#167c70]"
+                className="font-bold text-[#167c70] hover:text-[#0F2A26] transition-colors"
               >
                 Click here to chat on WhatsApp
               </a>

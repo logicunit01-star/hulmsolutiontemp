@@ -850,7 +850,7 @@ export function UaeLandingPage() {
 
                   <Link
                     href={ind.href}
-                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#154233] hover:text-[#167c70] underline underline-offset-4 w-fit"
+                    className="inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#154233] hover:text-[#167c70] w-fit"
                   >
                     <span>{ind.linkLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -897,7 +897,7 @@ export function UaeLandingPage() {
                   {"href" in feat && feat.href ? (
                     <Link
                       href={feat.href}
-                      className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#154233] hover:text-[#167c70] underline underline-offset-4 w-fit"
+                      className="mt-3 inline-flex items-center gap-1.5 min-h-[44px] text-xs sm:text-sm font-semibold text-[#154233] hover:text-[#167c70] w-fit"
                     >
                       <span>{feat.linkLabel}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -952,7 +952,7 @@ export function UaeLandingPage() {
               href="https://mof.gov.ae/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2 text-zinc-700 hover:text-[#0F2A26]"
+              className="text-zinc-700 hover:text-[#0F2A26]"
             >
               mof.gov.ae
             </a>{" "}

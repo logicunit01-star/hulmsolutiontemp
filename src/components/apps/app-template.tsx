@@ -97,7 +97,7 @@ export function AppTemplate({ appSlug }: AppTemplateProps) {
                 <div className="mb-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] px-4 py-2 text-xs sm:text-sm text-zinc-700">
                   <span className="font-bold text-[#0F2A26]">{planAvailability[data.slug].label}</span>
                   {planAvailability[data.slug].note ? <span className="text-zinc-500">&bull; {planAvailability[data.slug].note}</span> : null}
-                  <Link href="/pricing/" className="font-semibold text-[#167c70] underline underline-offset-2 hover:text-[#125f57]">See pricing</Link>
+                  <Link href="/pricing/" className="font-semibold text-[#167c70] hover:text-[#125f57] transition-colors">See pricing</Link>
                 </div>
               ) : null}
 

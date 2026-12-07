@@ -204,7 +204,7 @@ export default function PosHardwarePage() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#0F2A26] sm:text-4xl">POS hardware FAQs</h2>
             <p className="mt-4 text-base leading-7 text-zinc-600 font-normal">
               Buying hardware in Pakistan? Standard models from any local POS hardware supplier work. Check{" "}
-              <Link href="/pricing/" className="font-semibold text-[#167c70] underline underline-offset-2">POS software pricing</Link> for the software side.
+              <Link href="/pricing/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">POS software pricing</Link> for the software side.
             </p>
             <LinkChips heading="Hardware setups by industry" items={industryLinks.slice(0, 8)} className="mt-8" />
           </div>

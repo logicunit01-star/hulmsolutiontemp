@@ -288,7 +288,7 @@ export function MobileNav() {
                   </Link>
                 </Button>
               </div>
-              <Link href="/contact/" onClick={closeMenu} className="mt-3 block text-center text-xs font-semibold text-[#167c70] hover:underline">
+              <Link href="/contact/" onClick={closeMenu} className="mt-3 block text-center text-xs font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors">
                 Prefer a guided setup? Book a demo
               </Link>
             </div>

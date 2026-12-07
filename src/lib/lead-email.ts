@@ -82,7 +82,7 @@ export function buildLeadEmail(lead: LeadRecord) {
       <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">
         <div style="background:#0f2a26;color:#ffffff;padding:20px 24px;">
           <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#7ae582;font-weight:700;">Hulm Solutions Website Lead</div>
-          <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;">${escapeHtml(lead.name)}${lead.businessName ? ` — ${escapeHtml(lead.businessName)}` : ""}</h1>
+          <h1 style="margin:6px 0 0;font-size:20px;font-weight:700;">${escapeHtml(lead.name)}${lead.businessName ? ` - ${escapeHtml(lead.businessName)}` : ""}</h1>
         </div>
         <table style="width:100%;border-collapse:collapse;font-size:14px;line-height:1.5;">
           ${tableRowsHtml}

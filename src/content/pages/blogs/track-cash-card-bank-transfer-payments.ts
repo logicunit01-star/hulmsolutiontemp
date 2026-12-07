@@ -397,7 +397,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
   </table>
 </div>
 
-<p class="wp-block-paragraph font-normal">With HulmPOS, cashiers can enter multiple tender amounts against a single receipt&mdash;backed by Offline billing with auto cloud-sync&mdash;so every rupee flows into its corresponding reconciliation channel.</p>
+<p class="wp-block-paragraph font-normal">With HulmPOS, cashiers can enter multiple tender amounts against a single receipt, backed by Offline billing with auto cloud-sync, so every rupee flows into its corresponding reconciliation channel.</p>
 
 <hr class="my-10 border-[#E4E2DA]" />
 

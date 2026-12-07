@@ -61,7 +61,7 @@ export const switchPosSoftwareWithoutLosingDataBlog: SingleBlogData = {
   ],
   contentHtml: `<p class="wp-block-paragraph">Switching POS software can solve frustrating problems: slow checkout, unreliable stock counts, limited reporting, or customer records scattered across spreadsheets. But one worry often delays the decision: “What happens to all the product and customer data we already have?”</p>
 
-<p class="wp-block-paragraph">A rushed migration can create duplicate products, incorrect opening stock, missing phone numbers, or customer records that no longer match purchase history. The good news is that you can reduce these risks with a planned, tested process. This guide explains how to switch POS software without losing data, what to check before going live, and how HulmPOS’s product and customer import tools—alongside Offline billing with auto cloud-sync—can help make the transition more manageable.</p>
+<p class="wp-block-paragraph">A rushed migration can create duplicate products, incorrect opening stock, missing phone numbers, or customer records that no longer match purchase history. The good news is that you can reduce these risks with a planned, tested process. This guide explains how to switch POS software without losing data, what to check before going live, and how HulmPOS’s product and customer import tools, alongside Offline billing with auto cloud-sync, can help make the transition more manageable.</p>
 
 <figure class="wp-block-image size-large" style="margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--50)">
   <img fetchpriority="high" decoding="async" width="1024" height="683" src="/images/uploads/2026/10/how-to-switch-pos-software-without-losing-data.png" alt="5 steps to switch POS software without losing product and customer data" class="wp-image-6500" style="aspect-ratio:3/2;object-fit:cover;border-radius:12px;border:1px solid #E4E2DA;" />
@@ -98,7 +98,7 @@ export const switchPosSoftwareWithoutLosingDataBlog: SingleBlogData = {
 
 <h3 class="wp-block-heading">5. Reconcile opening stock and customer records</h3>
 <p class="wp-block-paragraph">Compare source and destination totals. Count the number of products and customers exported, imported, rejected, and duplicated. For inventory, compare quantities by branch and by selected high-value or fast-moving products. Check that each barcode scans the intended item and that a test sale reduces stock correctly.</p>
-<p class="wp-block-paragraph">Imagine a shop has 850 products and 120 units of a popular item in its old system. After import, the product count should be explainable, and the new stock quantity should match the agreed cut-off count—not simply look plausible. Record any intentional exclusions or adjustments.</p>
+<p class="wp-block-paragraph">Imagine a shop has 850 products and 120 units of a popular item in its old system. After import, the product count should be explainable, and the new stock quantity should match the agreed cut-off count, not simply look plausible. Record any intentional exclusions or adjustments.</p>
 
 <h3 class="wp-block-heading">6. Plan a cut-off, train staff, and keep the old records available</h3>
 <p class="wp-block-paragraph">Choose a low-traffic time for the final migration. Decide when the old POS stops accepting transactions and how sales during the transition will be recorded. Avoid editing the same product or customer list in two systems at once; that creates conflicting versions.</p>

@@ -16,7 +16,7 @@ interface FinalCtaProps {
 export function FinalCta({
   heading = "Transform Your Business with Hulm POS",
   subheading = "Join retail stores, restaurants, pharmacies and manufacturers that run sales, stock and reporting on Hulm.",
-  badge = "Start Growing Today — Zero Risk",
+  badge = "Start Growing Today, Zero Risk",
   points = [
     "Full access to all 10+ business modules",
     "FBR-integrated invoicing available in Pakistan",

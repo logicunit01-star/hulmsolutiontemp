@@ -822,7 +822,7 @@ export default async function IndustrySubpage({ params }: Props) {
                     </div>
                     <div className="mt-8 pt-5 border-t border-[#E4E2DA] flex items-center justify-between text-xs text-zinc-500">
                       <span>Practical tools for everyday store workflows</span>
-                      <Link href="/contact/" className="font-semibold text-[#167c70] hover:underline flex items-center gap-1">
+                      <Link href="/contact/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors flex items-center gap-1">
                         Book a Demo <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
@@ -854,7 +854,7 @@ export default async function IndustrySubpage({ params }: Props) {
                   <div className="mt-8 pt-5 border-t border-[#E4E2DA] rounded-xl bg-[#FAF9F5] p-3 text-xs text-zinc-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <span>Test your actual workflow with no commitment:</span>
                     <div className="flex items-center gap-3 font-semibold text-[#167c70]">
-                      <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="hover:underline flex items-center gap-1">
+                      <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="hover:text-[#0F2A26] transition-colors flex items-center gap-1">
                         14-Day Free Trial <ExternalLink className="h-3 w-3" />
                       </Link>
                     </div>
@@ -882,7 +882,7 @@ export default async function IndustrySubpage({ params }: Props) {
                     </div>
                     <div className="mt-8 pt-5 border-t border-[#E4E2DA] flex items-center justify-between text-xs text-zinc-500">
                       <span>Customizable catalogue & checkout</span>
-                      <Link href="/contact/" className="font-semibold text-[#167c70] hover:underline flex items-center gap-1">
+                      <Link href="/contact/" className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors flex items-center gap-1">
                         Ask about your store type <ArrowRight className="h-3 w-3" />
                       </Link>
                     </div>
@@ -908,9 +908,9 @@ export default async function IndustrySubpage({ params }: Props) {
                     <div className="mt-8 pt-5 border-t border-[#E4E2DA] rounded-xl bg-[#FAF9F5] p-3 text-xs text-zinc-600 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <span>Confirm pricing, hardware specs and specialist features:</span>
                       <div className="flex items-center gap-3 font-semibold text-[#167c70]">
-                        <Link href="/pricing/" className="hover:underline">Pricing</Link>
+                        <Link href="/pricing/" className="hover:text-[#0F2A26] transition-colors">Pricing</Link>
                         <span>•</span>
-                        <Link href="/contact/" className="hover:underline">Request Demo</Link>
+                        <Link href="/contact/" className="hover:text-[#0F2A26] transition-colors">Request Demo</Link>
                       </div>
                     </div>
                   </article>

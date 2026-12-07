@@ -60,7 +60,7 @@ export function CityMultiBranchVisual({
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </div>
                 <span className="text-[8px] sm:text-[9px] font-semibold text-white/90 truncate">
-                  Hulm Admin Panel — Branch Management
+                  Hulm Admin Panel: Branch Management
                 </span>
                 <span className="rounded bg-[#167c70] px-1.5 py-0.5 text-[7px] font-bold uppercase text-white">
                   3 Outlets

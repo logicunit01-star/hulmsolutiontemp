@@ -1063,7 +1063,7 @@ export function CafePageContent() {
 
                 <div className="mt-4 pt-3.5 sm:mt-5 sm:pt-4 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
                   <span>Starts at PKR 2,500/month</span>
-                  <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="font-bold text-[#167c70] hover:underline flex items-center gap-1">
+                  <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="font-bold text-[#167c70] hover:text-[#0F2A26] transition-colors flex items-center gap-1">
                     Try it free for 14 days <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
@@ -1797,7 +1797,7 @@ export function CafePageContent() {
                 <p className="leading-relaxed">
                   HulmPOS provides FBR integration for eligible cafes in Pakistan with verified fiscal receipts.
                 </p>
-                <Link href="/fbr-integrated-pos-pakistan/" className="mt-2 inline-flex items-center gap-1 font-bold text-[#167c70] hover:underline">
+                <Link href="/fbr-integrated-pos-pakistan/" className="mt-2 inline-flex items-center gap-1 font-bold text-[#167c70] hover:text-[#0F2A26] transition-colors">
                   Learn about FBR integration <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
@@ -2064,7 +2064,7 @@ export function CafePageContent() {
                   <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Link>
               </Button>
-              <Link href="/contact/" className="text-xs font-semibold text-[#167c70] hover:underline flex items-center gap-1">
+              <Link href="/contact/" className="text-xs font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors flex items-center gap-1">
                 Talk to our cafe software team <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -2093,7 +2093,7 @@ export function CafePageContent() {
             <div className="mt-6 sm:mt-8 rounded-2xl border border-[#E4E2DA] bg-[#FAF9F5] p-5 text-xs text-zinc-600">
               <p className="font-bold text-[#0F2A26] mb-1">Need help deciding on hardware or branch setup?</p>
               <p>Our team is available on WhatsApp or live demo to walk you through cafe counter setups.</p>
-              <Link href="/contact/" className="mt-3 inline-flex items-center gap-1 font-bold text-[#167c70] hover:underline">
+              <Link href="/contact/" className="mt-3 inline-flex items-center gap-1 font-bold text-[#167c70] hover:text-[#0F2A26] transition-colors">
                 Contact team <ArrowRight className="h-3 w-3" />
               </Link>
             </div>
@@ -2209,21 +2209,21 @@ export function CafePageContent() {
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs">
                   <span className="flex items-center gap-1.5">
                     Website:{" "}
-                    <Link href="/" className="text-[#7AE582] hover:underline">
+                    <Link href="/" className="text-[#7AE582] hover:text-white transition-colors">
                       https://hulmsolutions.com/
                     </Link>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <WhatsAppIcon size={14} className="h-3.5 w-3.5 text-[#7AE582]" />
                     WhatsApp:{" "}
-                    <a href="https://wa.me/923391119259" target="_blank" rel="noreferrer" className="text-[#7AE582] hover:underline font-semibold">
+                    <a href="https://wa.me/923391119259" target="_blank" rel="noreferrer" className="text-[#7AE582] hover:text-white transition-colors font-semibold">
                       +92 339 111 9259
                     </a>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Mail className="h-3.5 w-3.5 text-[#7AE582]" />
                     Email:{" "}
-                    <a href="mailto:info@hulmsolutions.com" className="text-[#7AE582] hover:underline">
+                    <a href="mailto:info@hulmsolutions.com" className="text-[#7AE582] hover:text-white transition-colors">
                       info@hulmsolutions.com
                     </a>
                   </span>

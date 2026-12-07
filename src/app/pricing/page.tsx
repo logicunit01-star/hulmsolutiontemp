@@ -232,7 +232,7 @@ export default function PricingPage() {
           <p className="mx-auto mt-7 max-w-3xl text-center text-xs sm:text-sm leading-6 text-zinc-500">
             Prices are shown in PKR. Confirm the billing schedule, applicable taxes, optional services and final payable amount with Hulm before purchase.
             Subscriptions follow our{" "}
-            <Link href="/terms-and-conditions/" className="font-medium text-[#167c70] underline-offset-2 hover:underline">terms and conditions</Link>.
+            <Link href="/terms-and-conditions/" className="font-medium text-[#167c70] hover:text-[#0F2A26] transition-colors">terms and conditions</Link>.
           </p>
           <LinkChips heading={pricingContent.included.heading} items={pricingContent.included.links} centered className="mt-10" />
         </Container>

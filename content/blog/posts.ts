@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     excerpt: "Compare cloud POS vs desktop POS for cost, internet outages, security, inventory and multiple branches. Discover which system fits your business.",
     featuredImage: {
       src: "/images/uploads/2026/11/hulmpos-one-platform-better-retail-management.webp",
-      alt: "Cloud POS vs Desktop POS: One Platform for Complete Retail Management — HulmPOS Dashboard"
+      alt: "Cloud POS vs Desktop POS: One Platform for Complete Retail Management - HulmPOS Dashboard"
     },
     authorId: "hulm-editorial-team",
     publishedAt: "2026-11-17",

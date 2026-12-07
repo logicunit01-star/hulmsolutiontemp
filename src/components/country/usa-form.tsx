@@ -185,11 +185,11 @@ export function UsaForm({
                 onChange={(e) => setCountryIso(e.target.value)}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer text-sm"
               >
-                <option value="US">🇺🇸 +1 — United States</option>
-                <option value="CA">🇨🇦 +1 — Canada</option>
+                <option value="US">🇺🇸 +1 - United States</option>
+                <option value="CA">🇨🇦 +1 - Canada</option>
                 {COUNTRY_CODES.filter((c) => !["US", "CA"].includes(c.iso)).map((c) => (
                   <option key={c.iso} value={c.iso}>
-                    {c.flag} {c.dial_code} — {c.name}
+                    {c.flag} {c.dial_code} - {c.name}
                   </option>
                 ))}
               </select>
@@ -248,7 +248,7 @@ export function UsaForm({
 
         <p className="text-[11px] text-zinc-500 text-center leading-relaxed mb-0">
           By continuing you agree to the{" "}
-          <Link href="/privacy-policy/" className="underline underline-offset-2 text-zinc-700 hover:text-[#0F2749]">
+          <Link href="/privacy-policy/" className="text-zinc-700 hover:text-[#0F2749]">
             privacy policy
           </Link>
           .

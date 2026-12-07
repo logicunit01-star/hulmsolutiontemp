@@ -599,7 +599,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "Do you have a bar, coffee shop or food truck POS system?",
-        "answer": "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen—even through signal gaps on the road."
+        "answer": "Yes. The same cloud POS works as a bar POS system, a coffee shop POS system and a food truck POS system, using a phone, tablet or touch screen, even through signal gaps on the road."
       },
       {
         "question": "Is there a salon POS system?",

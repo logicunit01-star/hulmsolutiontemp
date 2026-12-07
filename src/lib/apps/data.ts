@@ -943,7 +943,7 @@ export const appsData: Record<string, AppDetailData> = {
         },
         {
           title: "Batch & Expiry Date Tracking",
-          description: "Critical for pharmacies, groceries, and bakeries — track expiry dates to sell oldest stock first (FIFO).",
+          description: "Critical for pharmacies, groceries, and bakeries: track expiry dates to sell oldest stock first (FIFO).",
           icon: ShieldCheck
         },
         {
@@ -1056,7 +1056,7 @@ export const appsData: Record<string, AppDetailData> = {
     hero: {
       badge: "DATA-DRIVEN DECISIONS",
       headline: "Streamline Your Business with Hulm Reporting Module",
-      subheadline: "Hulm's reporting module transforms raw transactional data into actionable insights that inspire performance, streamline operations, and optimize business strategies—all from one centralized, easy-to-use platform.",
+      subheadline: "Hulm's reporting module transforms raw transactional data into actionable insights that inspire performance, streamline operations, and optimize business strategies, all from one centralized, easy-to-use platform.",
       primaryCtaText: "Start 14-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
@@ -1200,7 +1200,7 @@ export const appsData: Record<string, AppDetailData> = {
     },
     features: {
       headline: "Online Store Features: Everything You Need to Sell Online in Pakistan",
-      description: "Built for real businesses—from corner retail shops to large wholesalers—with zero technical skills required to run an ecommerce website.",
+      description: "Built for real businesses, from corner retail shops to large wholesalers, with zero technical skills required to run an ecommerce website.",
       items: [
         {
           title: "One-Tap Product Publishing",
@@ -1286,7 +1286,7 @@ export const appsData: Record<string, AppDetailData> = {
         },
         {
           question: "What happens when I add new products in my POS?",
-          answer: "New products appear on your store automatically — usually within seconds. This also applies to price updates, stock level changes, product descriptions, and images."
+          answer: "New products appear on your store automatically, usually within seconds. This also applies to price updates, stock level changes, product descriptions, and images."
         },
         {
           question: "Can I use my own custom domain (like myshop.com)?",
@@ -1294,7 +1294,7 @@ export const appsData: Record<string, AppDetailData> = {
         },
         {
           question: "Where do online orders go? Does my team need a separate system?",
-          answer: "No separate system. Every online order appears directly in your POS dashboard — the same place you manage in-store sales. Inventory is automatically deducted when an order comes in."
+          answer: "No separate system. Every online order appears directly in your POS dashboard, the same place you manage in-store sales. Inventory is automatically deducted when an order comes in."
         },
         {
           question: "What payment methods are available for my customers?",

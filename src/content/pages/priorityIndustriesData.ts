@@ -435,7 +435,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Electrical Store Problems—and How HulmPOS Helps",
+      heading: "Everyday Electrical Store Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Similar products are hard to distinguish: Products may vary by brand, rating, length or specification.",
@@ -581,7 +581,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Bakery Problems—and How HulmPOS Helps",
+      heading: "Everyday Bakery Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Morning rush creates queues: Customers expect quick checkout for bread, cakes and snacks.",
@@ -924,7 +924,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Clothing Store Problems—and How HulmPOS Helps",
+      heading: "Everyday Clothing Store Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Staff cannot find the right size or colour: A customer wants a specific size or colour but stock is checked manually.",
@@ -1070,7 +1070,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Furniture Store Problems—and How HulmPOS Helps",
+      heading: "Everyday Furniture Store Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Showroom and warehouse stock do not match: A display item may be sold while another unit is stored elsewhere.",
@@ -1274,7 +1274,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Pharmacy Store Problems—and How HulmPOS Helps",
+      heading: "Everyday Pharmacy Store Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Expiry dates are hard to monitor: Medicine batches can sit across shelves and deliveries, making expiry checks difficult.",
@@ -1420,7 +1420,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Salon & Spa Problems—and How HulmPOS Helps",
+      heading: "Everyday Salon & Spa Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Service and product billing is confusing: A client may buy a service and retail product in one visit, while records are separated.",
@@ -1566,7 +1566,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Jewellery Shop Problems—and How HulmPOS Helps",
+      heading: "Everyday Jewellery Shop Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: High-value items need accurate records: Errors in item identity, weight or price can create costly disputes.",
@@ -1712,7 +1712,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Toy Store Problems—and How HulmPOS Helps",
+      heading: "Everyday Toy Store Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Popular toys sell out during busy seasons: Eid, school holidays and gifting periods can change demand quickly.",
@@ -1858,7 +1858,7 @@ export const priorityIndustriesData: Record<string, IndustryData> = {
       ],
     },
     problems: {
-      heading: "Everyday Manufacturing Industry Problems—and How HulmPOS Helps",
+      heading: "Everyday Manufacturing Industry Problems and How HulmPOS Helps",
       items: [
         {
           problem: "Problem 1: Finished-goods stock and sales do not match: Separate sales and stock records can make availability unclear.",

@@ -473,7 +473,7 @@ export function KsaLandingPage() {
         <span>ZATCA Wave 25: Phase 2 e-invoicing deadline is 1 February 2027. </span>
         <a
           href="#zatca-wave-25"
-          className="underline underline-offset-2 font-semibold hover:text-[#154233] transition-colors"
+          className="font-semibold hover:text-[#154233] transition-colors"
         >
           See if you are next
         </a>
@@ -577,7 +577,7 @@ export function KsaLandingPage() {
               What is the best POS software in Saudi Arabia?
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-700">
-              The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five—plus Offline billing with auto cloud-sync—from SAR 110 per month with a 14-day free trial and no credit card.
+              The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, plus Offline billing with auto cloud-sync, from SAR 110 per month with a 14-day free trial and no credit card.
             </p>
           </div>
         </Container>
@@ -616,7 +616,7 @@ export function KsaLandingPage() {
                   href="https://zatca.gov.sa/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline text-[#E0B84C] hover:text-white transition-colors"
+                  className="text-[#E0B84C] hover:text-white transition-colors"
                 >
                   official ZATCA announcement
                 </a>{" "}
@@ -861,7 +861,7 @@ export function KsaLandingPage() {
               </div>
               <Link
                 href="/pos-case-studies/cupcake-queen-bakery-pos-qatar/"
-                className="mt-5 inline-block text-xs sm:text-sm font-semibold text-[#154233] underline underline-offset-4 hover:text-[#0F2A26]"
+                className="mt-5 inline-block text-xs sm:text-sm font-semibold text-[#154233] hover:text-[#0F2A26] transition-colors"
               >
                 Read the GCC bakery case study
               </Link>

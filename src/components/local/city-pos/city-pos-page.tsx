@@ -961,7 +961,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
               target="_blank"
               rel="noreferrer"
               data-track-location={`${config.slug}_pricing_whatsapp`}
-              className="font-semibold text-[#167c70] underline underline-offset-2 hover:text-[#0F2A26]"
+              className="font-semibold text-[#167c70] hover:text-[#0F2A26]"
             >
               Get a quote on WhatsApp
             </a>
@@ -1235,7 +1235,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
                       <strong>Phone / WhatsApp:</strong>{" "}
                       <a
                         href="tel:+923391119259"
-                        className="hover:text-[#167c70] underline-offset-2 hover:underline"
+                        className="hover:text-[#167c70] transition-colors"
                       >
                         +92 339 111 9259
                       </a>
@@ -1279,12 +1279,12 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
               Reviewed by{" "}
               <Link
                 href="/author/hulm-solutions-editorial-team/"
-                className="underline hover:text-[#0F2A26]"
+                className="hover:text-[#0F2A26] transition-colors"
               >
                 Hulm Solutions Editorial Team
               </Link>
               . Updated {config.lastUpdatedDate}.{" "}
-              <Link href="/editorial-policy/" className="underline hover:text-[#0F2A26]">
+              <Link href="/editorial-policy/" className="hover:text-[#0F2A26] transition-colors">
                 Editorial Policy
               </Link>
             </p>

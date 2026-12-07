@@ -80,19 +80,19 @@ export function LegalPage({
             <address className="mt-4 space-y-1 not-italic text-zinc-600">
               <p>C-27, Block 14, Gulistan-e-Johar, Karachi, Pakistan</p>
               <p>
-                Email: <Link className="font-semibold text-[#167c70] hover:underline" href="mailto:info@hulmsolutions.com">info@hulmsolutions.com</Link>
+                Email: <Link className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors" href="mailto:info@hulmsolutions.com">info@hulmsolutions.com</Link>
               </p>
               <p>
-                WhatsApp: <Link className="font-semibold text-[#167c70] hover:underline" href="https://wa.me/923391119259">+92 339 111 9259</Link>
+                WhatsApp: <Link className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors" href="https://wa.me/923391119259">+92 339 111 9259</Link>
               </p>
             </address>
             <p className="mt-6 border-t border-[#E4E2DA] pt-4 text-zinc-500">
               Related policies:{" "}
-              <Link className="font-semibold text-[#167c70] hover:underline" href="/privacy-policy/">Privacy Policy</Link>
+              <Link className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors" href="/privacy-policy/">Privacy Policy</Link>
               {" · "}
-              <Link className="font-semibold text-[#167c70] hover:underline" href="/terms-and-conditions/">Terms and Conditions</Link>
+              <Link className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors" href="/terms-and-conditions/">Terms and Conditions</Link>
               {" · "}
-              <Link className="font-semibold text-[#167c70] hover:underline" href="/pricing/">Hulm POS pricing</Link>
+              <Link className="font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors" href="/pricing/">Hulm POS pricing</Link>
             </p>
           </aside>
         </div>

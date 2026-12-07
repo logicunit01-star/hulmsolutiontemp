@@ -128,7 +128,7 @@ export function FinalCtaForm({
                 >
                   {COUNTRY_CODES.map((c) => (
                     <option key={c.iso} value={c.iso}>
-                      {c.flag} {c.dial_code} — {c.name}
+                      {c.flag} {c.dial_code} - {c.name}
                     </option>
                   ))}
                 </select>
@@ -207,8 +207,8 @@ export function FinalCtaForm({
         </div>
         <p className="text-center text-xs text-zinc-500">
           By starting a trial you agree to our{" "}
-          <Link href="/terms-and-conditions/" className="underline underline-offset-2 hover:text-[#167c70]">terms</Link> and{" "}
-          <Link href="/privacy-policy/" className="underline underline-offset-2 hover:text-[#167c70]">privacy policy</Link>.
+          <Link href="/terms-and-conditions/" className="hover:text-[#167c70] transition-colors">terms</Link> and{" "}
+          <Link href="/privacy-policy/" className="hover:text-[#167c70] transition-colors">privacy policy</Link>.
         </p>
       </form>
     </div>

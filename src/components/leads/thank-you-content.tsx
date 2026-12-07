@@ -57,7 +57,7 @@ function Content() {
           <WhatsAppIcon size={18} className="h-4 w-4" /> Message us on WhatsApp
         </a>
         <a className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-6 py-3 font-semibold text-[#0F2A26]" href={contactInfo.signupUrl}>
-          Start the 14-day free trial <ExternalLink className="h-4 w-4" />
+          Start the 90-day free trial <ExternalLink className="h-4 w-4" />
         </a>
       </div>
       <p className="mt-8 text-sm text-zinc-500">

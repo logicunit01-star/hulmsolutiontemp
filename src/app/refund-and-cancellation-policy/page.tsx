@@ -22,7 +22,7 @@ const sections: LegalSection[] = [
   {
     heading: "1. Free trial",
     paragraphs: [
-      "Every new Hulm POS account starts with a 14-day free trial. No credit card is needed to start the trial, and you are not charged when it ends.",
+      "Every new Hulm POS account starts with a 90-day free trial. No credit card is needed to start the trial, and you are not charged when it ends.",
       <>
         At the end of the trial you can choose a paid plan to keep using Hulm. If you do not choose a plan, the account is <ToConfirm>paused / closed</ToConfirm> and your data is kept for <ToConfirm>number of days</ToConfirm> so you can still subscribe and continue where you left off.
       </>,

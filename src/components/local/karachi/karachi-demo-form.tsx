@@ -86,7 +86,7 @@ export function KarachiDemoForm() {
     }
 
     const fallback = whatsappUrl(
-      `Hi Hulm, I want to try POS software in Karachi free for 14 days.\nName: ${name}\nPhone: ${fullPhone}\nBusiness type: ${businessType}`
+      `Hi Hulm, I want to try POS software in Karachi free for 90 days.\nName: ${name}\nPhone: ${fullPhone}\nBusiness type: ${businessType}`
     );
     setFallbackUrl(fallback);
     setStatus("failed");
@@ -125,7 +125,7 @@ export function KarachiDemoForm() {
     <div>
       <div className="mb-6">
         <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl">
-          Try POS software in Karachi free for 14 days
+          Try POS software in Karachi free for 90 days
         </h2>
         <p className="mt-2 text-sm text-zinc-600">
           No card. We reply on WhatsApp.

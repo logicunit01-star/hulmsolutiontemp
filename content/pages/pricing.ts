@@ -9,9 +9,9 @@ export const pricingContent = {
     headline: "POS software price in Pakistan: simple pricing plans for every business",
     description:
       "Hulm POS software price in Pakistan starts at PKR 2,500 per month. Start with fast billing and inventory, then add users, branches and operational apps as your business grows.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Book a Pricing Demo", href: "/contact/" },
-    proof: ["POS plans from PKR 2,500/month", "14-day trial", "No credit card required for trial"],
+    proof: ["POS plans from PKR 2,500/month", "90-day trial", "No credit card required for trial"],
   },
   plans: [
     {
@@ -150,7 +150,7 @@ export const pricingContent = {
       },
       {
         q: "Is there a free trial?",
-        a: "Yes. Hulm offers a 14-day free trial of the POS system without requiring a credit card at signup.",
+        a: "Yes. Hulm offers a 90-day free trial of the POS system without requiring a credit card at signup.",
       },
       {
         q: "Are there setup or installation fees?",
@@ -199,8 +199,8 @@ export const pricingContent = {
     eyebrow: "Need help choosing?",
     heading: "Bring your branches and workflow, and we’ll narrow the options",
     description:
-      "Start a 14-day trial or book a pricing walkthrough focused on your team size, locations and operational requirements.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+      "Start a 90-day trial or book a pricing walkthrough focused on your team size, locations and operational requirements.",
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Book a Pricing Demo", href: "/contact/" },
   },
 } as const;

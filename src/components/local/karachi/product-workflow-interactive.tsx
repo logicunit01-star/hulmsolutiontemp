@@ -147,7 +147,7 @@ export function ProductWorkflowInteractive() {
                 className="rounded-xl bg-[#0F2A26] hover:bg-[#167c70] text-white text-sm font-semibold h-11 px-5 shadow-xs"
               >
                 <a href={contactInfo.signupUrl} target="_blank" rel="noreferrer">
-                  Try Hulm POS Free for 14 Days <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                  Try Hulm POS Free for 90 Days <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
                 </a>
               </Button>
               <Button

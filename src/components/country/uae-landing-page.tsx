@@ -30,6 +30,7 @@ import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
 import { FaqDetails, faqPageSchema, type FaqDetailsItem } from "@/components/seo/faq-details";
 import { JsonLd } from "@/components/seo/json-ld";
+import { UaeForm } from "@/components/country/uae-form";
 import { contactInfo, CORRECT_ADDRESS, whatsappUrl } from "@/lib/contact-info";
 import { SITE_URL } from "@/lib/seo/page-seo";
 
@@ -39,25 +40,25 @@ const WHATSAPP_DEMO_URL = whatsappUrl(
   "Hello Hulm team, I'd like to book a live demo for Hulm POS in the UAE (/pos-software-uae/)."
 );
 
-export const UAE_META_TITLE = "POS Software UAE | POS System Dubai – Free 14-Day Trial";
+export const UAE_META_TITLE = "POS Software UAE | POS System Dubai – Free 90-Day Trial";
 export const UAE_META_DESCRIPTION =
-  "Hulm is POS software UAE businesses can start in minutes: bill in AED, print 5% VAT invoices, issue Arabic/English receipts, work offline and run every branch from one dashboard.";
+  "Hulm is POS software UAE businesses can start in minutes: AED billing from AED 119/mo, 5% VAT invoices, Arabic/English receipts, offline mode and multi-branch control.";
 
 const heroCheckmarks = [
   "No credit card",
-  "AED pricing",
+  "From AED 119/mo",
   "VAT-ready invoices",
   "Works offline",
   "Arabic interface",
 ] as const;
 
 const quickStats = [
-  { value: "AED", label: "native billing", isArabic: false },
+  { value: "AED 119", label: "per month starter", isArabic: false },
   { value: "5%", label: "UAE VAT fields", isArabic: false },
   { value: "عربي", label: "Arabic interface", isArabic: true },
   { value: "Offline", label: "keeps selling", isArabic: false },
   { value: "7", label: "Emirates, one dashboard", isArabic: false },
-  { value: "14 days", label: "free, no card", isArabic: false },
+  { value: "90 days", label: "free, no card", isArabic: false },
 ] as const;
 
 const whyCloudCards = [
@@ -238,6 +239,61 @@ const complianceMilestones = [
   { date: "1 Jul 2027", detail: "Mandatory for under AED 50m revenue" },
 ] as const;
 
+const uaePricingPlans = [
+  {
+    name: "STARTER",
+    badge: null,
+    price: "119",
+    cadence: "/month",
+    capacity: "1 user · 1 branch",
+    features: [
+      "POS billing and cash management",
+      "Offline billing with auto cloud-sync",
+      "5% UAE VAT & Arabic/English receipts",
+      "Basic inventory",
+      "Customer records and reports",
+      "WhatsApp support",
+    ],
+    highlighted: false,
+    ctaLabel: "Start free trial",
+    ctaHref: `${REGISTER_URL}?plan=starter`,
+  },
+  {
+    name: "GROWTH",
+    badge: "MOST POPULAR",
+    price: "219",
+    cadence: "/month",
+    capacity: "5 users · 2 branches",
+    features: [
+      "Everything in Starter",
+      "CRM and loyalty",
+      "Vendor and purchase management",
+      "Order management and advanced reports",
+      "Priority WhatsApp support",
+    ],
+    highlighted: true,
+    ctaLabel: "Start free trial",
+    ctaHref: `${REGISTER_URL}?plan=growth`,
+  },
+  {
+    name: "BUSINESS",
+    badge: null,
+    price: "349",
+    cadence: "/month",
+    capacity: "10 users · 5 branches",
+    features: [
+      "Everything in Growth",
+      "Accounting dashboards",
+      "Automation workflows",
+      "API integrations",
+      "Multi-branch Emirates view",
+    ],
+    highlighted: false,
+    ctaLabel: "Start free trial",
+    ctaHref: `${REGISTER_URL}?plan=business`,
+  },
+] as const;
+
 const onboardingSteps = [
   {
     number: "1",
@@ -299,11 +355,11 @@ const comparisonRows = [
 export const uaeFaqs: FaqDetailsItem[] = [
   {
     q: "What is the best POS system in UAE?",
-    a: "The best POS system in UAE bills in AED, prints 5% VAT tax invoices, supports Arabic/English receipts, tracks stock live and manages every branch from one dashboard. Hulm POS covers all of these and starts free for 14 days.",
+    a: "The best POS system in UAE bills in AED, prints 5% VAT tax invoices, supports Arabic/English receipts, tracks stock live and manages every branch from one dashboard. Hulm POS covers all of these and starts free for 90 days.",
   },
   {
     q: "How much does POS software in Dubai cost?",
-    a: "Cloud POS software in Dubai is usually a monthly subscription, while traditional systems add upfront licence and server costs. Hulm is a monthly SaaS plan. See the pricing page for current plans.",
+    a: "Cloud POS software in Dubai runs on a monthly subscription, while traditional systems add upfront licence and server costs. Hulm plans in the UAE start at AED 119 per month (Starter), AED 219 per month (Growth) and AED 349 per month (Business), excluding 5% VAT, with a 90-day free trial.",
     link: { label: "Pricing plans", href: "/pricing/" },
   },
   {
@@ -423,11 +479,11 @@ function UaeEmiratesMap() {
   );
 }
 
-function HeroArabicPosMockup() {
+function ArabicOfflinePosPreview() {
   return (
     <div
       aria-label="Preview of Hulm POS Arabic and AED checkout screen"
-      className="w-full max-w-[400px] rounded-2xl border border-white/15 bg-[#12332D] p-4 sm:p-5 shadow-2xl text-white"
+      className="w-full max-w-[400px] rounded-2xl border border-[#167c70]/25 bg-[#0F2A26] p-4 sm:p-5 shadow-xl text-white"
     >
       {/* Top status bar */}
       <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/12">
@@ -542,14 +598,32 @@ export function UaeLandingPage() {
           "Multi-branch UAE dashboard",
           "Retail, restaurant, salon, cafe, pharmacy and jewellery workflows",
         ],
-        offers: {
-          "@type": "Offer",
-          name: "14-Day Free Trial (Monthly SaaS Plan)",
-          price: "0",
-          priceCurrency: "AED",
-          url: `${SITE_URL}/pricing/`,
-          availability: "https://schema.org/InStock",
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Starter Plan",
+            price: "119",
+            priceCurrency: "AED",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Growth Plan",
+            price: "219",
+            priceCurrency: "AED",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Business Plan",
+            price: "349",
+            priceCurrency: "AED",
+            url: `${PAGE_URL}#pricing`,
+            availability: "https://schema.org/InStock",
+          },
+        ],
         provider: {
           "@type": "Organization",
           "@id": `${SITE_URL}/#organization`,
@@ -589,7 +663,7 @@ export function UaeLandingPage() {
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
-            className="flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] text-white/75 mb-5"
+            className="flex flex-wrap items-center gap-1.5 text-xs sm:text-[13px] text-white/75 mb-6"
           >
             <Link href="/" className="hover:text-white transition-colors py-1">
               Home
@@ -603,30 +677,29 @@ export function UaeLandingPage() {
             </span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Column */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 flex flex-col gap-5 sm:gap-6">
               <p className="inline-block text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#E5C158] mb-0">
                 BUILT FOR DUBAI &middot; ABU DHABI &middot; SHARJAH
               </p>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.14] tracking-tight text-white">
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold leading-[1.14] tracking-tight text-white mb-0">
                 POS Software in Dubai &amp; UAE &ndash; Cloud Point of Sale for Retail, Restaurants &amp; Salons
               </h1>
 
               <p className="text-sm sm:text-base leading-relaxed text-white/85 max-w-xl font-normal mb-0">
-                Hulm is POS software UAE businesses can start in minutes: bill in AED, print 5% VAT invoices, issue Arabic/English receipts and run every branch from one dashboard. It works offline and comes with a full Arabic language interface. Pick a monthly plan, skip the server.
+                Hulm is POS software UAE businesses can start in minutes: bill in AED, print 5% VAT invoices, issue Arabic/English receipts and run every branch from one dashboard. It works offline and comes with a full Arabic language interface. Plans start at{" "}
+                <strong className="font-semibold text-[#E5C158]">AED 119/month</strong>, with no server needed.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
                 <Button
                   asChild
                   size="lg"
                   className="min-h-[48px] bg-[#C8A138] hover:bg-[#d8b146] text-[#0F2A26] font-bold rounded-lg px-6 text-sm shadow-sm transition-colors"
                 >
-                  <Link href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                    Start 14-Day Free Trial
-                  </Link>
+                  <a href="#trial-form">Start 90-Day Free Trial</a>
                 </Button>
 
                 <Button
@@ -657,9 +730,14 @@ export function UaeLandingPage() {
               </ul>
             </div>
 
-            {/* Right Column: Live Arabic/AED Offline POS Mockup */}
+            {/* Right Column: Free Trial Signup Form */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <HeroArabicPosMockup />
+              <div
+                id="trial-form"
+                className="w-full max-w-md rounded-2xl bg-white text-[#0F2A26] p-6 sm:p-7 shadow-2xl border border-[#C8A138]/40"
+              >
+                <UaeForm />
+              </div>
             </div>
           </div>
         </Container>
@@ -667,11 +745,11 @@ export function UaeLandingPage() {
 
       {/* 2. SXO QUICK ANSWER & 6-METRIC STAT STRIP */}
       <Section className="py-10 sm:py-12 bg-white border-b border-[#E4E2DA]">
-        <Container className="max-w-6xl space-y-6">
+        <Container className="max-w-6xl flex flex-col gap-6">
           <div className="rounded-2xl border border-[#C6D8CF] border-l-4 border-l-[#167c70] bg-[#EAF2EE]/75 p-5 sm:p-7">
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#0F2A26] mb-0">
               <strong className="font-bold">What is the best POS system in UAE?</strong>{" "}
-              The best POS system in UAE bills in AED, prints FTA-compliant 5% VAT tax invoices, supports Arabic/English receipts, tracks stock in real time and controls every branch from one cloud dashboard. Hulm POS delivers all of this on a monthly subscription, with a 14-day free trial.
+              The best POS system in UAE bills in AED, prints FTA-compliant 5% VAT tax invoices, supports Arabic/English receipts, tracks stock in real time and controls every branch from one cloud dashboard. Hulm POS delivers all of this from AED 119 per month, with a 90-day free trial.
             </p>
           </div>
 
@@ -738,19 +816,19 @@ export function UaeLandingPage() {
       <Section className="py-12 sm:py-16 bg-[#F7F6F2] border-y border-[#E4E2DA]">
         <Container className="max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-4">
+            <div className="lg:col-span-6 flex flex-col gap-4">
               <div>
                 <SectionEyebrow>COVERAGE</SectionEyebrow>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26] leading-snug">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26] leading-snug mb-0">
                   POS System UAE-Wide: One Dashboard for Every Emirate
                 </h2>
               </div>
 
-              <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-zinc-600 leading-relaxed mb-0">
                 Whether you need a <strong className="text-[#0F2A26]">POS system Dubai</strong> shops trust or <strong className="text-[#0F2A26]">POS Dubai</strong> for a second outlet in Abu Dhabi, Hulm runs in any browser with internet. Manage branches in different Emirates, set AED prices once and compare outlets side by side.
               </p>
 
-              <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed pt-1 mb-0">
+              <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed mb-0">
                 <strong className="text-[#0F2A26]">Serving:</strong> Dubai &middot; Abu Dhabi &middot; Sharjah &middot; Ajman &middot; Ras Al Khaimah &middot; Fujairah &middot; Umm Al Quwain
               </p>
             </div>
@@ -765,14 +843,19 @@ export function UaeLandingPage() {
       {/* 5. BUILT FOR UAE COUNTERS: OFFLINE + ARABIC RTL */}
       <Section className="py-12 sm:py-16 bg-white">
         <Container className="max-w-6xl">
-          <div className="max-w-3xl mb-8 sm:mb-10">
-            <SectionEyebrow>BUILT FOR UAE COUNTERS</SectionEyebrow>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26] leading-snug">
-              POS Software That Works Offline, in Arabic and English
-            </h2>
-            <p className="mt-3 text-sm sm:text-[15px] text-zinc-600 leading-relaxed mb-0">
-              Dubai trade does not stop when Wi-Fi drops, and your team should not have to learn English first. Hulm POS software works offline and ships with a full Arabic language interface.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-8 sm:mb-10">
+            <div className="lg:col-span-7 max-w-2xl">
+              <SectionEyebrow>BUILT FOR UAE COUNTERS</SectionEyebrow>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26] leading-snug">
+                POS Software That Works Offline, in Arabic and English
+              </h2>
+              <p className="mt-3 text-sm sm:text-[15px] text-zinc-600 leading-relaxed mb-0">
+                Dubai trade does not stop when Wi-Fi drops, and your team should not have to learn English first. Hulm POS software works offline and ships with a full Arabic language interface.
+              </p>
+            </div>
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <ArabicOfflinePosPreview />
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
@@ -1078,7 +1161,107 @@ export function UaeLandingPage() {
         </Container>
       </Section>
 
-      {/* 11. FAQ SECTION */}
+      {/* 11. PRICING IN AED */}
+      <Section id="pricing" className="py-12 sm:py-16 bg-white border-b border-[#E4E2DA]">
+        <Container className="max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10">
+            <div className="max-w-2xl">
+              <SectionEyebrow>PRICING IN AED</SectionEyebrow>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F2A26] leading-snug">
+                Simple Monthly POS Pricing in AED
+              </h2>
+              <p className="mt-2.5 text-sm sm:text-[15px] text-zinc-600 leading-relaxed mb-0">
+                No setup fees and no lock-in contracts. All prices exclude 5% UAE VAT.
+              </p>
+            </div>
+            <span lang="ar" dir="rtl" className="text-xs sm:text-sm font-semibold text-[#8C6B1D]">
+              الأسعار بالدرهم الإماراتي
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+            {uaePricingPlans.map((plan) => (
+              <article
+                key={plan.name}
+                className={`rounded-2xl p-6 sm:p-7 flex flex-col justify-between bg-white transition-shadow ${
+                  plan.highlighted
+                    ? "border-2 border-[#154233] shadow-lg"
+                    : "border border-[#E4E2DA] shadow-2xs"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#154233]">
+                      {plan.name}
+                    </span>
+                    {plan.badge ? (
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#C8A138] text-[#0F2A26]">
+                        {plan.badge}
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <div className="flex items-baseline gap-1.5 flex-wrap">
+                    <span className="text-3xl font-extrabold text-[#0F2A26] tracking-tight whitespace-nowrap tabular-nums">
+                      AED {plan.price}
+                    </span>
+                    <span className="text-xs font-medium text-zinc-500 whitespace-nowrap">
+                      {plan.cadence}
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 text-xs text-zinc-600 font-medium mb-0">{plan.capacity}</p>
+
+                  <ul className="mt-5 pt-4 border-t border-zinc-100 space-y-2.5 text-xs sm:text-sm text-zinc-700 leading-snug list-disc pl-4 marker:text-[#154233]">
+                    {plan.features.map((feat) => (
+                      <li key={feat}>{feat}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-3">
+                  <Button
+                    asChild
+                    size="lg"
+                    variant={plan.highlighted ? "default" : "outline"}
+                    className={
+                      plan.highlighted
+                        ? "w-full min-h-[48px] rounded-lg bg-[#C8A138] hover:bg-[#d8b146] text-[#0F2A26] font-bold text-sm"
+                        : "w-full min-h-[48px] rounded-lg border-[#154233] text-[#154233] hover:bg-[#EAF2EE] font-semibold text-sm"
+                    }
+                  >
+                    <a href={plan.ctaHref} target="_blank" rel="noopener noreferrer">
+                      {plan.ctaLabel}
+                    </a>
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-6 text-xs sm:text-[13px] text-zinc-600 leading-relaxed mb-0">
+            All plans include a 90-day free trial, no credit card required, WhatsApp onboarding and cancel anytime. Running 6+ branches in the UAE?{" "}
+            <a
+              href={WHATSAPP_DEMO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#154233] underline underline-offset-4 hover:text-[#167c70]"
+            >
+              Chat on WhatsApp for Enterprise pricing
+            </a>{" "}
+            or{" "}
+            <Link
+              href="/pricing/"
+              className="font-semibold text-[#154233] underline underline-offset-4 hover:text-[#167c70]"
+            >
+              compare all plan features
+            </Link>
+            .
+          </p>
+        </Container>
+      </Section>
+
+      {/* 12. FAQ SECTION */}
       <Section id="faq" className="py-12 sm:py-16 bg-white">
         <Container className="max-w-6xl">
           <div className="max-w-3xl mb-8">
@@ -1092,9 +1275,9 @@ export function UaeLandingPage() {
         </Container>
       </Section>
 
-      {/* 12. BOTTOM CONVERSION CTA + EXPLORE LINKS */}
+      {/* 13. BOTTOM CONVERSION CTA + EXPLORE LINKS */}
       <Section className="py-12 sm:py-16 bg-[#F7F6F2] border-t border-[#E4E2DA]">
-        <Container className="max-w-6xl space-y-8">
+        <Container className="max-w-6xl flex flex-col gap-8">
           <div className="rounded-3xl bg-[#0F2A26] text-white px-6 py-10 sm:px-12 sm:py-12 text-center shadow-xl border border-[#C8A138]/40">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
               Ready to Run Your UAE Business on Better POS Software?

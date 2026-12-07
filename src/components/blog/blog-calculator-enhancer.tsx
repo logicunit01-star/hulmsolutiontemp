@@ -1575,12 +1575,12 @@ export function BlogCalculatorEnhancer() {
         starter: {
           price: "PKR 2,500/mo",
           name: "Starter Plan (1 User • 1 Branch)",
-          note: "POS billing, inventory, customer records, reports & FBR integration + 14-day free trial",
+          note: "POS billing, inventory, customer records, reports & FBR integration + 90-day free trial",
         },
         growth: {
           price: "PKR 5,500/mo",
           name: "Growth Plan (5 Users • 2 Branches)",
-          note: "Multi-branch visibility and individual staff logins across 2 locations + 14-day free trial",
+          note: "Multi-branch visibility and individual staff logins across 2 locations + 90-day free trial",
         },
         business: {
           price: "PKR 11,000/mo",

@@ -526,7 +526,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
                     rel="noreferrer"
                     data-track-location={`${config.slug}_hero_primary`}
                   >
-                    Start 14-day free trial
+                    Start 90-day free trial
                   </a>
                 </Button>
                 <Button
@@ -813,7 +813,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
           <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
             <Button asChild size="lg" className="rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white shadow-sm px-7 h-12 text-sm font-semibold">
               <Link href={contactInfo.signupUrl} target="_blank" rel="noreferrer" data-track-location={`${config.slug}_video_trial`}>
-                Start Your 14-Day Free Trial
+                Start Your 90-Day Free Trial
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -955,7 +955,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
           </div>
 
           <p className="mt-5 text-xs sm:text-sm text-zinc-600">
-            Prices exclude hardware and applicable sales tax. No contract. 14-day free trial, no card. Need 6+ branches or custom setup?{" "}
+            Prices exclude hardware and applicable sales tax. No contract. 90-day free trial, no card. Need 6+ branches or custom setup?{" "}
             <a
               href={whatsappUrl(config.pricingSection.whatsappMessage)}
               target="_blank"
@@ -1315,7 +1315,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
             />
             <div className="relative z-10 mx-auto max-w-2xl">
               <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-[#F2B544]">
-                START YOUR 14-DAY FREE TRIAL
+                START YOUR 90-DAY FREE TRIAL
               </p>
               <h2 className="mt-3 text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white text-balance">
                 {config.finalCta.heading}
@@ -1335,7 +1335,7 @@ export function CityPosPage({ config }: { config: CityPosConfig }) {
                     rel="noreferrer"
                     data-track-location={`${config.slug}_final_cta_trial`}
                   >
-                    Start 14-day free trial <ArrowRight className="ml-2 h-4 w-4" />
+                    Start 90-day free trial <ArrowRight className="ml-2 h-4 w-4" />
                   </a>
                 </Button>
                 <Button

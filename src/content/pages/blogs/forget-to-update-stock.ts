@@ -54,7 +54,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
     },
     {
       question: "How much does HulmPOS cost?",
-      answer: "HulmPOS offers a transparent subscription starting at Rs. 2,500 per month for the Starter plan, which includes full POS billing, product catalogue management, automated stock updates, customer records, and sales reporting. A 14-day free trial is available with no credit card required."
+      answer: "HulmPOS offers a transparent subscription starting at Rs. 2,500 per month for the Starter plan, which includes full POS billing, product catalogue management, automated stock updates, customer records, and sales reporting. A 90-day free trial is available with no credit card required."
     }
   ],
   contentHtml: `<p class="wp-block-paragraph font-normal">You had 20 pieces of a product in stock this morning.</p>
@@ -123,7 +123,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
 </ol>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
-  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 14-Day Free Trial &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 90-Day Free Trial &rarr;</a>
   <a href="/pricing/" class="blog-cta-outline">View HulmPOS Pricing (Rs. 2,500/mo)</a>
 </div>
 
@@ -782,21 +782,21 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
   <a href="https://app.hulmsolutions.com/Register">
     <img
       src="/images/uploads/2026/11/hulmpos-inventory-management-cta-banner.webp"
-      alt="Stop Inventory Confusion with HulmPOS: Rs. 2,500/Month Starter Plan with 14-Day Free Trial"
+      alt="Stop Inventory Confusion with HulmPOS: Rs. 2,500/Month Starter Plan with 90-Day Free Trial"
       width="1200"
       height="500"
       loading="lazy"
       class="rounded-2xl border border-[#E4E2DA] w-full shadow-md object-cover hover:opacity-95 transition-opacity"
     />
   </a>
-  <figcaption class="text-xs text-zinc-500 mt-2 text-center">Try HulmPOS for your business: Transparent pricing at Rs. 2,500 per month with a 14-day free trial.</figcaption>
+  <figcaption class="text-xs text-zinc-500 mt-2 text-center">Try HulmPOS for your business: Transparent pricing at Rs. 2,500 per month with a 90-day free trial.</figcaption>
 </figure>
 
 <div class="my-8 p-6 rounded-2xl border border-[#167c70]/30 bg-[#FAF9F5] text-center">
   <h3 class="text-xl font-bold text-[#0F2A26] mb-2">Try HulmPOS for Your Retail Business</h3>
   <p class="text-sm text-zinc-600 mb-4 max-w-lg mx-auto">Subscription starts at just <strong>Rs. 2,500 per month</strong>. No expensive hardware lock-ins. Works on your existing laptops, tablets, or phones.</p>
   <div class="flex flex-wrap items-center justify-center gap-3">
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 14-Day Free Trial &rarr;</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 90-Day Free Trial &rarr;</a>
     <a href="/contact/" class="blog-cta-outline">Book a 1-on-1 Demo</a>
   </div>
   <div class="mt-4 pt-4 border-t border-[#E4E2DA] flex flex-wrap items-center justify-center gap-6 text-xs text-zinc-600">
@@ -843,7 +843,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
 
   <div class="p-5 rounded-2xl border border-[#E4E2DA] bg-white">
     <h3 class="text-base font-bold text-[#0F2A26] mb-2">How much does HulmPOS cost?</h3>
-    <p class="text-sm text-zinc-600 font-normal leading-relaxed m-0">HulmPOS offers a transparent subscription starting at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and reporting). A 14-day free trial is available with no credit card required.</p>
+    <p class="text-sm text-zinc-600 font-normal leading-relaxed m-0">HulmPOS offers a transparent subscription starting at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and reporting). A 90-day free trial is available with no credit card required.</p>
   </div>
 </div>
 
@@ -862,7 +862,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
 <div class="flex flex-wrap items-center justify-between gap-4 my-8 p-6 rounded-2xl border-2 border-[#167c70] bg-[#FAF9F5]">
   <div>
     <h4 class="text-lg font-bold text-[#0F2A26] m-0">Ready to stop inventory mistakes in your store?</h4>
-    <p class="text-xs sm:text-sm text-zinc-600 m-0 mt-1 font-normal">Try HulmPOS for Rs. 2,500/month. Start your 14-day free trial today.</p>
+    <p class="text-xs sm:text-sm text-zinc-600 m-0 mt-1 font-normal">Try HulmPOS for Rs. 2,500/month. Start your 90-day free trial today.</p>
   </div>
   <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Get Started with HulmPOS &rarr;</a>
 </div>`

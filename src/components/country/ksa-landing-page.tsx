@@ -285,7 +285,7 @@ const ksaFaqs = [
   {
     question: "What is the best POS software in Saudi Arabia?",
     answer:
-      "One that supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reports. Hulm POS combines these in one cloud system with a 14-day free trial.",
+      "One that supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reports. Hulm POS combines these in one cloud system with a 90-day free trial.",
   },
   {
     question: "Does Hulm POS support ZATCA Phase 2 e-invoicing?",
@@ -295,7 +295,7 @@ const ksaFaqs = [
   {
     question: "How much does POS software cost in Saudi Arabia?",
     answer:
-      "Cloud POS usually runs on a monthly subscription. Hulm starts at SAR 110 per month, excluding 15% VAT, with a 14-day free trial. Printers and scanners are extra and optional.",
+      "Cloud POS usually runs on a monthly subscription. Hulm starts at SAR 110 per month, excluding 15% VAT, with a 90-day free trial. Printers and scanners are extra and optional.",
   },
   {
     question: "Can I use Hulm in Arabic?",
@@ -519,7 +519,7 @@ export function KsaLandingPage() {
                   className="bg-[#C8A138] hover:bg-[#b8922f] text-[#0F2A26] font-bold rounded-lg h-11 px-6 text-sm shadow-sm transition-colors"
                 >
                   <Link href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                    Start 14-day free trial
+                    Start 90-day free trial
                   </Link>
                 </Button>
 
@@ -577,7 +577,7 @@ export function KsaLandingPage() {
               What is the best POS software in Saudi Arabia?
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed text-zinc-700">
-              The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, plus Offline billing with auto cloud-sync, from SAR 110 per month with a 14-day free trial and no credit card.
+              The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, plus Offline billing with auto cloud-sync, from SAR 110 per month with a 90-day free trial and no credit card.
             </p>
           </div>
         </Container>
@@ -805,7 +805,7 @@ export function KsaLandingPage() {
           </div>
 
           <p className="mt-6 text-xs sm:text-[13px] text-zinc-600">
-            All plans: 14-day free trial, no card, WhatsApp onboarding, cancel anytime.
+            All plans: 90-day free trial, no card, WhatsApp onboarding, cancel anytime.
           </p>
         </Container>
       </Section>
@@ -936,7 +936,7 @@ export function KsaLandingPage() {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-[#A8D5BA] font-medium">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#E0B84C] shrink-0" />
-                  14-day free trial
+                  90-day free trial
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-[#E0B84C] shrink-0" />
@@ -955,7 +955,7 @@ export function KsaLandingPage() {
                   className="w-full sm:w-auto bg-[#C8A138] hover:bg-[#b8922f] text-[#0F2A26] font-bold rounded-xl h-12 px-7 text-sm shadow-md transition-colors"
                 >
                   <Link href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                    <span>Start 14-day free trial</span>
+                    <span>Start 90-day free trial</span>
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>

@@ -158,7 +158,7 @@ export function ReplaceManualSection() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button asChild size="lg" className="w-full sm:w-auto bg-[#0F2A26] text-white hover:bg-[#167c70] shadow-sm">
                 <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer">
-                  Start 14-Day Free Trial
+                  Start 90-Day Free Trial
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

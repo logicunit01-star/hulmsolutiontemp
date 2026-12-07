@@ -60,7 +60,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
     },
     {
       question: "How much does HulmPOS cost?",
-      answer: "HulmPOS starts at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and payment tracking). A 14-day free trial is available with no credit card required."
+      answer: "HulmPOS starts at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and payment tracking). A 90-day free trial is available with no credit card required."
     }
   ],
   contentHtml: `<p class="wp-block-paragraph font-normal">A customer pays Rs. 5,000 in cash. Another pays Rs. 8,000 by card. A third transfers Rs. 6,000 directly to your bank account via Raast.</p>
@@ -596,7 +596,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
           <strong>Disclaimer:</strong> This tool verifies arithmetic only. It does not verify physical cash in hand, card settlements, or bank deposits.
         </p>
         <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn w-full !bg-[#0F2A26] !text-white hover:!bg-[#167c70] text-xs font-bold text-center !rounded-xl !py-2.5" style="color: #ffffff !important; text-decoration: none !important;">
-          Start HulmPOS 14-Day Free Trial
+          Start HulmPOS 90-Day Free Trial
         </a>
       </div>
     </div>
@@ -781,7 +781,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
     </p>
     <div class="flex flex-wrap items-center gap-3">
       <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn rounded-full !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold" style="background-color: #7AE582 !important; color: #0F2A26 !important; border-color: #7AE582 !important; text-decoration: none !important;">
-        Start 14-Day Free Trial &rarr;
+        Start 90-Day Free Trial &rarr;
       </a>
       <a href="/pricing/" class="blog-cta-outline rounded-full !bg-transparent !text-white !border-white/40 hover:!bg-white/10 hover:!border-white" style="background-color: transparent !important; color: #ffffff !important; border: 1.5px solid rgba(255, 255, 255, 0.4) !important; text-decoration: none !important;">
         View Pricing Plans
@@ -1019,7 +1019,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
       How much does HulmPOS cost?
     </div>
     <div class="schema-faq-answer text-sm text-zinc-600 mt-2 leading-relaxed">
-      HulmPOS starts at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and payment tracking). A 14-day free trial is available with no credit card required.
+      HulmPOS starts at Rs. 2,500 per month for the Starter plan (1 branch, 1 user, billing, inventory, and payment tracking). A 90-day free trial is available with no credit card required.
     </div>
   </div>
 </div>
@@ -1040,7 +1040,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
       <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn rounded-full !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold text-base px-8 py-3.5" style="background-color: #7AE582 !important; color: #0F2A26 !important; border-color: #7AE582 !important; text-decoration: none !important;">
-        Start Your 14-Day Free Trial
+        Start Your 90-Day Free Trial
       </a>
       <a href="/pricing/" class="blog-cta-outline rounded-full !bg-transparent !text-white !border-white/40 hover:!bg-white/10 hover:!border-white text-base px-6 py-3.5" style="background-color: transparent !important; color: #ffffff !important; border: 1.5px solid rgba(255, 255, 255, 0.4) !important; text-decoration: none !important;">
         View Pricing (From Rs. 2,500/mo)
@@ -1049,7 +1049,7 @@ export const trackCashCardBankTransferPaymentsBlog: SingleBlogData = {
 
     <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs !text-zinc-300 font-normal" style="color: #d4d4d8 !important;">
       <span style="color: #d4d4d8 !important;">✓ No credit card required</span>
-      <span style="color: #d4d4d8 !important;">✓ 14-day full feature trial</span>
+      <span style="color: #d4d4d8 !important;">✓ 90-day full feature trial</span>
       <span style="color: #d4d4d8 !important;">✓ Setup in under 10 minutes</span>
       <span style="color: #d4d4d8 !important;">✓ WhatsApp support: <a href="https://wa.me/923391119259" target="_blank" rel="noopener noreferrer" class="!text-emerald-400 font-semibold hover:underline" style="color: #34d399 !important; text-decoration: underline !important;">+92 339 111 9259</a></span>
     </div>

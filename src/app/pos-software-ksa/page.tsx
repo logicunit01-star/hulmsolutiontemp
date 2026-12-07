@@ -5,7 +5,7 @@ import { seoMetadata } from "@/lib/seo/page-seo";
 export const metadata = seoMetadata("/pos-software-ksa/", {
   title: "POS Software in Saudi Arabia | ZATCA-Ready Cloud POS | Hulm",
   description:
-    "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 14-day free trial.",
+    "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 90-day free trial.",
   locale: "en_SA",
   languages: {
     "en-SA": "/pos-software-ksa/",

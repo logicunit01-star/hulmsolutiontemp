@@ -48,7 +48,7 @@ export const excelVsPosRetailBlog: SingleBlogData = {
     },
     {
       question: "Is POS software expensive for small shops in Pakistan?",
-      answer: "Pricing depends on the provider, features, users and branches. HulmPOS offers a Starter plan beginning at PKR 2,500 per month and a 14-day free trial. Retailers should compare the complete cost against their operational requirements."
+      answer: "Pricing depends on the provider, features, users and branches. HulmPOS offers a Starter plan beginning at PKR 2,500 per month and a 90-day free trial. Retailers should compare the complete cost against their operational requirements."
     },
     {
       question: "Can I still use Excel after installing POS software?",
@@ -93,7 +93,7 @@ export const excelVsPosRetailBlog: SingleBlogData = {
   <p class="text-zinc-700 leading-relaxed mb-3"><strong>POS software is generally a better choice</strong> when a shop needs connected billing and inventory, multiple employees handling sales, barcode scanning, customer records, purchase management, real-time stock visibility or business reporting.</p>
   <p class="text-zinc-700 leading-relaxed mb-3">You should consider upgrading when maintaining your spreadsheets takes more time than the business activities they are supposed to simplify.</p>
   <p class="text-zinc-700 leading-relaxed mb-4">For Pakistani retailers looking to replace manual billing and disconnected records, HulmPOS offers cloud-based POS billing, Offline billing with auto cloud-sync, inventory management, sales history and business reporting.</p>
-  <p class="text-zinc-700 leading-relaxed mb-4">You can explore HulmPOS with a 14-day free trial.</p>
+  <p class="text-zinc-700 leading-relaxed mb-4">You can explore HulmPOS with a 90-day free trial.</p>
   <div>
     <a href="/pricing/" class="blog-cta-btn">Start Your Free HulmPOS Trial &rarr;</a>
   </div>
@@ -972,13 +972,13 @@ Designed for growing businesses that need additional users, branches, customer C
 <p class="wp-block-paragraph"><strong>Business Plan &ndash; PKR 11,000/month</strong><br>
 For established operations requiring additional users and branches, accounting dashboards, automation workflows and API integrations.</p>
 
-<p class="wp-block-paragraph">HulmPOS also provides a 14-day free trial without requiring a credit card at signup.</p>
+<p class="wp-block-paragraph">HulmPOS also provides a 90-day free trial without requiring a credit card at signup.</p>
 
 <p class="wp-block-paragraph">Check the latest plan inclusions and terms:</p>
 
 <div class="flex flex-wrap gap-3 my-4">
   <a href="/pricing/" class="blog-cta-outline">View HulmPOS Pricing</a>
-  <a href="/pricing/" class="blog-cta-btn">Start Your 14-Day Free Trial &rarr;</a>
+  <a href="/pricing/" class="blog-cta-btn">Start Your 90-Day Free Trial &rarr;</a>
 </div>
 
 <h2 class="wp-block-heading" id="excel-vs-pos-software-which-is-right-for-your-shop">10. Excel vs POS Software: Which Is Right for Your Shop?</h2>
@@ -1044,7 +1044,7 @@ For established operations requiring additional users and branches, accounting d
   </div>
   <div class="schema-faq-section" id="faq-excel-6">
     <strong class="schema-faq-question">Is POS software expensive for small shops in Pakistan?</strong>
-    <p class="schema-faq-answer"><strong>Ans.</strong> Pricing depends on the provider, features, users and branches. HulmPOS offers a Starter plan beginning at PKR 2,500 per month and a 14-day free trial. Retailers should compare the complete cost against their operational requirements.</p>
+    <p class="schema-faq-answer"><strong>Ans.</strong> Pricing depends on the provider, features, users and branches. HulmPOS offers a Starter plan beginning at PKR 2,500 per month and a 90-day free trial. Retailers should compare the complete cost against their operational requirements.</p>
   </div>
   <div class="schema-faq-section" id="faq-excel-7">
     <strong class="schema-faq-question">Can I still use Excel after installing POS software?</strong>
@@ -1082,7 +1082,7 @@ For established operations requiring additional users and branches, accounting d
 
 <p class="wp-block-paragraph">Instead of spending hours maintaining disconnected records, you can give your business a more organised way to manage daily operations.</p>
 
-<p class="wp-block-paragraph">Start with a 14-day free trial and see whether HulmPOS fits your shop.</p>
+<p class="wp-block-paragraph">Start with a 90-day free trial and see whether HulmPOS fits your shop.</p>
 
 <div class="my-8 rounded-2xl border border-[#167c70]/20 bg-[#FAF9F5] p-6">
   <h3 class="text-lg font-bold text-[#0F2A26] mb-3">Ready to move beyond Excel?</h3>

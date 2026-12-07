@@ -147,12 +147,12 @@ export async function generateMetadata({ params }: Props) {
     return {
       title: { absolute: "Cafe & Coffee Shop POS System | HulmPOS" },
       description:
-        "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 14 days.",
+        "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 90 days.",
       alternates: { canonical: "/industries/cafe/" },
       openGraph: {
         title: "Cafe & Coffee Shop POS System | HulmPOS",
         description:
-          "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 14 days.",
+          "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 90 days.",
         url: "/industries/cafe/",
         images: [
           {
@@ -167,7 +167,7 @@ export async function generateMetadata({ params }: Props) {
         card: "summary_large_image",
         title: "Cafe & Coffee Shop POS System | HulmPOS",
         description:
-          "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 14 days.",
+          "Manage cafe sales, billing, inventory and customers with HulmPOS. The affordable coffee shop POS system starts at PKR 2,500/month. Try it free for 90 days.",
         images: ["/images/industries/cafe.webp"],
       },
     };
@@ -855,7 +855,7 @@ export default async function IndustrySubpage({ params }: Props) {
                     <span>Test your actual workflow with no commitment:</span>
                     <div className="flex items-center gap-3 font-semibold text-[#167c70]">
                       <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="hover:text-[#0F2A26] transition-colors flex items-center gap-1">
-                        14-Day Free Trial <ExternalLink className="h-3 w-3" />
+                        90-Day Free Trial <ExternalLink className="h-3 w-3" />
                       </Link>
                     </div>
                   </div>

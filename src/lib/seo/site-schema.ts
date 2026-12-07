@@ -59,7 +59,7 @@ export const softwareApplicationSchema = {
     url: `${siteUrl}/pricing/`,
     priceCurrency: "PKR",
     price: "2500",
-    description: "Starting plan per user per month, 14-day free trial",
+    description: "Starting plan per user per month, 90-day free trial",
     availability: "https://schema.org/InStock",
   },
   featureList: [

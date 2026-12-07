@@ -7,7 +7,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     path: "/pos-software-karachi/",
     metaTitle: "POS Software in Karachi from PKR 2,500/mo | Hulm POS",
     metaDescription:
-      "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
+      "Cloud POS in Karachi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 90-day free trial, no card.",
     ogAlt: "Hulm POS software checkout screen in Karachi",
     lastUpdatedDate: "December 3, 2026",
     lastUpdatedIso: "2026-12-03",
@@ -176,7 +176,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
       items: [
         {
           q: "How much does POS software cost in Karachi?",
-          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 14-day free trial, no card.",
+          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 90-day free trial, no card.",
         },
         {
           q: "Which POS is best for a small shop in Karachi?",
@@ -220,7 +220,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
         },
         {
           q: "Is there free POS software in Karachi?",
-          a: "Free tools exist but usually lack FBR/SRB invoices and local support. Hulm POS offers a 14-day free trial with no card, then plans from PKR 2,500/month.",
+          a: "Free tools exist but usually lack FBR/SRB invoices and local support. Hulm POS offers a 90-day free trial with no card, then plans from PKR 2,500/month.",
         },
         {
           q: "Can I move from Excel or another POS?",
@@ -231,7 +231,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     finalCta: {
       heading: "Ready to run your Karachi business from one cloud POS?",
       whatsappMessage:
-        "Hi Hulm, I want to start a 14-day free trial or book a demo for my Karachi business.",
+        "Hi Hulm, I want to start a 90-day free trial or book a demo for my Karachi business.",
     },
     softwareFeatures: [
       "Barcode billing",
@@ -250,7 +250,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     path: "/pos-software-lahore/",
     metaTitle: "POS Software in Lahore from PKR 2,500/mo | Hulm POS",
     metaDescription:
-      "Cloud POS in Lahore in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
+      "Cloud POS in Lahore in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 90-day free trial, no card.",
     ogAlt: "Hulm POS software checkout screen in Lahore",
     lastUpdatedDate: "December 3, 2026",
     lastUpdatedIso: "2026-12-03",
@@ -378,7 +378,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
       items: [
         {
           q: "How much does POS software cost in Lahore?",
-          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 14-day free trial, no card.",
+          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 90-day free trial, no card.",
         },
         {
           q: "Which POS is best for a small shop in Lahore?",
@@ -422,7 +422,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
         },
         {
           q: "Is there free POS software in Lahore?",
-          a: "Free tools exist but usually lack FBR/PRA invoices and local support. Hulm POS offers a 14-day free trial with no card, then plans from PKR 2,500/month.",
+          a: "Free tools exist but usually lack FBR/PRA invoices and local support. Hulm POS offers a 90-day free trial with no card, then plans from PKR 2,500/month.",
         },
         {
           q: "Can I move from Excel or another POS?",
@@ -433,7 +433,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     finalCta: {
       heading: "Ready to run your Lahore business from one cloud POS?",
       whatsappMessage:
-        "Hi Hulm, I want to start a 14-day free trial or book a demo for my Lahore business.",
+        "Hi Hulm, I want to start a 90-day free trial or book a demo for my Lahore business.",
     },
     softwareFeatures: [
       "Barcode billing",
@@ -452,7 +452,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     path: "/pos-software-islamabad/",
     metaTitle: "POS Software in Islamabad from PKR 2,500/mo | Hulm POS",
     metaDescription:
-      "Cloud POS in Islamabad & Rawalpindi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 14-day free trial, no card.",
+      "Cloud POS in Islamabad & Rawalpindi in Urdu & English. Barcode billing, inventory, Udhaar Khata, works offline. 90-day free trial, no card.",
     ogAlt: "Hulm POS software checkout screen in Islamabad",
     lastUpdatedDate: "December 3, 2026",
     lastUpdatedIso: "2026-12-03",
@@ -582,7 +582,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
       items: [
         {
           q: "How much does POS software cost in Islamabad?",
-          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 14-day free trial, no card.",
+          a: "Hulm POS Starter is PKR 2,500/month (1 user, 1 branch). Growth is PKR 5,500/month (5 users, 2 branches). Business is PKR 11,000/month (10 users, 5 branches). Need 6+ branches? Get a custom quote. Hardware and sales tax are extra. 90-day free trial, no card.",
         },
         {
           q: "Which POS is best for a small shop in Islamabad?",
@@ -626,7 +626,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
         },
         {
           q: "Is there free POS software in Islamabad?",
-          a: "Free tools exist but usually lack FBR/ICT/PRA invoices and local support. Hulm POS offers a 14-day free trial with no card, then plans from PKR 2,500/month.",
+          a: "Free tools exist but usually lack FBR/ICT/PRA invoices and local support. Hulm POS offers a 90-day free trial with no card, then plans from PKR 2,500/month.",
         },
         {
           q: "Can I move from Excel or another POS?",
@@ -637,7 +637,7 @@ export const cityPosConfigs: Record<"karachi" | "lahore" | "islamabad", CityPosC
     finalCta: {
       heading: "Ready to run your Islamabad business from one cloud POS?",
       whatsappMessage:
-        "Hi Hulm, I want to start a 14-day free trial or book a demo for my Islamabad business.",
+        "Hi Hulm, I want to start a 90-day free trial or book a demo for my Islamabad business.",
     },
     softwareFeatures: [
       "Barcode billing",

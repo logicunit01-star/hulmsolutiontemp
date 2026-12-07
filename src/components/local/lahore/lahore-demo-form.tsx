@@ -393,7 +393,7 @@ export function LahoreDemoForm({
         </Button>
 
         <p className="text-center text-[11px] text-zinc-400 pt-1">
-          No credit card required · Free 14-day trial available · Remote onboarding from Karachi HQ
+          No credit card required · Free 90-day trial available · Remote onboarding from Karachi HQ
         </p>
       </form>
     </div>

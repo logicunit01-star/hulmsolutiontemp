@@ -422,7 +422,7 @@ export default function HomePage() {
               {/* Trust Reassurance */}
               <div className="mt-3.5 sm:mt-4 flex items-center justify-center gap-1.5 text-xs font-medium text-zinc-500">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#167c70]" />
-                <span>14-day free trial &bull; Instant activation</span>
+                <span>90-day free trial &bull; Instant activation</span>
               </div>
             </div>
           </div>

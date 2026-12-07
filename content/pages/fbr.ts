@@ -141,7 +141,7 @@ export const fbrContent = {
       },
       {
         q: "Is FBR integration included in Hulm POS pricing?",
-        a: "Yes. Tier-1 FBR integration is available in every Hulm POS plan, and Hulm guides you through the setup at no extra cost. Plans start at PKR 2,500 per month with a 14-day free trial.",
+        a: "Yes. Tier-1 FBR integration is available in every Hulm POS plan, and Hulm guides you through the setup at no extra cost. Plans start at PKR 2,500 per month with a 90-day free trial.",
         link: { label: "Hulm POS pricing", href: "/pricing/" },
       },
       {
@@ -171,7 +171,7 @@ export const fbrContent = {
   finalCta: {
     eyebrow: "Ready when you are",
     heading: "Your Competitors Already Have a System. Do You?",
-    description: "Start your free 14-day trial today. No credit card required. No setup fee. Your business can be live on Hulm the same day.",
+    description: "Start your free 90-day trial today. No credit card required. No setup fee. Your business can be live on Hulm the same day.",
     primaryCta: { label: "Start for free", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Talk to sales", href: "https://wa.me/923391119259?text=I%27d%20like%20help%20with%20FBR%20POS%20integration" },
   },

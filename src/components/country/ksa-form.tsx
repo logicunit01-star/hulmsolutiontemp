@@ -22,7 +22,7 @@ const SAUDI_COUNTRY = COUNTRY_CODES.find((c) => c.iso === "SA") || {
 
 export function KsaForm({
   formHeading = "Start selling with Hulm POS in Saudi Arabia today",
-  formSubheading = "14 days free. No credit card. Setup help on WhatsApp, 9 AM to 6 PM Riyadh time.",
+  formSubheading = "90 days free. No credit card. Setup help on WhatsApp, 9 AM to 6 PM Riyadh time.",
 }: KsaFormProps) {
   const [formData, setFormData] = useState({
     name: "",

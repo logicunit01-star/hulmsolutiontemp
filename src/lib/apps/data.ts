@@ -110,7 +110,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "PROCUREMENT AUTOMATION",
       headline: "Purchase Order Management Software - PO Software by Hulm",
       subheadline: "Simplify how your business creates, tracks, and manages purchase orders. Automate approvals, reduce errors, and gain full control over suppliers.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -268,7 +268,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "SUPPLIER ECOSYSTEM",
       headline: "Streamline Your Business with Hulm Vendor Management System",
       subheadline: "Simplify supplier relationships, communication, and effective procurement workflows. Scale according to your precise business needs, from local suppliers to nationwide distribution.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -396,7 +396,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "PAKISTAN'S ONLY CATTLE SUITE",
       headline: "Best Cattle Management Software to Simplify Your Farm Operations",
       subheadline: "Move past manual ledgers and WhatsApp groups. Hulm is the only cattle management software in Pakistan specifically engineered for livestock traders and dairy farmers, unifying animal profiles, feed inventory, and FBR-integrated billing in one place.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -522,7 +522,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "CUSTOMER LOYALTY & RETENTION",
       headline: "Streamline Your Business with Hulm Customer Relationship Management",
       subheadline: "Drive sales, improve customer satisfaction, and boost productivity with Hulm CRM. Connect every counter sale with actionable customer profiles and loyalty incentives.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -650,7 +650,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "ORDER LIFECYCLE CONTROL",
       headline: "Best Order Management System - Hulm Solutions",
       subheadline: "Orders getting messy and hard to track? Hulm's cloud-based order management system brings everything into one clear dashboard. Manage orders faster, eliminate fulfillment errors, and keep operations organized.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -785,7 +785,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "FLEET & DELIVERY CONTROL",
       headline: "Logistics Management Software - Complete Operational Control",
       subheadline: "Manage fleet, warehouse, delivery, documents, and third-party logistics from a single, intelligent platform. Designed for businesses that need accuracy, visibility, and scalability without operational complexity.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -908,7 +908,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "REAL-TIME STOCK CONTROL",
       headline: "Cloud Based Inventory Management Software",
       subheadline: "Track stock movement, review current quantities and configure reorder workflows around the way your business purchases and sells products.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -1036,7 +1036,7 @@ export const appsData: Record<string, AppDetailData> = {
         },
         {
           question: "How much does inventory management software cost?",
-          answer: "The cost depends on features and business size. Hulm provides full inventory management integrated into its POS platform for just PKR 2,500 per month with a 14-day free trial."
+          answer: "The cost depends on features and business size. Hulm provides full inventory management integrated into its POS platform for just PKR 2,500 per month with a 90-day free trial."
         },
         {
           question: "Which inventory management system is best?",
@@ -1057,7 +1057,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "DATA-DRIVEN DECISIONS",
       headline: "Streamline Your Business with Hulm Reporting Module",
       subheadline: "Hulm's reporting module transforms raw transactional data into actionable insights that inspire performance, streamline operations, and optimize business strategies, all from one centralized, easy-to-use platform.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -1184,7 +1184,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "ONE-TAP ECOMMERCE",
       headline: "One-Tap Ecommerce Store - Turn Your Inventory into Online Sales",
       subheadline: "The only POS module that turns your entire business inventory into a professional e-commerce store with one single click. No developers, no hosting headaches, just your products live and ready to sell.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -1315,7 +1315,7 @@ export const appsData: Record<string, AppDetailData> = {
       badge: "SELL ANYWHERE ON ANY SMARTPHONE",
       headline: "Best Mobile POS System for Modern Business",
       subheadline: "Use a mobile device for supported retail, restaurant and service workflows. Payment options, live reporting and inventory access depend on your configuration.",
-      primaryCtaText: "Start 14-Day Free Trial",
+      primaryCtaText: "Start 90-Day Free Trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
       secondaryCtaText: "Contact Us",
       secondaryCtaLink: "/contact/"
@@ -1441,7 +1441,7 @@ export const appsData: Record<string, AppDetailData> = {
         },
         {
           question: "Is there a free trial?",
-          answer: "Yes! Get 14 days free with full access to all features. No credit card required to start."
+          answer: "Yes! Get 90 days free with full access to all features. No credit card required to start."
         }
       ]
     }

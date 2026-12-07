@@ -86,7 +86,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 </figure>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
-  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 14-Day Free Trial &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 90-Day Free Trial &rarr;</a>
   <a href="/industries/restaurant-pos/" class="blog-cta-outline">Explore Restaurant POS Software</a>
 </div>
 
@@ -740,7 +740,7 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
   </div>
 
   <div class="flex flex-wrap items-center gap-3">
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 14-Day Free Trial &rarr;</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 90-Day Free Trial &rarr;</a>
     <a href="/industries/restaurant-pos/" class="blog-cta-outline">Explore HulmPOS Restaurant Features</a>
   </div>
 </div>
@@ -862,10 +862,10 @@ export const restaurantFoodCostCalculatorBlog: SingleBlogData = {
 <div class="my-8 p-6 sm:p-8 rounded-2xl bg-[#0F2A26] text-white text-center shadow-xl border border-[#167c70]/20">
   <h3 class="text-xl sm:text-2xl font-bold !text-white mb-2">Better Cost Tracking. Smarter Menu Decisions.</h3>
   <p class="!text-white/85 text-xs sm:text-sm max-w-xl mx-auto mb-6 leading-relaxed font-normal">
-    Take control of your restaurant margins with Offline billing with auto cloud-sync. Start your 14-day free trial with HulmPOS today; subscriptions starting at PKR 2,500/month.
+    Take control of your restaurant margins with Offline billing with auto cloud-sync. Start your 90-day free trial with HulmPOS today; subscriptions starting at PKR 2,500/month.
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold">Start 14-Day Free Trial &rarr;</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold">Start 90-Day Free Trial &rarr;</a>
     <a href="/industries/restaurant-pos/" class="blog-cta-outline !bg-transparent !text-white !border-white/40 hover:!bg-white/10 hover:!border-white">Explore Restaurant POS</a>
   </div>
 </div>

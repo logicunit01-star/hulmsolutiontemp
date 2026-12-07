@@ -8,7 +8,8 @@ function prepareHtml(path: string, html: string) {
   if (path !== "/") return trimmed;
 
   return trimmed
-    .replaceAll("Start 14 Days Free Trail", "Start 14 Days Free Trial")
+    .replaceAll("Start 90 Days Free Trial", "Start 90 Days Free Trial")
+    .replaceAll("Start 90 Days Free Trial", "Start 90 Days Free Trial")
     .replaceAll(
       "https://app.hulmsolutions.com/\"",
       "https://app.hulmsolutions.com/Register\"",

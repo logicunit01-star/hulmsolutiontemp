@@ -61,7 +61,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
     },
     {
       question: "Is HulmPOS suitable for a small retail shop?",
-      answer: "Yes. HulmPOS is tailored specifically for independent retail shops, grocery stores, pharmacies, cafés, and multi-branch businesses. Subscriptions start at just Rs. 2,500 per month and include billing, cash management, barcode scanning, inventory tracking, and a 14-day free trial."
+      answer: "Yes. HulmPOS is tailored specifically for independent retail shops, grocery stores, pharmacies, cafés, and multi-branch businesses. Subscriptions start at just Rs. 2,500 per month and include billing, cash management, barcode scanning, inventory tracking, and a 90-day free trial."
     }
   ],
   contentHtml: `<p class="wp-block-paragraph font-normal">Your POS says Rs. 45,000 in sales. But your cash drawer has only Rs. 42,500. Where is the money?</p>
@@ -509,7 +509,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
     </p>
     <div class="flex flex-wrap items-center gap-3">
       <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn rounded-full !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold" style="background-color: #7AE582 !important; color: #0F2A26 !important; border-color: #7AE582 !important; text-decoration: none !important;">
-        Start 14-Day Free Trial &rarr;
+        Start 90-Day Free Trial &rarr;
       </a>
       <a href="/pricing/" class="blog-cta-outline rounded-full !bg-transparent !text-white !border-white/40 hover:!bg-white/10 hover:!border-white" style="background-color: transparent !important; color: #ffffff !important; border: 1.5px solid rgba(255, 255, 255, 0.4) !important; text-decoration: none !important;">
         View Pricing Plans
@@ -768,7 +768,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
           This calculator is an educational demonstration. In <a href="/features/" class="text-[#167c70] font-semibold underline">HulmPOS</a>, your cash sales and payment methods are tabulated automatically from counter transactions.
         </p>
         <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn w-full !bg-[#0F2A26] !text-white hover:!bg-[#167c70] text-xs font-bold text-center !rounded-xl !py-2.5">
-          Try HulmPOS 14 Days Free
+          Try HulmPOS 90 Days Free
         </a>
       </div>
     </div>
@@ -1235,7 +1235,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
       Is HulmPOS suitable for a small retail shop?
     </div>
     <div class="schema-faq-answer text-sm text-zinc-600 mt-2 leading-relaxed">
-      Yes. HulmPOS is tailored specifically for independent retail shops, grocery stores, pharmacies, cafés, and multi-branch businesses. Subscriptions start at just Rs. 2,500 per month and include billing, cash management, barcode scanning, inventory tracking, and a 14-day free trial.
+      Yes. HulmPOS is tailored specifically for independent retail shops, grocery stores, pharmacies, cafés, and multi-branch businesses. Subscriptions start at just Rs. 2,500 per month and include billing, cash management, barcode scanning, inventory tracking, and a 90-day free trial.
     </div>
   </div>
 </div>
@@ -1256,7 +1256,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
       <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn rounded-full !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] !border-[#7AE582] font-bold text-base px-8 py-3.5" style="background-color: #7AE582 !important; color: #0F2A26 !important; border-color: #7AE582 !important; text-decoration: none !important;">
-        Start Your 14-Day Free Trial
+        Start Your 90-Day Free Trial
       </a>
       <a href="/pricing/" class="blog-cta-outline rounded-full !bg-transparent !text-white !border-white/40 hover:!bg-white/10 hover:!border-white text-base px-6 py-3.5" style="background-color: transparent !important; color: #ffffff !important; border: 1.5px solid rgba(255, 255, 255, 0.4) !important; text-decoration: none !important;">
         View Pricing (From Rs. 2,500/mo)
@@ -1265,7 +1265,7 @@ export const cashDrawerManagementStartEndDayBlog: SingleBlogData = {
 
     <div class="pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-xs !text-zinc-300 font-normal" style="color: #d4d4d8 !important;">
       <span style="color: #d4d4d8 !important;">✓ No credit card required</span>
-      <span style="color: #d4d4d8 !important;">✓ 14-day full feature trial</span>
+      <span style="color: #d4d4d8 !important;">✓ 90-day full feature trial</span>
       <span style="color: #d4d4d8 !important;">✓ Quick 10-minute setup</span>
       <span style="color: #d4d4d8 !important;">✓ WhatsApp support: <a href="https://wa.me/923391119259" target="_blank" rel="noopener noreferrer" class="!text-emerald-400 font-semibold hover:underline" style="color: #34d399 !important; text-decoration: underline !important;">+92 339 111 9259</a></span>
     </div>

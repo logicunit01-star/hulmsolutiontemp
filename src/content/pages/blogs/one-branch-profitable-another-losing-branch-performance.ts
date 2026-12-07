@@ -593,7 +593,7 @@ export const oneBranchProfitableAnotherLosingBlog: SingleBlogData = {
     <p class="text-xs font-bold uppercase tracking-wider text-[#7AE582] mb-1">Centralized Branch Visibility</p>
     <p class="text-base sm:text-lg font-bold text-white m-0 leading-snug">Stop combining branch reports manually. Compare your business activity through one connected POS platform.</p>
   </div>
-  <a href="https://app.hulmsolutions.com/Register" class="inline-flex items-center justify-center rounded-full bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-bold text-xs sm:text-sm px-6 py-3 shrink-0 transition-colors !no-underline">Start 14-Day Free Trial &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="inline-flex items-center justify-center rounded-full bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-bold text-xs sm:text-sm px-6 py-3 shrink-0 transition-colors !no-underline">Start 90-Day Free Trial &rarr;</a>
 </div>
 
 <hr class="my-10 border-[#E4E2DA]" />
@@ -980,14 +980,14 @@ export const oneBranchProfitableAnotherLosingBlog: SingleBlogData = {
   </table>
 </figure>
 
-<p class="text-xs text-zinc-500 -mt-3 mb-6">Plan features and limits should be confirmed on the <a href="/pricing/" class="text-[#167c70] font-semibold underline">HulmPOS pricing</a> page before purchase. Start with a 14-day free trial to explore the system before subscribing.</p>
+<p class="text-xs text-zinc-500 -mt-3 mb-6">Plan features and limits should be confirmed on the <a href="/pricing/" class="text-[#167c70] font-semibold underline">HulmPOS pricing</a> page before purchase. Start with a 90-day free trial to explore the system before subscribing.</p>
 
 <!-- CTA 3: Final CTA -->
 <div class="my-10 p-7 sm:p-10 rounded-3xl bg-[#0F2A26] text-white text-center shadow-lg border border-[#167c70]/30">
   <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#167c70]/40 text-[#7AE582] mb-3">Stop Guessing Which Branch Is Performing Well</span>
   <h3 class="text-2xl sm:text-3xl font-bold !text-white mt-0 mb-3">Know which branch is growing, which needs attention and where your inventory is moving.</h3>
   <p class="text-white/80 text-sm max-w-xl mx-auto mb-6 leading-relaxed font-normal">
-    Manage every branch from one connected cloud POS platform in Pakistan, starting at Rs. 2,500/month with a 14-day free trial.
+    Manage every branch from one connected cloud POS platform in Pakistan, starting at Rs. 2,500/month with a 90-day free trial.
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
     <a href="https://app.hulmsolutions.com/Register" class="inline-flex items-center justify-center rounded-full bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-bold text-sm px-7 py-3 transition-colors !no-underline">Start Free Trial &rarr;</a>

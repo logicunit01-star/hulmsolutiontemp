@@ -39,7 +39,7 @@ const BUSINESS_TYPES = [
 
 export function UsaForm({
   formHeading = "Start your free trial",
-  formSubheading = "14 days free. No credit card. We reply by email and WhatsApp.",
+  formSubheading = "90 days free. No credit card. We reply by email and WhatsApp.",
 }: UsaFormProps) {
   const [formData, setFormData] = useState({
     name: "",

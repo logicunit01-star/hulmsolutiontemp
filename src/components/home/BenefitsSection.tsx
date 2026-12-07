@@ -131,7 +131,7 @@ export function BenefitsSection() {
               </a>
               <span className="flex items-center justify-center sm:justify-start gap-1.5 text-xs font-medium text-zinc-500">
                 <Check className="h-3.5 w-3.5 stroke-[2.5] text-[#167c70]" />
-                14-day free access &bull; No credit card required
+                90-day free access &bull; No credit card required
               </span>
             </div>
           </div>

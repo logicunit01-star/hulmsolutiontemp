@@ -67,7 +67,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
     },
     {
       question: "Does HulmPOS offer a free trial?",
-      answer: "Yes. HulmPOS offers a 14-day free trial so you can explore its supported features before purchasing a subscription."
+      answer: "Yes. HulmPOS offers a 90-day free trial so you can explore its supported features before purchasing a subscription."
     },
     {
       question: "Can I import my existing Excel product data?",
@@ -125,7 +125,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
   </p>
   <div class="flex flex-wrap items-center gap-3">
     <a href="/features/" class="blog-cta-btn">Explore HulmPOS Features &rarr;</a>
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-outline">Start 14-Day Free Trial</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-outline">Start 90-Day Free Trial</a>
   </div>
 </div>
 
@@ -687,7 +687,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
       <h3 class="text-2xl font-extrabold text-[#0F2A26] m-0">PKR 2,500<span class="text-sm font-medium text-zinc-500"> / month</span></h3>
     </div>
     <div class="flex flex-wrap gap-2.5 shrink-0">
-      <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 14-Day Free Trial &rarr;</a>
+      <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 90-Day Free Trial &rarr;</a>
       <a href="/pricing/" class="blog-cta-outline">View All Plans</a>
     </div>
   </div>
@@ -702,7 +702,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
     <div class="p-3 rounded-xl bg-white border border-[#E4E2DA] sm:col-span-2 lg:col-span-3">&check; <a href="/fbr-integrated-pos-pakistan/" class="text-[#167c70] font-semibold underline">FBR integration</a> for eligible Tier-1 businesses</div>
   </div>
   <p class="text-xs sm:text-sm text-zinc-600 m-0">
-    You also get a <strong>14-day free trial</strong> to explore the platform with <strong>no mandatory setup fee</strong> for standard plans. View all plans and features on <a href="/pricing/" class="text-[#167c70] font-bold underline">HulmPOS Pricing in Pakistan</a>.
+    You also get a <strong>90-day free trial</strong> to explore the platform with <strong>no mandatory setup fee</strong> for standard plans. View all plans and features on <a href="/pricing/" class="text-[#167c70] font-bold underline">HulmPOS Pricing in Pakistan</a>.
   </p>
 </div>
 
@@ -776,12 +776,12 @@ export const manageShopRemotelyBlog: SingleBlogData = {
             <span id="rrt-plan-price" class="font-mono text-sm font-extrabold text-[#7AE582]">PKR 2,500/mo</span>
           </div>
           <p id="rrt-plan-name" class="text-base font-bold text-white m-0">Starter Plan (1 User &bull; 1 Branch)</p>
-          <p id="rrt-plan-note" class="text-[11px] text-white/75 mt-1 mb-0">Includes 14-day free trial &bull; No mandatory setup fee</p>
+          <p id="rrt-plan-note" class="text-[11px] text-white/75 mt-1 mb-0">Includes 90-day free trial &bull; No mandatory setup fee</p>
         </div>
       </div>
 
       <div class="mt-4 pt-3 border-t border-[#E4E2DA] flex flex-wrap items-center justify-between gap-2">
-        <a href="https://app.hulmsolutions.com/Register" class="text-xs font-bold text-[#167c70] hover:underline">Start 14-Day Free Trial &rarr;</a>
+        <a href="https://app.hulmsolutions.com/Register" class="text-xs font-bold text-[#167c70] hover:underline">Start 90-Day Free Trial &rarr;</a>
         <a href="/contact/" class="text-xs font-semibold text-zinc-600 hover:text-[#0F2A26]">Book Live Demo</a>
       </div>
     </div>
@@ -819,7 +819,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
 
 <div class="my-8 p-6 rounded-2xl border border-[#167c70]/30 bg-[#FAF9F5]">
   <h3 class="text-xl font-bold text-[#0F2A26] mt-0 mb-3">Test HulmPOS With Your Actual Business</h3>
-  <p class="text-sm text-zinc-700 mb-3">During your <strong>14-day free trial</strong>:</p>
+  <p class="text-sm text-zinc-700 mb-3">During your <strong>90-day free trial</strong>:</p>
   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-zinc-700 pl-5 list-disc mb-4">
     <li>Add your own products.</li>
     <li>Explore the billing workflow.</li>
@@ -874,7 +874,7 @@ export const manageShopRemotelyBlog: SingleBlogData = {
   </div>
   <div class="schema-faq-section p-5 rounded-2xl border border-[#E4E2DA] bg-[#FAF9F5]">
     <strong class="schema-faq-question">10. Does HulmPOS offer a free trial?</strong>
-    <p class="schema-faq-answer">Yes. HulmPOS offers a 14-day free trial so you can explore its supported features before purchasing a subscription.</p>
+    <p class="schema-faq-answer">Yes. HulmPOS offers a 90-day free trial so you can explore its supported features before purchasing a subscription.</p>
   </div>
   <div class="schema-faq-section p-5 rounded-2xl border border-[#E4E2DA] bg-[#FAF9F5]">
     <strong class="schema-faq-question">11. Can I import my existing Excel product data?</strong>
@@ -904,14 +904,14 @@ export const manageShopRemotelyBlog: SingleBlogData = {
     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs text-left mb-7 max-w-xl mx-auto">
       <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white">&check; Starting at PKR 2,500/month</div>
       <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white">&check; 1 user &amp; 1 branch on Starter</div>
-      <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white">&check; 14-day free trial</div>
+      <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white">&check; 90-day free trial</div>
       <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white">&check; Cloud-based management</div>
       <div class="p-3 rounded-xl bg-white/10 border border-white/15 text-white col-span-2 sm:col-span-2">&check; Retail &amp; multi-branch support</div>
     </div>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
       <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn rounded-full !bg-[#7AE582] !text-[#0F2A26] hover:!bg-[#8ef095] font-bold text-sm sm:text-base px-8 py-3.5" style="background-color: #7AE582 !important; color: #0F2A26 !important; text-decoration: none !important;">
-        START YOUR 14-DAY FREE TRIAL &rarr;
+        START YOUR 90-DAY FREE TRIAL &rarr;
       </a>
       <a href="/" class="blog-cta-outline rounded-full !bg-transparent !text-white !border-white/40 hover:!bg-white/10 text-sm sm:text-base px-6 py-3.5" style="background-color: transparent !important; color: #ffffff !important; border: 1.5px solid rgba(255, 255, 255, 0.4) !important; text-decoration: none !important;">
         Visit HulmPOS Website

@@ -150,7 +150,7 @@ export function buildLlmsTxt(): string {
     "",
     "Key facts:",
     `- Product: Hulm POS, cloud POS software with web access and a mobile POS; sign up at ${contactInfo.signupUrl}`,
-    `- Pricing (Pakistan, listed on ${url("/pricing/")}): ${plans}. 14-day free trial, no credit card required.`,
+    `- Pricing (Pakistan, listed on ${url("/pricing/")}): ${plans}. 90-day free trial, no credit card required.`,
     "- Compliance: FBR-integrated invoicing for eligible Pakistani businesses; ZATCA Phase 1 and 2 e-invoicing support for Saudi Arabia.",
     "- Markets: Pakistan (head office in Karachi), Saudi Arabia, UAE, Qatar and the USA.",
     `- Contact: ${contactInfo.email}, ${contactInfo.phoneDisplay} (WhatsApp), ${contactInfo.address.display}`,

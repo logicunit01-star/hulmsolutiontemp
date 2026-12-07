@@ -131,7 +131,7 @@ export default function PosHardwarePage() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white shadow-sm px-7 h-12 text-sm font-semibold">
               <a href={contactInfo.signupUrl} target="_blank" rel="noreferrer">
-                Start 14-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                Start 90-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full border-[#E4E2DA] hover:bg-[#F7F6F2] h-12 px-6 text-sm font-semibold">
@@ -214,7 +214,7 @@ export default function PosHardwarePage() {
 
       <FinalCta
         heading="Start selling on the hardware you already have"
-        subheading="Try Hulm POS for 14 days on your own computer, printer and scanner."
+        subheading="Try Hulm POS for 90 days on your own computer, printer and scanner."
         badge="No special hardware required"
       />
     </div>

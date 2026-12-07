@@ -10,7 +10,7 @@ export const featuresContent = {
     headline: "Complete POS Software Features for Modern Businesses",
     description:
       "Hulm POS software features connect billing, products, inventory, customers, staff permissions and sales reporting in one point of sale workflow for retail stores, restaurants and other growing businesses.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Book a Demo", href: "/contact/" },
   },
   core: {

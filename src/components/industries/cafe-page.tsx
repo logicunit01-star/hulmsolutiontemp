@@ -504,7 +504,7 @@ const pricingPlans = [
       "Customer records",
       "Daily sales reports",
     ],
-    ctaText: "Start 14-Day Free Trial",
+    ctaText: "Start 90-Day Free Trial",
     ctaLink: "https://app.hulmsolutions.com/Register",
   },
   {
@@ -523,7 +523,7 @@ const pricingPlans = [
       "Additional management capabilities",
       "Advanced reporting & exports",
     ],
-    ctaText: "Start 14-Day Free Trial",
+    ctaText: "Start 90-Day Free Trial",
     ctaLink: "https://app.hulmsolutions.com/Register",
   },
   {
@@ -542,7 +542,7 @@ const pricingPlans = [
       "Priority customer support",
       "Consolidated chain analytics",
     ],
-    ctaText: "Start 14-Day Free Trial",
+    ctaText: "Start 90-Day Free Trial",
     ctaLink: "https://app.hulmsolutions.com/Register",
   },
   {
@@ -668,7 +668,7 @@ const cafeFaqItems: FaqDetailsItem[] = [
   },
   {
     q: "Is there a free trial of HulmPOS?",
-    a: "Yes. HulmPOS offers a 14-day free trial so you can explore its features before selecting a subscription. No credit card is required at signup.",
+    a: "Yes. HulmPOS offers a 90-day free trial so you can explore its features before selecting a subscription. No credit card is required at signup.",
   },
 ];
 
@@ -878,7 +878,7 @@ export function CafePageContent() {
               {/* Pricing Subtext Badge */}
               <div className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FAF9F5] border border-[#E4E2DA] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#0F2A26] self-start shadow-2xs">
                 <span className="flex h-2 w-2 rounded-full bg-emerald-500" />
-                <span>Starting at PKR 2,500/month &bull; 14-Day Free Trial</span>
+                <span>Starting at PKR 2,500/month &bull; 90-Day Free Trial</span>
               </div>
 
               {/* Action Buttons */}
@@ -905,7 +905,7 @@ export function CafePageContent() {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#167c70] shrink-0" />
-                  <span>14-Day Free Trial</span>
+                  <span>90-Day Free Trial</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#167c70] shrink-0" />
@@ -1064,7 +1064,7 @@ export function CafePageContent() {
                 <div className="mt-4 pt-3.5 sm:mt-5 sm:pt-4 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
                   <span>Starts at PKR 2,500/month</span>
                   <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer" className="font-bold text-[#167c70] hover:text-[#0F2A26] transition-colors flex items-center gap-1">
-                    Try it free for 14 days <ArrowRight className="h-3 w-3" />
+                    Try it free for 90 days <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
               </div>
@@ -1118,7 +1118,7 @@ export function CafePageContent() {
                     href="https://app.hulmsolutions.com/Register"
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#167c70] hover:text-[#0F2A26] transition-colors shrink-0 group"
                   >
-                    <span>Start 14-day free trial</span>
+                    <span>Start 90-day free trial</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -1646,7 +1646,7 @@ export function CafePageContent() {
                       {type.isCtaCard ? (
                         <Button asChild size="sm" className="w-full rounded-xl bg-[#7AE582] hover:bg-white text-[#0F2A26] font-bold text-xs h-9">
                           <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer">
-                            Start 14-Day Free Trial
+                            Start 90-Day Free Trial
                             <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                           </Link>
                         </Button>
@@ -1682,7 +1682,7 @@ export function CafePageContent() {
             <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
               <Button asChild size="lg" className="rounded-full bg-[#7AE582] text-[#0F2A26] hover:bg-white font-bold px-6 h-11 text-xs sm:text-sm">
                 <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer">
-                  Start Your 14-Day Free Trial
+                  Start Your 90-Day Free Trial
                   <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               </Button>
@@ -1972,7 +1972,7 @@ export function CafePageContent() {
                 Not sure which plan is right for your cafe?
               </p>
               <p className="mt-1 text-xs sm:text-sm text-zinc-600">
-                Start with a 14-day free trial and explore HulmPOS before choosing a subscription. No credit card required.
+                Start with a 90-day free trial and explore HulmPOS before choosing a subscription. No credit card required.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -2060,7 +2060,7 @@ export function CafePageContent() {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <Button asChild size="sm" className="rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white text-xs font-semibold">
                 <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer">
-                  Test in 14-Day Free Trial
+                  Test in 90-Day Free Trial
                   <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Link>
               </Button>
@@ -2181,7 +2181,7 @@ export function CafePageContent() {
                   Start Managing Your Cafe with HulmPOS Today
                 </p>
                 <p className="mt-1 text-xs sm:text-sm text-white/80">
-                  Get a 14-day free trial and discover a smarter way to manage your cafe.
+                  Get a 90-day free trial and discover a smarter way to manage your cafe.
                 </p>
                 <p className="mt-2 text-sm sm:text-base font-extrabold text-[#7AE582]">
                   Starting at PKR 2,500/month.
@@ -2190,7 +2190,7 @@ export function CafePageContent() {
                 <div className="mt-5 sm:mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                   <Button asChild size="lg" className="rounded-full bg-[#7AE582] text-[#0F2A26] hover:bg-white font-bold shadow-md h-11 sm:h-12 px-6 sm:px-7 text-xs sm:text-sm">
                     <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noreferrer">
-                      Start Your Free 14-Day Trial
+                      Start Your Free 90-Day Trial
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>

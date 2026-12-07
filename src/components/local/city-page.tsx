@@ -58,7 +58,7 @@ export function CityLandingPage({ page }: { page: CityPage }) {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="rounded-full bg-[#0F2A26] hover:bg-[#167c70] text-white shadow-sm px-7 h-12 text-sm font-semibold">
               <a href={contactInfo.signupUrl} target="_blank" rel="noreferrer">
-                Start 14-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                Start 90-Day Free Trial <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
           </div>

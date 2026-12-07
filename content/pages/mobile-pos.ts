@@ -167,13 +167,13 @@ export const mobilePosContent: StandardPageContent = {
         { q: "Q5: Can I use HULM POS on Android and iOS?", a: "Yes, our mobile POS is available on both Android and iOS devices." },
         { q: "Q6: Do I need internet to use mobile POS?", a: "Yes, an internet connection (Wi-Fi or mobile data) is required to sync transactions in real-time." },
         { q: "Q7: What payment methods can I accept?", a: "You can accept cards, cash, digital wallets, and custom payment types." },
-        { q: "Q8: Is there a free trial?", a: "Yes, we offer a 14-day free trial." }
+        { q: "Q8: Is there a free trial?", a: "Yes, we offer a 90-day free trial." }
       ]
     },
     {
       type: "final-cta",
       heading: "Ready to Transform Your Business?",
-      subheading: "Join 150+ businesses using the best mobile POS system. Start your 14-day free trial today.",
+      subheading: "Join 150+ businesses using the best mobile POS system. Start your 90-day free trial today.",
       buttons: [
         { label: "Start for free", href: "/register" },
         { label: "Talk to sales", href: "/contact" }

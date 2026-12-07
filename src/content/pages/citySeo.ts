@@ -45,7 +45,7 @@ export const cityPages: Record<string, CityPage> = {
     region: "Sindh",
     title: "POS Software in Karachi | Cloud POS & Billing – Hulm",
     description:
-      "POS software in Karachi for retail, restaurants and pharmacies. Manage billing, inventory and branches with Hulm POS. Start your 14-day free trial.",
+      "POS software in Karachi for retail, restaurants and pharmacies. Manage billing, inventory and branches with Hulm POS. Start your 90-day free trial.",
     eyebrow: "Made in Karachi",
     h1: "POS Software in Karachi That Makes Business Management Easier",
     intro:
@@ -143,7 +143,7 @@ export const cityPages: Record<string, CityPage> = {
       },
       {
         q: "Does Hulm POS provide a free trial?",
-        a: "Yes. Hulm POS offers a 14-day free trial so you can explore the system before choosing a subscription.",
+        a: "Yes. Hulm POS offers a 90-day free trial so you can explore the system before choosing a subscription.",
       },
       {
         q: "Does Hulm POS work for restaurants and cafes?",
@@ -157,7 +157,7 @@ export const cityPages: Record<string, CityPage> = {
       },
     ],
     ctaHeading: "Ready to Make Your Business Management Easier?",
-    ctaSubheading: "Stop depending on disconnected spreadsheets, paper records and complicated manual billing. Start with Hulm POS for PKR 2,500/month and explore it with a 14-day free trial.",
+    ctaSubheading: "Stop depending on disconnected spreadsheets, paper records and complicated manual billing. Start with Hulm POS for PKR 2,500/month and explore it with a 90-day free trial.",
   },
 
   lahore: {
@@ -240,12 +240,12 @@ export const cityPages: Record<string, CityPage> = {
       },
       {
         q: "How much does a POS system cost in Lahore?",
-        a: "Hulm plans start at PKR 2,500 per month, with a 14-day free trial and no credit card required.",
+        a: "Hulm plans start at PKR 2,500 per month, with a 90-day free trial and no credit card required.",
         link: pricing,
       },
     ],
     ctaHeading: "Run your Lahore business on Hulm POS",
-    ctaSubheading: "Start a 14-day free trial, or contact our team for your store or restaurant.",
+    ctaSubheading: "Start a 90-day free trial, or contact our team for your store or restaurant.",
   },
 
   islamabad: {
@@ -328,12 +328,12 @@ export const cityPages: Record<string, CityPage> = {
       },
       {
         q: "How much does a POS system cost in Islamabad?",
-        a: "Hulm plans start at PKR 2,500 per month, with a 14-day free trial and no credit card required.",
+        a: "Hulm plans start at PKR 2,500 per month, with a 90-day free trial and no credit card required.",
         link: pricing,
       },
     ],
     ctaHeading: "Run your Islamabad or Rawalpindi business on Hulm POS",
-    ctaSubheading: "Start a 14-day free trial, or contact our team for your store or restaurant.",
+    ctaSubheading: "Start a 90-day free trial, or contact our team for your store or restaurant.",
   },
 };
 

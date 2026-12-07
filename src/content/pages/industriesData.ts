@@ -173,7 +173,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Retail & Supermarket POS",
       "headline": "Retail Store POS System",
       "description": "Stop worrying about missing stock, manual FBR reports, or dropped barcode scans. From supermarkets to boutique clothing stores, Hulm is built for the chaos of high-speed retail.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -274,7 +274,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Hospitality & Dining POS",
       "headline": "Restaurant POS Software: The Complete Point of Sale System for Pakistani Restaurants",
       "description": "Hulm is a cloud-based restaurant POS system built for the rush, with digital floor plans, KOT routing, split bills, and FBR integration designed specifically for Pakistani restaurants.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -377,7 +377,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Healthcare & Pharmacy POS",
       "headline": "Pharmacy Point of Sale (POS) Systems",
       "description": "Hulm is built for the precision a medical store demands. Automate batch tracking, expiry date alerts, generic salt substitutions, and FBR-integrated billing.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -466,7 +466,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Manufacturing & Industrial POS",
       "headline": "Manufacturing Industry POS System",
       "description": "Streamline sales, track inventory, and boost customer satisfaction with our Manufacturing Industry POS System, perfect for production units, warehouses, and factories.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -576,7 +576,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Showroom & Home Decor POS",
       "headline": "Best POS System For Furniture Store",
       "description": "Furniture POS is a specialized point-of-sale system designed to streamline sales, manage inventory, and enhance customer service in furniture showrooms and stores.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -678,7 +678,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Hardware & Electronics POS",
       "headline": "Electric Store POS System",
       "description": "Electronics POS is a specialized point-of-sale system designed to streamline sales, track serialized appliances, manage warranties, and optimize inventory for electric stores.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -780,7 +780,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Fashion & Apparel POS",
       "headline": "Clothing Store POS System",
       "description": "Clothing POS is an advanced point-of-sale solution designed to simplify size-color matrix inventory, speed up checkouts, print custom tags, and optimize sales for clothing and fashion stores.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -882,7 +882,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Cafe & Coffee Shop POS",
       "headline": "Cafe POS System Best POS for Cafe Management",
       "description": "Streamline sales, track inventory, and boost customer satisfaction with our Cafe POS System, perfect for fast-paced coffee shops and cafes.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -998,7 +998,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Toy & Hobby Retail POS",
       "headline": "Toy Store POS System & Software in Pakistan",
       "description": "Streamline sales, track inventory, and boost customer satisfaction with our Toys Store POS System, perfect for busy holiday seasons and growing your toy business effortlessly.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -1124,7 +1124,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Bakery & Patisserie POS",
       "headline": "Hulm Bakery POS System The Secret Ingredient to Your Bakery’s Success",
       "description": "Deliver speed, precision, and delightful experiences, from custom cake requests to morning rush-hour service with our specialized bakery point-of-sale software.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -1250,7 +1250,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Jewelry & Precious Metals POS",
       "headline": "Best Jewelry POS System & Software",
       "description": "Streamline sales, manage precious metals inventory, and delight customers with our Jewelry POS System, specifically tailored for jewelry stores and luxury boutiques.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"
@@ -1373,7 +1373,7 @@ export const industriesData: Record<string, IndustryData> = {
       "badge": "Salon, Spa & Wellness POS",
       "headline": "Salon & Spa POS | Salon POS System and Software",
       "description": "Manage your entire salon or spa with our smart, easy-to-use salon POS system: online appointment scheduling, fast billing, automated stylist commissions, and retail product sales.",
-      "primaryCtaText": "Start Free 14-Day Trial",
+      "primaryCtaText": "Start Free 90-Day Trial",
       "primaryCtaLink": "https://app.hulmsolutions.com/Register",
       "secondaryCtaText": "Contact Us",
       "secondaryCtaLink": "/contact/"

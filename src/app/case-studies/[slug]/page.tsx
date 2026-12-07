@@ -439,7 +439,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                   className="w-full bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-semibold text-xs h-10 rounded-full shadow-sm transition-colors"
                 >
                   <Link href="https://app.hulmsolutions.com/Register">
-                    Start Free 14-Day Trial
+                    Start Free 90-Day Trial
                   </Link>
                 </Button>
                 <div className="mt-3 text-center">

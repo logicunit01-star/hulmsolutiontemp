@@ -69,7 +69,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
     },
     {
       question: "How much does HulmPOS cost?",
-      answer: "HulmPOS Starter starts at PKR 2,500/month for 1 user and 1 branch with billing, inventory, and native FBR integration. The Growth plan starts at PKR 5,500/month for 5 users and 2 branches, while the Business plan starts at PKR 11,000/month for 10 users and 5 branches. A 14-day free trial is available."
+      answer: "HulmPOS Starter starts at PKR 2,500/month for 1 user and 1 branch with billing, inventory, and native FBR integration. The Growth plan starts at PKR 5,500/month for 5 users and 2 branches, while the Business plan starts at PKR 11,000/month for 10 users and 5 branches. A 90-day free trial is available."
     },
     {
       question: "Does HulmPOS support multiple branches?",
@@ -118,7 +118,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
 </figure>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
-  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 14-Day Free Trial &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start 90-Day Free Trial &rarr;</a>
   <a href="/pricing/" class="blog-cta-outline">View HulmPOS Pricing Plans</a>
 </div>
 
@@ -1019,7 +1019,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
         <li><strong>Native FBR Tier-1 integration</strong> for eligible businesses in Pakistan.</li>
       </ul>
     </div>
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn text-center text-xs">Start 14-Day Free Trial</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn text-center text-xs">Start 90-Day Free Trial</a>
   </div>
 
   <div class="p-6 rounded-2xl border-2 border-[#167c70] bg-[#FAF9F5] flex flex-col justify-between shadow-sm relative">
@@ -1059,7 +1059,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
 </div>
 
 <p class="wp-block-paragraph text-center text-xs text-zinc-500">
-  All plans include a <strong>14-day free trial</strong> with zero credit card required. <a href="/pricing/" class="text-[#167c70] font-semibold underline underline-offset-2">See full plan features &rarr;</a>
+  All plans include a <strong>90-day free trial</strong> with zero credit card required. <a href="/pricing/" class="text-[#167c70] font-semibold underline underline-offset-2">See full plan features &rarr;</a>
 </p>
 
 <h2 class="wp-block-heading" id="which-pos-better-for-inventory-management">7. Which POS Is Better for Inventory Management?</h2>
@@ -1367,7 +1367,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
     </p>
 
     <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E4E2DA]">
-      <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn text-xs">Start Your 14-Day Free Trial &rarr;</a>
+      <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn text-xs">Start Your 90-Day Free Trial &rarr;</a>
       <a href="https://wa.me/923391119259" target="_blank" rel="noopener noreferrer" class="blog-cta-outline text-xs">
         Ask an Expert on WhatsApp
       </a>
@@ -1546,7 +1546,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
   </p>
   <div class="flex flex-wrap items-center justify-center gap-3">
     <a href="https://app.hulmsolutions.com/Register" class="bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-bold px-6 py-3 rounded-full text-xs transition-colors">
-      Start 14-Day Free Trial
+      Start 90-Day Free Trial
     </a>
     <a href="https://wa.me/923391119259" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-full text-xs border border-white/20 transition-colors">
       Book a WhatsApp Demo
@@ -1643,7 +1643,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
       How much does HulmPOS cost?
     </div>
     <div class="schema-faq-answer text-sm text-zinc-600 mt-2 leading-relaxed">
-      HulmPOS Starter starts at PKR 2,500/month for 1 user and 1 branch with billing, inventory, and native FBR integration. The Growth plan starts at PKR 5,500/month for 5 users and 2 branches, while the Business plan starts at PKR 11,000/month for 10 users and 5 branches. A 14-day free trial is available.
+      HulmPOS Starter starts at PKR 2,500/month for 1 user and 1 branch with billing, inventory, and native FBR integration. The Growth plan starts at PKR 5,500/month for 5 users and 2 branches, while the Business plan starts at PKR 11,000/month for 10 users and 5 branches. A 90-day free trial is available.
     </div>
   </div>
 
@@ -1700,7 +1700,7 @@ export const cloudPosVsDesktopPosBlog: SingleBlogData = {
   </div>
   <div class="flex flex-wrap items-center justify-center gap-4">
     <a href="https://app.hulmsolutions.com/Register" class="bg-[#7AE582] hover:bg-[#8ef095] text-[#0F2A26] font-bold px-7 py-3.5 rounded-full text-xs sm:text-sm shadow-sm transition-colors">
-      Start Your 14-Day Free Trial
+      Start Your 90-Day Free Trial
     </a>
     <a href="https://wa.me/923391119259" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3.5 rounded-full text-xs sm:text-sm border border-white/20 transition-colors">
       WhatsApp: +92 339 111 9259

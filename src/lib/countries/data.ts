@@ -89,7 +89,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     ],
     "meta": {
       "title": "POS Software in Saudi Arabia | ZATCA-Ready Cloud POS | Hulm",
-      "description": "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 14-day free trial."
+      "description": "Cloud POS system for Saudi businesses: fast SAR billing, ZATCA Phase 2 e-invoicing support, live inventory and multi-branch control. Start a 90-day free trial."
     },
     "hero": {
       "h1": "POS Software in Saudi Arabia: ZATCA-Ready Cloud Point of Sale",
@@ -101,7 +101,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
     "copy": {
       "overviewHeading": "What is the best POS software in Saudi Arabia?",
       "overview": [
-        "The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, from SAR 110 per month with a 14-day free trial and no credit card.",
+        "The best POS software for a Saudi business issues ZATCA Phase 2 e-invoices, bills in SAR with 15% VAT, prints Arabic and English receipts, tracks inventory live and manages several branches from one dashboard. Hulm POS is a cloud point of sale system that covers all five, from SAR 110 per month with a 90-day free trial and no credit card.",
         "Whether you run one shop in Riyadh or branches in Jeddah and Dammam, Hulm gives you one cloud POS system to bill in riyals, issue compliant e-invoices, track stock live and run every counter from a single screen."
       ],
       "whyHeading": "Why Saudi businesses outgrow manual billing and basic POS tools",
@@ -211,13 +211,13 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       "Role-Based User Permissions",
       "Detailed Sales & Margin Analytics",
       "Dedicated Support Aligned with Riyadh Hours",
-      "14-Day Free Trial with No Credit Card",
+      "90-Day Free Trial with No Credit Card",
       "Rapid Setup Assistance"
     ],
     "faqs": [
       {
         "question": "What is the best POS software in Saudi Arabia?",
-        "answer": "One that supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reports. Hulm POS combines these in one cloud system with a 14-day free trial."
+        "answer": "One that supports ZATCA Phase 2 e-invoicing, SAR billing with 15% VAT, Arabic and English receipts, live inventory and multi-branch reports. Hulm POS combines these in one cloud system with a 90-day free trial."
       },
       {
         "question": "Does Hulm POS support ZATCA Phase 2 e-invoicing?",
@@ -225,7 +225,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "How much does POS software cost in Saudi Arabia?",
-        "answer": "Cloud POS usually runs on a monthly subscription. Hulm starts at SAR 110 per month, excluding 15% VAT, with a 14-day free trial. Printers and scanners are extra and optional."
+        "answer": "Cloud POS usually runs on a monthly subscription. Hulm starts at SAR 110 per month, excluding 15% VAT, with a 90-day free trial. Printers and scanners are extra and optional."
       },
       {
         "question": "Can I use Hulm in Arabic?",
@@ -420,7 +420,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "How do I start a free trial in the UAE?",
-        "answer": "Register for the 14-day free trial (no credit card required), verify your account by email, choose the apps you need and log in with the credentials sent to you. You can also book a live demo on WhatsApp."
+        "answer": "Register for the 90-day free trial (no credit card required), verify your account by email, choose the apps you need and log in with the credentials sent to you. You can also book a live demo on WhatsApp."
       },
       {
         "question": "Is a cloud POS system in the UAE secure?",
@@ -595,7 +595,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "What is the best POS for a restaurant?",
-        "answer": "A restaurant POS system should handle tables, modifiers, split checks, tips and kitchen tickets without slowing service. Compare those features and total monthly cost. Hulm offers a 14-day free trial to test them."
+        "answer": "A restaurant POS system should handle tables, modifiers, split checks, tips and kitchen tickets without slowing service. Compare those features and total monthly cost. Hulm offers a 90-day free trial to test them."
       },
       {
         "question": "Do you have a bar, coffee shop or food truck POS system?",
@@ -611,7 +611,7 @@ export const COUNTRIES_DATA: Record<string, CountryData> = {
       },
       {
         "question": "How much does a small business POS system cost?",
-        "answer": "Hulm plans start at $25 per month with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional."
+        "answer": "Hulm plans start at $25 per month with a 90-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional."
       },
       {
         "question": "Do I need a touch screen POS system?",

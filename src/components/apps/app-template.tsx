@@ -108,7 +108,7 @@ export function AppTemplate({ appSlug }: AppTemplateProps) {
                   className="w-full sm:w-auto bg-[#0F2A26] text-white hover:bg-[#167c70]"
                 >
                   <Link href={hero.primaryCtaLink || "https://app.hulmsolutions.com/Register"}>
-                    <span>{hero.primaryCtaText || "Start 14-Day Free Trial"}</span>
+                    <span>{hero.primaryCtaText || "Start 90-Day Free Trial"}</span>
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>

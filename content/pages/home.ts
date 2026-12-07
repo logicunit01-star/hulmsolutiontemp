@@ -38,7 +38,7 @@ export const homeContent = {
   seo: {
     title: "POS | Best POS Software | Point of Sale Systems in Pakistan",
     description:
-      "Best POS software in Pakistan for shops, restaurants & pharmacies. FBR-integrated Point of sale system from PKR 2,500/month. Free 14-day trial.",
+      "Best POS software in Pakistan for shops, restaurants & pharmacies. FBR-integrated Point of sale system from PKR 2,500/month. Free 90-day trial.",
     ogImage: "/images/uploads/2026/06/hero-image-hulm.webp",
   },
   hero: {
@@ -46,7 +46,7 @@ export const homeContent = {
     headline: "Best POS Software in Pakistan to run sales, stock & every branch",
     description:
       "Hulm POS is cloud-based point of sale software in Pakistan with dedicated editions for restaurants, retail and pharmacies. Bill faster, track stock, manage customer and supplier ledgers, control purchasing and issue FBR-integrated invoices from one system. Plans start from PKR 2,500/month per user.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Watch a Demo", href: "https://www.youtube.com/watch?v=NNwtC-uayeY" },
     proof: [
       "FBR-integrated invoices",
@@ -329,12 +329,12 @@ export const homeContent = {
       },
       {
         q: "How much does POS software cost in Pakistan?",
-        a: "Hulm POS starts at PKR 2,500 per month with a 14-day free trial and no setup fee. Higher plans add more users, branches and operational apps.",
+        a: "Hulm POS starts at PKR 2,500 per month with a 90-day free trial and no setup fee. Higher plans add more users, branches and operational apps.",
         link: { label: "Pricing plans", href: "/pricing/" },
       },
       {
         q: "Is there free POS software in Pakistan?",
-        a: "Reliable, cloud-based POS software requires secure hosting, regular updates, and local support, so true business-grade POS is not completely free. However, Hulm POS offers a free 14-day trial and no credit card required, allowing you to test billing and stock management before subscribing from PKR 2,500/month.",
+        a: "Reliable, cloud-based POS software requires secure hosting, regular updates, and local support, so true business-grade POS is not completely free. However, Hulm POS offers a free 90-day trial and no credit card required, allowing you to test billing and stock management before subscribing from PKR 2,500/month.",
         link: { label: "Pricing plans", href: "/pricing/" },
       },
       {
@@ -381,7 +381,7 @@ export const homeContent = {
       },
       {
         q: "Is there a free trial?",
-        a: "Yes. You can start a 14-day free trial, with no credit card required, to test Hulm with your own products.",
+        a: "Yes. You can start a 90-day free trial, with no credit card required, to test Hulm with your own products.",
       },
     ],
   },
@@ -389,22 +389,22 @@ export const homeContent = {
     eyebrow: "Ready when you are",
     heading: "Run billing, stock, and FBR invoices from one system.",
     description:
-      "Try Hulm Point of Sale for 14 days, or speak with our team in Pakistan about your branches, inventory and FBR requirements.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+      "Try Hulm Point of Sale for 90 days, or speak with our team in Pakistan about your branches, inventory and FBR requirements.",
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Watch a Demo", href: "https://www.youtube.com/watch?v=NNwtC-uayeY" },
   },
   atGlance: {
     eyebrow: "At a glance",
     heading: "Hulm POS at a glance",
     description:
-      "Hulm POS is cloud-based point of sale software by Hulm Solutions, Karachi, Pakistan, with editions for restaurants and cafes (tables, kitchen board, recipes, wastage, stock counts), retail and wholesale (billing, price lists, packs, customer ledgers, salesman performance) and pharmacies (counter billing, packs and units, distributor ledgers, purchase orders, GRN and return notes). Includes FBR-integrated invoicing with QR codes. Pricing from PKR 2,500 per month per user with a 14-day free trial.",
+      "Hulm POS is cloud-based point of sale software by Hulm Solutions, Karachi, Pakistan, with editions for restaurants and cafes (tables, kitchen board, recipes, wastage, stock counts), retail and wholesale (billing, price lists, packs, customer ledgers, salesman performance) and pharmacies (counter billing, packs and units, distributor ledgers, purchase orders, GRN and return notes). Includes FBR-integrated invoicing with QR codes. Pricing from PKR 2,500 per month per user with a 90-day free trial.",
     badges: [
       "FBR-integrated invoices",
       "Multi-branch inventory",
       "Retail, restaurant & pharmacy editions",
       "Customer & vendor ledgers",
       "Offline billing with auto cloud-sync",
-      "From PKR 2,500/month · Free 14-day trial",
+      "From PKR 2,500/month · Free 90-day trial",
     ],
   },
 } as const;

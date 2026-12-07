@@ -276,7 +276,7 @@ const compareCards = [
     name: "Hulm POS",
     highlighted: true,
     summary:
-      "Flat monthly plans from $25. Runs in any browser with offline mode; when online, your data syncs automatically. Card payments through your payment provider. 14-day free trial, no card.",
+      "Flat monthly plans from $25. Runs in any browser with offline mode; when online, your data syncs automatically. Card payments through your payment provider. 90-day free trial, no card.",
   },
   {
     name: "Square",
@@ -497,7 +497,7 @@ export const usaFaqs: FaqDetailsItem[] = [
   },
   {
     q: "What is the best POS for a restaurant?",
-    a: "A restaurant POS system should handle tables, modifiers, split checks, tips and kitchen tickets without slowing service. Compare those features and total monthly cost. Hulm offers a 14-day free trial to test them.",
+    a: "A restaurant POS system should handle tables, modifiers, split checks, tips and kitchen tickets without slowing service. Compare those features and total monthly cost. Hulm offers a 90-day free trial to test them.",
   },
   {
     q: "Do you have a bar, coffee shop or food truck POS system?",
@@ -513,7 +513,7 @@ export const usaFaqs: FaqDetailsItem[] = [
   },
   {
     q: "How much does a small business POS system cost?",
-    a: "Hulm plans start at $25 per month with a 14-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional.",
+    a: "Hulm plans start at $25 per month with a 90-day free trial and no card. Card processing fees are set by your payment provider, and hardware is optional.",
   },
   {
     q: "Do I need a touch screen POS system?",
@@ -626,7 +626,7 @@ export function UsaLandingPage() {
 
       {/* 1. TOP ANNOUNCEMENT STRIP */}
       <div className="bg-[#081A35] text-white py-2.5 px-4 text-center text-xs sm:text-[13px] font-medium border-b border-white/10">
-        14-day free trial &middot; No credit card &middot; Month-to-month plans &middot; Setup help by phone, chat and WhatsApp
+        90-day free trial &middot; No credit card &middot; Month-to-month plans &middot; Setup help by phone, chat and WhatsApp
       </div>
 
       {/* 2. HERO SECTION — Starry Navy & Bottom Stripes */}
@@ -674,7 +674,7 @@ export function UsaLandingPage() {
                   size="lg"
                   className="min-h-[48px] bg-[#B91C1C] hover:bg-[#991B1B] text-white font-bold rounded-lg px-7 text-sm shadow-md transition-colors"
                 >
-                  <a href="#trial-form">Start 14-day free trial</a>
+                  <a href="#trial-form">Start 90-day free trial</a>
                 </Button>
 
                 <Button
@@ -746,7 +746,7 @@ export function UsaLandingPage() {
               What is the best POS system for a small business?
             </h2>
             <p className="text-sm sm:text-[15px] leading-relaxed text-slate-700 mb-5">
-              The best POS system for a small business is cloud based, easy to learn and billed monthly without a long contract. It should handle fast checkout, inventory, sales tax by location, customer records and reports on a touch screen, tablet or phone, and it should grow when you open a second store. Hulm POS covers all of this from $25 per month with a 14-day free trial.
+              The best POS system for a small business is cloud based, easy to learn and billed monthly without a long contract. It should handle fast checkout, inventory, sales tax by location, customer records and reports on a touch screen, tablet or phone, and it should grow when you open a second store. Hulm POS covers all of this from $25 per month with a 90-day free trial.
             </p>
 
             <h3 className="text-base sm:text-lg font-bold text-[#0F2749] mb-3">
@@ -1550,7 +1550,7 @@ export function UsaLandingPage() {
               Ready to run your U.S. stores on one cloud POS?
             </h2>
             <p className="text-sm sm:text-base text-slate-300 mb-6">
-              14 days free. No credit card. Month-to-month plans.
+              90 days free. No credit card. Month-to-month plans.
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <Button

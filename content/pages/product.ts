@@ -16,7 +16,7 @@ export const productContent = {
     headline: "One POS platform for every part of the sale",
     description:
       "Connect checkout, stock, purchasing, customers and reporting in one workspace so your team can move faster without losing operational control.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Book a Product Demo", href: "/contact/" },
     proof: ["One connected workspace", "Multi-branch visibility", "FBR integration available"],
   },
@@ -189,8 +189,8 @@ export const productContent = {
     eyebrow: "Start with the workflow in front of you",
     heading: "See how Hulm connects the work behind every sale",
     description:
-      "Try the product for 14 days or book a guided walkthrough around your team, branches and operational needs.",
-    primaryCta: { label: "Start 14-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
+      "Try the product for 90 days or book a guided walkthrough around your team, branches and operational needs.",
+    primaryCta: { label: "Start 90-Day Free Trial", href: "https://app.hulmsolutions.com/Register" },
     secondaryCta: { label: "Book a Product Demo", href: "/contact/" },
   },
 } as const;

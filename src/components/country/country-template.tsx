@@ -176,7 +176,7 @@ export function CountryTemplate({ countryKey }: CountryTemplateProps) {
                   className="w-full sm:w-auto bg-[#0F2A26] hover:bg-[#167c70] text-white font-semibold rounded-full shadow-sm px-7 h-12 text-sm transition-colors"
                 >
                   <Link href="https://app.hulmsolutions.com/Register" target="_blank" rel="noopener noreferrer">
-                    <span>Start 14-Day Free Trial</span>
+                    <span>Start 90-Day Free Trial</span>
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Link>
                 </Button>
@@ -197,7 +197,7 @@ export function CountryTemplate({ countryKey }: CountryTemplateProps) {
               {/* Free Trial Mini Banner (Homepage Signature) */}
               <div className="inline-block rounded-xl border border-zinc-200/90 bg-white px-4 py-2.5 sm:px-5 sm:py-3 shadow-xs w-fit">
                 <p className="text-sm sm:text-[15px] font-semibold text-[#FF6A00]">
-                  Start 14 Days Free Trial
+                  Start 90 Days Free Trial
                 </p>
                 <p className="mt-0.5 text-xs sm:text-[13px] text-zinc-700">
                   No credit card required &bull; {currency} regional currency &bull; No hidden fees

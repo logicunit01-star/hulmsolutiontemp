@@ -57,7 +57,7 @@ export const bestPosRetailBlog: BestPosRetailBlogData = {
     title: "Manage Your Retail Business Smarter",
     subtitle: "Fast Setup with Complete Cloud & Offline Control",
     rating: "⭐ 5.0 Google Rating",
-    ctaText: "Start Free 14-Day Trial",
+    ctaText: "Start Free 90-Day Trial",
     ctaHref: "https://app.hulmsolutions.com/Register"
   },
 
@@ -70,7 +70,7 @@ export const bestPosRetailBlog: BestPosRetailBlogData = {
 
   freeTrialCta: {
     title: "Get Started with Pakistan's Leading Cloud Retail POS",
-    description: "Looking for a reliable retail POS with instant billing, inventory sync, and FBR compliance? Try HulmPOS free for 14 days!",
+    description: "Looking for a reliable retail POS with instant billing, inventory sync, and FBR compliance? Try HulmPOS free for 90 days!",
     btnText: "Get Best POS System for Retail Now →",
     btnHref: "https://app.hulmsolutions.com/Register"
   },
@@ -634,9 +634,9 @@ export const bestPosRetailBlog: BestPosRetailBlogData = {
 <div class="wp-block-columns has-ast-global-color-6-background-color has-background is-layout-flex wp-block-columns-is-layout-flex">
 <div class="wp-block-column is-layout-flow">
 <h3 class="wp-block-heading has-text-align-center">Ready to Upgrade Your Retail Billing &amp; Inventory?</h3>
-<p class="wp-block-paragraph has-text-align-center">Join hundreds of growing retail stores across Karachi, Lahore, and Islamabad. Test drive HulmPOS free for 14 days.</p>
+<p class="wp-block-paragraph has-text-align-center">Join hundreds of growing retail stores across Karachi, Lahore, and Islamabad. Test drive HulmPOS free for 90 days.</p>
 <div class="wp-block-buttons is-content-justification-center is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://app.hulmsolutions.com/Register">Start Free 14-Day Trial &rarr;</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://app.hulmsolutions.com/Register">Start Free 90-Day Trial &rarr;</a></div>
 </div>
 </div>
 </div>
@@ -818,9 +818,9 @@ export const bestPosRetailBlog: BestPosRetailBlogData = {
 <div class="wp-block-columns has-ast-global-color-6-background-color has-background is-layout-flex wp-block-columns-is-layout-flex">
 <div class="wp-block-column is-layout-flow">
 <h3 class="wp-block-heading has-text-align-center">Transform Your Retail Operations with HulmPOS</h3>
-<p class="wp-block-paragraph has-text-align-center">Stop struggling with manual bookkeeping, slow checkout lines, and tax compliance stress. Sign up today for a full-featured 14-day free trial or speak directly with our retail POS specialists.</p>
+<p class="wp-block-paragraph has-text-align-center">Stop struggling with manual bookkeeping, slow checkout lines, and tax compliance stress. Sign up today for a full-featured 90-day free trial or speak directly with our retail POS specialists.</p>
 <div class="wp-block-buttons is-content-justification-center is-layout-flex wp-block-buttons-is-layout-flex">
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://app.hulmsolutions.com/Register">Start Free Trial (14 Days) &rarr;</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="https://app.hulmsolutions.com/Register">Start Free Trial (90 Days) &rarr;</a></div>
 </div>
 </div>
 </div>

@@ -89,7 +89,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       },
       {
         q: "How can I try HulmPOS for my retail shop?",
-        a: "You can start the 14-day free trial or book a demo to explore the software and assess whether it fits your shop's workflow.",
+        a: "You can start the 90-day free trial or book a demo to explore the software and assess whether it fits your shop's workflow.",
       },
     ],
     blog: { label: "Cloud POS software for retail stores", href: "/blog/cloud-pos-software-for-retail-stores/" },
@@ -113,7 +113,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       },
       {
         q: "How much does a restaurant POS system cost in Pakistan?",
-        a: "Hulm restaurant point of sale starts at PKR 2,500 per month with a 14-day free trial. Plans with more users and branches are available as you grow.",
+        a: "Hulm restaurant point of sale starts at PKR 2,500 per month with a 90-day free trial. Plans with more users and branches are available as you grow.",
         link: pricingLink,
       },
       {
@@ -338,7 +338,7 @@ export const industrySeo: Record<string, IndustrySeo> = {
       },
       {
         q: "Is there a free trial of HulmPOS?",
-        a: "Yes. HulmPOS offers a 14-day free trial so you can explore its features before selecting a subscription. No credit card is required at signup.",
+        a: "Yes. HulmPOS offers a 90-day free trial so you can explore its features before selecting a subscription. No credit card is required at signup.",
       },
     ],
   },

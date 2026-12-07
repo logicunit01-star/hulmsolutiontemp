@@ -39,7 +39,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
     },
     {
       question: "Does HulmPOS offer a free trial?",
-      answer: "Yes. HulmPOS offers a 14-day free trial so businesses can explore its POS billing, inventory, and other supported features before subscribing."
+      answer: "Yes. HulmPOS offers a 90-day free trial so businesses can explore its POS billing, inventory, and other supported features before subscribing."
     },
     {
       question: "Can HulmPOS manage multiple retail branches?",
@@ -88,7 +88,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
 </figure>
 
 <div class="flex flex-wrap items-center gap-3 my-6">
-  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 14-Day Free Trial &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start Your 90-Day Free Trial &rarr;</a>
   <a href="/features/" class="blog-cta-outline">Explore HulmPOS</a>
 </div>
 
@@ -687,7 +687,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
   </ul>
 
   <div>
-    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn w-full">Start Your 14-Day Free Trial &rarr;</a>
+    <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn w-full">Start Your 90-Day Free Trial &rarr;</a>
   </div>
 </div>
 
@@ -735,7 +735,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
 
 <ul class="wp-block-list space-y-1.5 my-3 text-zinc-700 text-sm">
   <li>Affordable monthly subscription.</li>
-  <li>14-day free trial.</li>
+  <li>90-day free trial.</li>
   <li>Cloud-based access with Offline billing with auto cloud-sync.</li>
   <li>No mandatory setup fee for standard plans.</li>
   <li>Use supported existing hardware.</li>
@@ -844,7 +844,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
 
 <p class="wp-block-paragraph">Don&apos;t rely only on marketing claims. Test the system with your own products and daily operations.</p>
 
-<p class="wp-block-paragraph font-semibold text-[#0F2A26]">During your 14-day free trial:</p>
+<p class="wp-block-paragraph font-semibold text-[#0F2A26]">During your 90-day free trial:</p>
 
 <ul class="wp-block-list space-y-1.5 my-3 text-zinc-700 text-sm">
   <li>Add your products.</li>
@@ -869,7 +869,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
     <div class="lg:col-span-7">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md text-white text-xs font-semibold border border-white/20 mb-4 shadow-xs">
         <span class="w-2 h-2 rounded-full bg-[#7AE582]"></span>
-        <span>14-Day Free Trial &bull; Zero Risk</span>
+        <span>90-Day Free Trial &bull; Zero Risk</span>
       </div>
 
       <h3 class="text-2xl sm:text-3xl lg:text-[34px] font-bold text-white tracking-tight leading-[1.2] mb-3">
@@ -928,11 +928,11 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
         </div>
 
         <p class="text-xs text-zinc-500 mb-5 leading-relaxed">
-          14-day free trial &bull; Cloud-based POS &bull; No mandatory setup fee
+          90-day free trial &bull; Cloud-based POS &bull; No mandatory setup fee
         </p>
 
         <a href="https://app.hulmsolutions.com/Register" class="trial-btn w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl font-bold text-sm text-[#0F2A26] bg-[#7AE582] hover:bg-[#8ef095] shadow-md hover:shadow-lg transition-all duration-200 mb-3 text-center">
-          <span>Start Your 14-Day Free Trial &rarr;</span>
+          <span>Start Your 90-Day Free Trial &rarr;</span>
         </a>
 
         <p class="text-center text-[11px] text-zinc-400 mb-4">
@@ -989,7 +989,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0 rotate-90 text-zinc-400 transition group-open:-rotate-90 group-open:text-[#25a18e]" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
     </summary>
     <div class="border-t border-zinc-100 px-6 pb-6 pt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
-      <p class="!my-0 !mt-0 !mb-0">Yes. HulmPOS offers a 14-day free trial so businesses can explore its POS billing, inventory, and other supported features before subscribing.</p>
+      <p class="!my-0 !mt-0 !mb-0">Yes. HulmPOS offers a 90-day free trial so businesses can explore its POS billing, inventory, and other supported features before subscribing.</p>
     </div>
   </details>
   <details class="group rounded-2xl border border-zinc-200/80 bg-white open:border-[#25a18e] open:shadow-sm open:ring-1 open:ring-[#25a18e]/15">
@@ -1079,7 +1079,7 @@ export const manageMultipleRetailBranchesBlog: SingleBlogData = {
 <p class="wp-block-paragraph font-semibold text-[#0F2A26]">Don&apos;t just read about better retail management. Try it yourself.</p>
 
 <div class="my-8">
-  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start your 14-day free trial today &rarr;</a>
+  <a href="https://app.hulmsolutions.com/Register" class="blog-cta-btn">Start your 90-day free trial today &rarr;</a>
 </div>
 
 <p class="text-sm font-semibold text-[#167c70] italic mb-8">Hulm Solutions: Making Retail Management Simpler.</p>

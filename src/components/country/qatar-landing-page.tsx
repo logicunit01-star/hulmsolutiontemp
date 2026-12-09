@@ -40,7 +40,7 @@ const WHATSAPP_INTEREST_URL = whatsappUrl(
 export const QATAR_META_TITLE =
   "POS Software in Qatar: Best POS System for Doha Businesses | Hulm";
 export const QATAR_META_DESCRIPTION =
-  "Choose the right POS software in Qatar. Compare cloud POS for restaurants, QSR and retail in Doha, see what a POS system costs and start a 90-day free trial.";
+  "Choose the right POS software in Qatar. Compare cloud POS for restaurants, QSR and retail in Doha, see what a POS system costs and start a 1-month free trial.";
 
 const qatarCities = [
   "Doha",
@@ -55,7 +55,7 @@ const quickStats = [
   { value: "100+", label: "verified businesses" },
   { value: "99.9%", label: "cloud uptime" },
   { value: "QAR", label: "native billing" },
-  { value: "90 days", label: "free trial" },
+  { value: "1 month", label: "free trial" },
 ] as const;
 
 const posShowcaseImages = [
@@ -308,7 +308,7 @@ export const qatarFaqs: FaqDetailsItem[] = [
   },
   {
     q: "How much does a POS system cost in Qatar?",
-    a: "Expect a software subscription plus optional hardware. Hulm is a monthly QAR plan with a 90-day free trial.",
+    a: "Expect a software subscription plus optional hardware. Hulm is a monthly QAR plan with a 1-month free trial.",
     link: { label: "See pricing plans", href: "/pricing/" },
   },
   {
@@ -442,7 +442,7 @@ export function QatarLandingPage() {
             price: "99",
             priceCurrency: "QAR",
             url: `${PAGE_URL}#pricing`,
-            description: "1 user · 1 branch monthly subscription with a 90-day free trial",
+            description: "1 user · 1 branch monthly subscription with a 1-month free trial",
             availability: "https://schema.org/InStock",
           },
           {
@@ -451,7 +451,7 @@ export function QatarLandingPage() {
             price: "199",
             priceCurrency: "QAR",
             url: `${PAGE_URL}#pricing`,
-            description: "5 users · 2 branches monthly subscription with a 90-day free trial",
+            description: "5 users · 2 branches monthly subscription with a 1-month free trial",
             availability: "https://schema.org/InStock",
           },
           {
@@ -460,7 +460,7 @@ export function QatarLandingPage() {
             price: "349",
             priceCurrency: "QAR",
             url: `${PAGE_URL}#pricing`,
-            description: "10 users · 5 branches monthly subscription with a 90-day free trial",
+            description: "10 users · 5 branches monthly subscription with a 1-month free trial",
             availability: "https://schema.org/InStock",
           },
         ],
@@ -535,7 +535,7 @@ export function QatarLandingPage() {
 
               <p className="text-sm sm:text-base leading-relaxed text-[#f6e3ea] max-w-xl font-normal mb-0">
                 Bill in QAR, print Arabic and English receipts, track stock and see every branch from one screen.{" "}
-                <strong className="font-bold text-white">Hulm</strong> is a point of sale system for Qatar with a simple monthly plan and a 90-day free trial.
+                <strong className="font-bold text-white">Hulm</strong> is a point of sale system for Qatar with a simple monthly plan and a 1-month free trial.
               </p>
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
@@ -785,7 +785,7 @@ export function QatarLandingPage() {
                 <strong className="text-[#1d1519]">Hardware:</strong> a printer, scanner and cash drawer. Hulm runs on a PC, laptop or tablet you may already own.
               </p>
               <p className="text-sm sm:text-[15px] text-[#5d5058] leading-relaxed mb-0">
-                Because Hulm is a monthly plan with a 90-day free trial, you can test it with real sales before you commit.
+                Because Hulm is a monthly plan with a 1-month free trial, you can test it with real sales before you commit.
               </p>
             </div>
 
@@ -1150,7 +1150,7 @@ export function QatarLandingPage() {
       >
         <Container className="max-w-4xl text-center">
           <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight mb-3">
-            Try Hulm POS free for 90 days
+            Try Hulm POS free for 1 month
           </h2>
           <p className="text-sm sm:text-base text-[#f6e3ea] max-w-xl mx-auto leading-relaxed mb-7">
             No credit card. Set up with help on WhatsApp and test it with real sales.

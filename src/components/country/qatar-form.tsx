@@ -39,7 +39,7 @@ const GCC_ISOS = ["QA", "SA", "AE", "KW", "BH", "OM"] as const;
  * and wired to the lead submission endpoint + signup URL decoration.
  */
 export function QatarForm({
-  formHeading = "Start your 90-day free trial in Qatar",
+  formHeading = "Start your 1-month free trial in Qatar",
   formSubheading = "No credit card. Set up with help on WhatsApp and test it with real QAR sales.",
 }: QatarFormProps) {
   const [formData, setFormData] = useState({
@@ -94,7 +94,7 @@ export function QatarForm({
       <div className="mb-5">
         <div className="flex items-center justify-between gap-4 mb-1.5">
           <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8a1538]">
-            90-DAY FREE TRIAL
+            1-MONTH FREE TRIAL
           </span>
           <span
             lang="ar"
@@ -250,7 +250,7 @@ export function QatarForm({
             className="w-full min-h-[48px] h-12 rounded-xl bg-[#8a1538] hover:bg-[#5f0e27] text-white text-sm font-bold shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>
-              {sending ? "Setting up your trial..." : "Start 90-Day Free Trial"}
+              {sending ? "Setting up your trial..." : "Start 1-Month Free Trial"}
             </span>
           </Button>
         </div>

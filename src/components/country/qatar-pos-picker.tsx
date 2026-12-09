@@ -2,9 +2,9 @@
 
 import React, { useId, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Coffee, ShoppingBag, Utensils } from "lucide-react";
+import { ArrowRight, Check, Pill, ShoppingBag, Utensils } from "lucide-react";
 
-type PickerTabId = "restaurant" | "qsr" | "retail";
+type PickerTabId = "restaurant" | "pharmacy" | "retail";
 
 interface PickerOption {
   id: PickerTabId;
@@ -14,7 +14,7 @@ interface PickerOption {
   bullets: string[];
   ctaLabel: string;
   href: string;
-  icon: "restaurant" | "qsr" | "retail";
+  icon: PickerTabId;
 }
 
 const PICKER_OPTIONS: readonly PickerOption[] = [
@@ -34,23 +34,23 @@ const PICKER_OPTIONS: readonly PickerOption[] = [
     icon: "restaurant",
   },
   {
-    id: "qsr",
-    label: "QSR / Café",
-    heading: "QSR POS system for quick service restaurants",
+    id: "pharmacy",
+    label: "Pharmacy",
+    heading: "Pharmacy POS software in Qatar",
     description:
-      "Fast food, cafés and bakeries live on speed. QSR billing software should cut taps per order and keep the line moving:",
+      "Pharmacies need accurate batch control, pack-and-strip billing and fast counter lookup. Good pharmacy software should offer:",
     bullets: [
-      "One-tap combos and add-ons",
-      "Counter, takeaway and delivery order flow",
-      "Kitchen tickets that print or show instantly",
+      "Counter billing by pack, strip or single unit",
+      "Expiry alerts, batch tracking and distributor ledgers",
+      "Goods received, return notes and live stock reports",
     ],
-    ctaLabel: "See café and QSR POS",
-    href: "/industries/cafe/",
-    icon: "qsr",
+    ctaLabel: "See pharmacy POS",
+    href: "/industries/pharmacy-store/",
+    icon: "pharmacy",
   },
   {
     id: "retail",
-    label: "Retail shop",
+    label: "Retail",
     heading: "Retail POS in Qatar",
     description:
       "Shops win on stock accuracy and fast scanning. Good retail software should handle:",
@@ -67,14 +67,14 @@ const PICKER_OPTIONS: readonly PickerOption[] = [
 
 function TabIcon({ kind }: { kind: PickerOption["icon"] }) {
   if (kind === "restaurant") return <Utensils className="w-4 h-4 shrink-0" aria-hidden="true" />;
-  if (kind === "qsr") return <Coffee className="w-4 h-4 shrink-0" aria-hidden="true" />;
+  if (kind === "pharmacy") return <Pill className="w-4 h-4 shrink-0" aria-hidden="true" />;
   return <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />;
 }
 
 /**
  * Interactive business-type POS picker for Qatar.
  * All three panels remain rendered in the SSR HTML (hidden via `hidden` when inactive)
- * so search engines and AI crawlers index Restaurant, QSR, and Retail copy equally.
+ * so search engines and AI crawlers index Restaurant, Pharmacy, and Retail copy equally.
  */
 export function QatarPosPicker() {
   const [activeId, setActiveId] = useState<PickerTabId>("restaurant");

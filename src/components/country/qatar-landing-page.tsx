@@ -1,17 +1,21 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
+  BarChart3,
   Boxes,
   Check,
   ChevronRight,
   Globe,
-  HeartHandshake,
   MapPin,
-  ReceiptText,
-  Smartphone,
-  Store,
-  Zap,
+  Pill,
+  Receipt,
+  ShieldCheck,
+  ShoppingBag,
+  Users,
+  UtensilsCrossed,
+  WalletCards,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -38,16 +42,6 @@ export const QATAR_META_TITLE =
 export const QATAR_META_DESCRIPTION =
   "Choose the right POS software in Qatar. Compare cloud POS for restaurants, QSR and retail in Doha, see what a POS system costs and start a 90-day free trial.";
 
-const sectionLinks = [
-  { label: "Learn", href: "#learn" },
-  { label: "Find your POS", href: "#pick" },
-  { label: "Features", href: "#features" },
-  { label: "Cost", href: "#cost" },
-  { label: "Compare", href: "#compare" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Free trial", href: "#start" },
-] as const;
-
 const qatarCities = [
   "Doha",
   "Lusail",
@@ -64,54 +58,87 @@ const quickStats = [
   { value: "90 days", label: "free trial" },
 ] as const;
 
-const beforeAfterPairs = [
+const posShowcaseImages = [
   {
-    before: "Handwritten bills, long queues",
-    after: "Scan, pay, print in seconds",
+    src: "/images/home/hero-pos-terminal.webp",
+    alt: "Hulm POS checkout terminal showing product catalog, cart, and billing totals",
+    width: 1024,
+    height: 498,
+    caption: "Scan, pay, and print receipts in seconds",
+    featured: true,
   },
   {
-    before: "Stock counted by guesswork",
-    after: "Live stock and reorder alerts",
+    src: "/images/product/pos-inventory-screen.webp",
+    alt: "Hulm POS live inventory screen tracking product stock levels",
+    width: 800,
+    height: 462,
+    caption: "Live stock & reorder tracking",
+    featured: false,
   },
   {
-    before: "One report at month end",
-    after: "Daily sales by branch",
+    src: "/images/home/dashboard/hulm-pos-sales-history.webp",
+    alt: "Hulm POS daily sales history and transaction records",
+    width: 2048,
+    height: 994,
+    caption: "Daily sales & ticket history",
+    featured: false,
   },
 ] as const;
 
 const qatarFeatures = [
   {
-    title: "Fast QAR checkout",
-    description: "Barcode scanning, discounts, held orders and split payments.",
-    icon: Zap,
+    title: "Sell",
+    description:
+      "Fast QAR barcode checkout, held bills, returns, and shift cash control—even offline.",
+    icon: Receipt,
   },
   {
-    title: "Inventory control",
+    title: "Restaurant operations",
     description:
-      "Live stock, transfers between branches, purchase orders and low-stock alerts, so inventory software and billing stay in sync.",
+      "Dine-in floor plans, live kitchen display board, modifiers, and recipe costing.",
+    icon: UtensilsCrossed,
+  },
+  {
+    title: "Stock control",
+    description:
+      "Live inventory, multi-pack units, reorder alerts, stock counts, and wastage logs.",
     icon: Boxes,
   },
   {
-    title: "Arabic and English invoices",
+    title: "Buy & procurement",
     description:
-      "Bilingual receipts, with tax fields you can adjust to GTA requirements.",
-    icon: ReceiptText,
+      "Supplier purchase orders, goods received notes (GRN), returns, and vendor payments.",
+    icon: ShoppingBag,
   },
   {
-    title: "Multi-branch control",
+    title: "Credit & ledgers",
     description:
-      "Compare branches and set staff permissions from one dashboard.",
-    icon: Store,
+      "Customer and vendor balances, partial payment recovery, and custom price lists.",
+    icon: WalletCards,
   },
   {
-    title: "Customer loyalty",
-    description: "Purchase history and reward points to bring people back.",
-    icon: HeartHandshake,
+    title: "Team & permissions",
+    description:
+      "Role-based access levels, secure cashier PINs, and staff sales tracking.",
+    icon: Users,
   },
   {
-    title: "Works on any device",
-    description: "Open it on a PC, tablet or phone. No server to maintain.",
-    icon: Smartphone,
+    title: "Reports & analytics",
+    description:
+      "Daily sales summaries, product profit, cash flow audits, and branch performance.",
+    icon: BarChart3,
+  },
+  {
+    title: "Invoicing & setup",
+    description:
+      "Arabic & English receipts, GTA-ready tax fields, thermal printers, and Excel import.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Pharmacy",
+    description:
+      "Counter dispensing, pack-to-unit conversions, batch tracking, and distributor ledgers.",
+    icon: Pill,
   },
 ] as const;
 
@@ -125,65 +152,128 @@ const qatarPlans = [
   {
     name: "Starter",
     badge: null,
-    priceLabel: "QAR monthly plan",
-    subLabel: "90-day free trial included",
-    features: ["1 branch, 1 register", "Billing and inventory"],
+    audience: "For a small shop or new business",
+    summary: "Start selling with the core POS, stock and customer workflows in one place.",
+    price: "QAR 99",
+    cadence: "/ month",
+    capacity: "1 user · 1 branch",
+    features: [
+      "POS billing and cash management",
+      "Basic inventory management",
+      "Customer records and sales reports",
+      "Arabic/English receipts & GTA e-invoice ready",
+      "24/7 WhatsApp support",
+    ],
     highlighted: false,
-    ctaLabel: "Start 90-day free trial",
+    ctaLabel: "Start Free Trial",
     ctaHref: `${REGISTER_URL}?plan=starter`,
+    external: true,
   },
   {
     name: "Growth",
-    badge: "Most popular",
-    priceLabel: "QAR monthly plan",
-    subLabel: "90-day free trial included",
+    badge: "Most Popular",
+    audience: "For a growing team with purchasing needs",
+    summary: "Add supplier, purchase and order workflows as more people join the operation.",
+    price: "QAR 199",
+    cadence: "/ month",
+    capacity: "5 users · 2 branches",
     features: [
-      "Multiple registers",
-      "Reports and loyalty",
-      "Kitchen tickets",
+      "Everything in Starter",
+      "Customer CRM and loyalty",
+      "Vendor and purchase management",
+      "Order management",
+      "Advanced reporting",
+      "Priority 24/7 WhatsApp support",
     ],
     highlighted: true,
-    ctaLabel: "Start 90-day free trial",
+    ctaLabel: "Start Free Trial",
     ctaHref: `${REGISTER_URL}?plan=growth`,
+    external: true,
   },
   {
-    name: "Multi-Branch",
+    name: "Business",
     badge: null,
-    priceLabel: "QAR monthly plan",
-    subLabel: "90-day free trial included",
-    features: ["Unlimited branches", "Roles and purchase orders"],
+    audience: "For established multi-branch operations",
+    summary: "Give a larger operation more automation, integration and management visibility.",
+    price: "QAR 349",
+    cadence: "/ month",
+    capacity: "10 users · 5 branches",
+    features: [
+      "Everything in Growth",
+      "Accounting dashboards",
+      "Automation workflows",
+      "API integrations",
+      "Multi-branch operational view",
+    ],
     highlighted: false,
-    ctaLabel: "Ask for QAR quote",
-    ctaHref: WHATSAPP_INTEREST_URL,
+    ctaLabel: "Start Free Trial",
+    ctaHref: `${REGISTER_URL}?plan=business`,
     external: true,
+  },
+  {
+    name: "Enterprise",
+    badge: null,
+    audience: "For larger or specialised deployments",
+    summary: "Plan a rollout around complex locations, support requirements and custom workflows.",
+    price: "Custom",
+    cadence: "pricing",
+    capacity: "Tailored users and branches",
+    features: [
+      "Custom deployment scope",
+      "Custom module development",
+      "Dedicated account manager",
+      "Service-level agreement options",
+      "Rollout planning with the Hulm team",
+    ],
+    highlighted: false,
+    ctaLabel: "Book a Demo",
+    ctaHref: "/contact/?plan=enterprise",
+    external: false,
   },
 ] as const;
 
-const supplierComparisonRows = [
+const providerComparisonRows = [
   {
-    criterion: "Main product",
-    reseller: "Terminals, printers, scanners",
-    hulm: "POS software, stock, reports",
+    criterion: "Starting price",
+    hulm: "From QAR 99/mo (free trial)",
+    foodics: "~QAR 208/mo (billed yearly)",
+    ordable: "QAR 215–375/mo",
+    odoo: "Free base / paid add-ons",
   },
   {
-    criterion: "Pricing",
-    reseller: "Quotation, paid upfront",
-    hulm: "Monthly QAR plan, free trial",
+    criterion: "Online & offline mode",
+    hulm: "Full offline + auto cloud sync",
+    foodics: "Offline mode supported",
+    ordable: "Cloud-first (limited offline)",
+    odoo: "Offline supported (app-dependent)",
   },
   {
-    criterion: "Access",
-    reseller: "At the counter",
-    hulm: "Any browser, phone or tablet",
+    criterion: "Extra branches",
+    hulm: "2–5 included; QAR 59/mo extra",
+    foodics: "Paid per extra branch (~QAR 150+)",
+    ordable: "Paid per extra branch",
+    odoo: "Paid per extra store/user",
   },
   {
-    criterion: "Updates",
-    reseller: "Manual or paid",
-    hulm: "Automatic",
+    criterion: "Hardware flexibility",
+    hulm: "Works on any PC, tablet, or POS",
+    foodics: "Certified hardware required",
+    ordable: "Standard or bundled hardware",
+    odoo: "Works on standard tablets/PCs",
   },
   {
-    criterion: "Multi-branch",
-    reseller: "Often an extra",
-    hulm: "Included",
+    criterion: "Included features",
+    hulm: "POS, stock, CRM & accounting",
+    foodics: "Restaurant-focused (add-ons extra)",
+    ordable: "Retail & basic accounting",
+    odoo: "Modular (paid add-ons/setup)",
+  },
+  {
+    criterion: "Support & onboarding",
+    hulm: "WhatsApp support",
+    foodics: "Regional GCC support",
+    ordable: "Local Doha support",
+    odoo: "Ticket/community support only",
   },
 ] as const;
 
@@ -345,13 +435,35 @@ export function QatarLandingPage() {
           name: "Qatar",
         },
         availableLanguage: ["English", "Arabic"],
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "QAR",
-          url: `${PAGE_URL}#cost`,
-          description: "Monthly subscription with a 90-day free trial",
-          availability: "https://schema.org/InStock",
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            name: "Starter plan",
+            price: "99",
+            priceCurrency: "QAR",
+            url: `${PAGE_URL}#pricing`,
+            description: "1 user · 1 branch monthly subscription with a 90-day free trial",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Growth plan",
+            price: "199",
+            priceCurrency: "QAR",
+            url: `${PAGE_URL}#pricing`,
+            description: "5 users · 2 branches monthly subscription with a 90-day free trial",
+            availability: "https://schema.org/InStock",
+          },
+          {
+            "@type": "Offer",
+            name: "Business plan",
+            price: "349",
+            priceCurrency: "QAR",
+            url: `${PAGE_URL}#pricing`,
+            description: "10 users · 5 branches monthly subscription with a 90-day free trial",
+            availability: "https://schema.org/InStock",
+          },
+        ],
         aggregateRating: {
           "@type": "AggregateRating",
           ratingValue: "5.0",
@@ -379,26 +491,6 @@ export function QatarLandingPage() {
   return (
     <div className="relative flex flex-col min-h-screen overflow-x-clip bg-white text-[#1d1519] pb-16 md:pb-0">
       <JsonLd data={schema} />
-
-      {/* 1. STICKY IN-PAGE SECTION JUMP BAR (positioned cleanly below site Header) */}
-      <nav
-        aria-label="Page sections"
-        className="sticky top-16 lg:top-[72px] z-30 bg-white/95 backdrop-blur-sm border-b border-[#eadde2]"
-      >
-        <Container className="max-w-6xl">
-          <div className="flex items-center gap-2 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {sectionLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="inline-flex items-center whitespace-nowrap min-h-[38px] px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-bold bg-[#faf3f5] text-[#1d1519] border border-[#eadde2]/70 hover:bg-[#8a1538] hover:text-white hover:border-[#8a1538] transition-colors shrink-0"
-              >
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </Container>
-      </nav>
 
       {/* 2. QATAR MAROON HERO + DOHA SKYLINE */}
       <section
@@ -457,7 +549,7 @@ export function QatarLandingPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Start 90-Day Free Trial
+                    Start Free Trial
                   </a>
                 </Button>
 
@@ -564,33 +656,57 @@ export function QatarLandingPage() {
 
             <div
               className="lg:col-span-6 space-y-3"
-              aria-label="Before and after using POS"
+              aria-label="Hulm POS software screenshots"
             >
-              {beforeAfterPairs.map((pair) => (
-                <div
-                  key={pair.before}
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
-                >
-                  <div className="rounded-xl p-3.5 sm:p-4 bg-[#fdecee] text-[#7a1a2b] border border-[#f4c9d0] text-sm leading-snug">
-                    <strong className="block font-bold text-xs uppercase tracking-wider mb-1 text-[#7a1a2b]">
-                      Before
-                    </strong>
-                    <span>{pair.before}</span>
-                  </div>
-                  <div className="rounded-xl p-3.5 sm:p-4 bg-[#e8f6ee] text-[#14532d] border border-[#bfe5cd] text-sm leading-snug">
-                    <strong className="block font-bold text-xs uppercase tracking-wider mb-1 text-[#14532d]">
-                      With POS
-                    </strong>
-                    <span>{pair.after}</span>
-                  </div>
-                </div>
-              ))}
+              {posShowcaseImages
+                .filter((img) => img.featured)
+                .map((img) => (
+                  <figure
+                    key={img.src}
+                    className="overflow-hidden rounded-2xl border border-[#eadde2] bg-[#faf3f5] p-2 shadow-sm"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      sizes="(min-width: 1024px) 540px, calc(100vw - 32px)"
+                      className="h-auto w-full rounded-xl border border-[#eadde2]/70 bg-white object-cover"
+                    />
+                    <figcaption className="px-2 pt-2 pb-1 text-xs font-semibold text-[#5d5058]">
+                      {img.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {posShowcaseImages
+                  .filter((img) => !img.featured)
+                  .map((img) => (
+                    <figure
+                      key={img.src}
+                      className="overflow-hidden rounded-2xl border border-[#eadde2] bg-[#faf3f5] p-2 shadow-sm"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt}
+                        width={img.width}
+                        height={img.height}
+                        sizes="(min-width: 1024px) 260px, (min-width: 640px) 46vw, calc(100vw - 32px)"
+                        className="h-auto w-full rounded-xl border border-[#eadde2]/70 bg-white object-cover"
+                      />
+                      <figcaption className="px-1.5 pt-2 pb-0.5 text-xs font-semibold text-[#5d5058]">
+                        {img.caption}
+                      </figcaption>
+                    </figure>
+                  ))}
+              </div>
             </div>
           </div>
         </Container>
       </Section>
 
-      {/* 5. STEP 2: GUIDED POS PICKER (RESTAURANT / QSR / RETAIL) */}
+      {/* 5. STEP 2: GUIDED POS PICKER (RESTAURANT / PHARMACY / RETAIL) */}
       <Section
         id="pick"
         className="scroll-mt-32 lg:scroll-mt-36 py-12 sm:py-16 bg-[#faf3f5] border-y border-[#eadde2]"
@@ -604,7 +720,7 @@ export function QatarLandingPage() {
               Which POS setup do you need? Pick your business
             </h2>
             <p className="text-sm sm:text-[15px] text-[#5d5058] leading-relaxed mb-0">
-              A restaurant, a quick service counter and a retail shop need different things. Tap yours.
+              A restaurant, a pharmacy and a retail shop need different things. Tap yours.
             </p>
           </div>
 
@@ -720,7 +836,7 @@ export function QatarLandingPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {qatarPlans.map((plan) => (
               <article
                 key={plan.name}
@@ -740,11 +856,25 @@ export function QatarLandingPage() {
                   <h3 className="text-lg font-bold text-[#1d1519] mb-1">
                     {plan.name}
                   </h3>
-                  <div className="text-2xl font-extrabold text-[#8a1538] tracking-tight">
-                    {plan.priceLabel}
+                  <p className="text-sm font-semibold text-[#1d1519] mb-2">
+                    {plan.audience}
+                  </p>
+                  <p className="text-xs text-[#5d5058] leading-relaxed mb-4">
+                    {plan.summary}
+                  </p>
+
+                  <div className="flex items-baseline gap-1.5 pt-3 border-t border-[#eadde2]">
+                    <span className="text-2xl font-extrabold text-[#8a1538] tracking-tight">
+                      {plan.price}
+                    </span>
+                    <span className="text-xs font-medium text-[#5d5058]">
+                      {plan.cadence}
+                    </span>
                   </div>
-                  <p className="text-xs font-medium text-[#5d5058] mt-1 mb-4">
-                    {plan.subLabel}
+
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d1519] mt-2 mb-4">
+                    <Users className="w-3.5 h-3.5 text-[#8a1538] shrink-0" aria-hidden="true" />
+                    <span>{plan.capacity}</span>
                   </p>
 
                   <ul className="space-y-2.5 pt-4 border-t border-[#eadde2]">
@@ -766,18 +896,29 @@ export function QatarLandingPage() {
                 </div>
 
                 <div className="mt-6 pt-2">
-                  <a
-                    href={plan.ctaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex w-full items-center justify-center min-h-[46px] rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
-                      plan.highlighted
-                        ? "bg-[#8a1538] hover:bg-[#5f0e27] text-white"
-                        : "border-2 border-[#8a1538] text-[#8a1538] hover:bg-[#faf3f5]"
-                    }`}
-                  >
-                    {plan.ctaLabel}
-                  </a>
+                  {plan.external ? (
+                    <a
+                      href={plan.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex w-full items-center justify-center gap-1.5 min-h-[46px] rounded-xl px-4 py-2.5 text-sm font-bold transition-colors ${
+                        plan.highlighted
+                          ? "bg-[#8a1538] hover:bg-[#5f0e27] text-white"
+                          : "border-2 border-[#8a1538] text-[#8a1538] hover:bg-[#faf3f5]"
+                      }`}
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={plan.ctaHref}
+                      className="inline-flex w-full items-center justify-center gap-1.5 min-h-[46px] rounded-xl px-4 py-2.5 text-sm font-bold border-2 border-[#8a1538] text-[#8a1538] hover:bg-[#faf3f5] transition-colors"
+                    >
+                      <span>{plan.ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  )}
                 </div>
               </article>
             ))}
@@ -795,7 +936,7 @@ export function QatarLandingPage() {
         </Container>
       </Section>
 
-      {/* 9. STEP 5: POS SUPPLIER VS SOFTWARE COMPANY COMPARISON */}
+      {/* 9. COMPARE QATAR POS PROVIDERS */}
       <Section
         id="compare"
         className="scroll-mt-32 lg:scroll-mt-36 py-12 sm:py-16 bg-[#faf3f5] border-y border-[#eadde2]"
@@ -803,38 +944,50 @@ export function QatarLandingPage() {
         <Container className="max-w-6xl">
           <div className="max-w-3xl mb-7">
             <span className="inline-block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#8a1538] bg-white border border-[#eadde2] px-3 py-1 rounded-full mb-3">
-              Step 5 &middot; Choose a supplier
+              Compare Qatar POS Providers
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#1d1519] tracking-tight leading-snug mb-2">
-              POS supplier or POS software company? Know the difference
+              Top cloud-based POS software in Qatar: How HulmPOS compares
             </h2>
             <p className="text-sm sm:text-[15px] text-[#5d5058] leading-relaxed mb-0">
-              Searches for a POS supplier in Qatar mostly return hardware dealers. They sell terminals and printers, and many software packages sit on top. A software company builds and improves the product itself.
+              Comparing cloud POS platforms in Qatar comes down to monthly cost, offline reliability, hardware flexibility, and how much you pay as you expand. Here is how HulmPOS stacks up honestly against leading providers.
             </p>
           </div>
 
           {/* Mobile Stacked Cards (< md) — eliminates horizontal scroll on phones */}
           <div className="md:hidden space-y-3">
-            {supplierComparisonRows.map((row) => (
+            {providerComparisonRows.map((row) => (
               <article
                 key={row.criterion}
-                className="rounded-xl border border-[#eadde2] bg-white p-4 shadow-2xs space-y-2.5"
+                className="rounded-xl border border-[#eadde2] bg-white p-4 shadow-2xs space-y-2"
               >
                 <h3 className="text-sm font-bold text-[#1d1519]">
                   {row.criterion}
                 </h3>
                 <div className="grid grid-cols-1 gap-2 text-xs">
-                  <div className="rounded-lg bg-[#faf3f5] border border-[#eadde2] px-3 py-2">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5d5058]">
-                      Hardware reseller
-                    </span>
-                    <span className="text-[#4a3e45]">{row.reseller}</span>
-                  </div>
                   <div className="rounded-lg bg-[#f9eef2] border border-[#8a1538]/25 px-3 py-2">
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-[#8a1538]">
-                      Hulm cloud POS
+                      HulmPOS (Best Value)
                     </span>
                     <span className="font-bold text-[#1d1519]">{row.hulm}</span>
+                  </div>
+                  <div className="rounded-lg bg-[#faf3f5] border border-[#eadde2] px-3 py-2">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5d5058]">
+                      Foodics
+                    </span>
+                    <span className="text-[#4a3e45]">{row.foodics}</span>
+                  </div>
+                  <div className="rounded-lg bg-[#faf3f5] border border-[#eadde2] px-3 py-2">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5d5058]">
+                      Ordable / Numbris
+                    </span>
+                    <span className="text-[#4a3e45]">{row.ordable}</span>
+                  </div>
+                  <div className="rounded-lg bg-[#faf3f5] border border-[#eadde2] px-3 py-2">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-[#5d5058]">
+                      Odoo / Loyverse
+                    </span>
+                    <span className="text-[#4a3e45]">{row.odoo}</span>
                   </div>
                 </div>
               </article>
@@ -842,60 +995,59 @@ export function QatarLandingPage() {
           </div>
 
           {/* Desktop / Tablet Semantic Table (md+) */}
-          <div className="hidden md:block overflow-hidden rounded-2xl border border-[#eadde2] bg-white shadow-xs">
+          <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#eadde2] bg-white shadow-xs">
             <table className="w-full border-collapse text-left">
               <caption className="sr-only">
-                Comparison between a hardware reseller and Hulm cloud POS in Qatar
+                Comparison of cloud-based POS software providers in Qatar
               </caption>
               <thead>
                 <tr className="bg-[#8a1538] text-white">
-                  <th
-                    scope="col"
-                    className="px-5 py-3.5 text-sm font-bold w-1/4"
-                  >
+                  <th scope="col" className="px-4 py-3.5 text-sm font-bold">
                     Compare
                   </th>
-                  <th
-                    scope="col"
-                    className="px-5 py-3.5 text-sm font-bold w-3/8"
-                  >
-                    Hardware reseller
+                  <th scope="col" className="px-4 py-3.5 text-sm font-bold bg-[#6e102c]">
+                    HulmPOS (Best Value)
                   </th>
-                  <th
-                    scope="col"
-                    className="px-5 py-3.5 text-sm font-bold w-3/8"
-                  >
-                    Hulm cloud POS
+                  <th scope="col" className="px-4 py-3.5 text-sm font-bold">
+                    Foodics
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 text-sm font-bold">
+                    Ordable / Numbris
+                  </th>
+                  <th scope="col" className="px-4 py-3.5 text-sm font-bold">
+                    Odoo / Loyverse
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {supplierComparisonRows.map((row) => (
+                {providerComparisonRows.map((row) => (
                   <tr
                     key={row.criterion}
                     className="border-t border-[#eadde2]"
                   >
                     <th
                       scope="row"
-                      className="px-5 py-3.5 text-sm font-semibold text-[#1d1519]"
+                      className="px-4 py-3.5 text-sm font-semibold text-[#1d1519]"
                     >
                       {row.criterion}
                     </th>
-                    <td className="px-5 py-3.5 text-sm text-[#5d5058]">
-                      {row.reseller}
-                    </td>
-                    <td className="px-5 py-3.5 text-sm font-bold text-[#1d1519] bg-[#faf3f5]/60">
+                    <td className="px-4 py-3.5 text-sm font-bold text-[#1d1519] bg-[#faf3f5]/80">
                       {row.hulm}
+                    </td>
+                    <td className="px-4 py-3.5 text-sm text-[#5d5058]">
+                      {row.foodics}
+                    </td>
+                    <td className="px-4 py-3.5 text-sm text-[#5d5058]">
+                      {row.ordable}
+                    </td>
+                    <td className="px-4 py-3.5 text-sm text-[#5d5058]">
+                      {row.odoo}
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-
-          <p className="mt-4 text-sm sm:text-[15px] text-[#5d5058] mb-0">
-            Hulm is built in-house as a software product, and it works with standard POS hardware you can buy locally.
-          </p>
         </Container>
       </Section>
 

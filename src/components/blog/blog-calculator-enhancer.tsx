@@ -4,6 +4,8 @@ import { useEffect } from "react";
 
 export function BlogCalculatorEnhancer() {
   useEffect(() => {
+    const cleanups: (() => void)[] = [];
+
     // =========================================================================
     // 1. Food Cost Calculator (Existing)
     // =========================================================================
@@ -1679,6 +1681,336 @@ export function BlogCalculatorEnhancer() {
 
       updateReadiness();
     }
+
+    // =========================================================================
+    // 15. Cloud POS Animated Retail Sale & Stock Sync Demo
+    // =========================================================================
+    const cloudDemo = document.querySelector<HTMLElement>(".cloud-pos-demo-widget");
+    if (cloudDemo && cloudDemo.dataset.demoEnhanced !== "true") {
+      cloudDemo.dataset.demoEnhanced = "true";
+      const ac = new AbortController();
+
+      const stepBtns = Array.from(cloudDemo.querySelectorAll<HTMLButtonElement>("[data-cpd-step]"));
+      const outEl = cloudDemo.querySelector<HTMLElement>("#cpd-out");
+      const playBtn = cloudDemo.querySelector<HTMLButtonElement>("#cpd-play");
+      const playLabel = cloudDemo.querySelector<HTMLElement>("#cpd-play-label");
+      const stepBadge = cloudDemo.querySelector<HTMLElement>("#cpd-step-badge");
+      const nodes = [0, 1, 2].map((n) => cloudDemo.querySelector<HTMLElement>(`#cpd-n${n}`));
+      const n0Sub = cloudDemo.querySelector<HTMLElement>("#cpd-n0-sub");
+      const n1Sub = cloudDemo.querySelector<HTMLElement>("#cpd-n1-sub");
+      const n2Sub = cloudDemo.querySelector<HTMLElement>("#cpd-n2-sub");
+
+      const receiptHtml = `
+        <div class="hulm-receipt-slot" aria-hidden="true"><div class="hulm-receipt-slot-bar"></div></div>
+        <div class="hulm-receipt-slip">
+          <div class="text-center border-b border-dashed border-[#cfd5d2] pb-1.5 mb-2">
+            <strong class="block text-sm tracking-wide text-[#0F2A26]">YOUR STORE</strong>
+            <span class="text-[11px] text-zinc-500">Invoice #1042</span>
+          </div>
+          <div class="flex justify-between"><span>Shirt M &times; 1</span><span>2,200</span></div>
+          <div class="flex justify-between"><span>Socks &times; 2</span><span>600</span></div>
+          <div class="border-t border-dashed border-[#cfd5d2] mt-2 pt-1.5 flex justify-between font-bold text-[#0F2A26]">
+            <span>TOTAL</span><span>PKR 2,800</span>
+          </div>
+          <div class="text-[11px] text-zinc-600 mt-1 flex justify-between">
+            <span>Paid: Card</span><span class="text-[#167c70] font-semibold">Thank you!</span>
+          </div>
+        </div>
+      `;
+
+      const stepsData = [
+        {
+          node: 0,
+          eyebrow: "Step 1 • Counter Setup",
+          pill: "Shirt M: 12 pcs",
+          title: "Stock arrives",
+          body: "Add the item once with barcode, size and price. Shirt M: <strong>12 pieces</strong>.",
+          subs: ["12 in stock", "Ready to sync", "Live view"],
+          extra: "",
+        },
+        {
+          node: 0,
+          eyebrow: "Step 2 • Barcode Billing",
+          pill: "Cart: PKR 2,800",
+          title: "Scan the barcode",
+          body: "Beep. Shirt M, PKR 2,200, appears on the bill alongside Socks &times; 2 (PKR 600).",
+          subs: ["Scanning bill", "Ready to sync", "Live view"],
+          extra: "",
+        },
+        {
+          node: 0,
+          eyebrow: "Step 3 • Payment",
+          pill: "Card Selected",
+          title: "Take payment",
+          body: "Total PKR 2,800. Choose cash, card or mobile payment.",
+          subs: ["PKR 2,800 paid", "Ready to sync", "Live view"],
+          extra: "",
+        },
+        {
+          node: 0,
+          eyebrow: "Step 4 • Invoice",
+          pill: "Invoice #1042",
+          title: "Issue the invoice",
+          body: "Print it or share it.",
+          subs: ["Receipt issued", "Ready to sync", "Live view"],
+          extra: receiptHtml,
+        },
+        {
+          node: 1,
+          eyebrow: "Step 5 • Cloud Sync",
+          pill: "12 &rarr; 11 pcs",
+          title: "Stock updates itself",
+          body: "Shirt M: 12 &rarr; <strong>11 pieces</strong>. The sale is saved online.",
+          subs: ["11 in stock", "Synced online", "Updating..."],
+          extra: "",
+        },
+        {
+          node: 2,
+          eyebrow: "Step 6 • Owner Report",
+          pill: "Live Dashboard",
+          title: "You see it on your phone",
+          body: "Today&rsquo;s sales, best sellers and low stock, without calling the shop.",
+          subs: ["11 in stock", "Backup saved", "PKR 2,800 today"],
+          extra: "",
+        },
+      ];
+
+      let activeIdx = 0;
+      let timerId: ReturnType<typeof setInterval> | null = null;
+
+      function renderStep(idx: number) {
+        activeIdx = idx;
+        const s = stepsData[idx];
+        if (!s) return;
+
+        if (stepBadge) stepBadge.textContent = `Step ${idx + 1} / ${stepsData.length}`;
+
+        stepBtns.forEach((btn, j) => {
+          const isCurrent = j === idx;
+          btn.setAttribute("aria-pressed", String(isCurrent));
+          btn.classList.toggle("is-active", isCurrent);
+        });
+
+        nodes.forEach((nodeEl, n) => {
+          nodeEl?.classList.toggle("is-on", n === s.node);
+        });
+
+        if (n0Sub) n0Sub.textContent = s.subs[0];
+        if (n1Sub) n1Sub.textContent = s.subs[1];
+        if (n2Sub) n2Sub.textContent = s.subs[2];
+
+        if (outEl) {
+          outEl.innerHTML = `
+            <div class="cpd-stage-panel rounded-xl border border-[#167c70]/20 bg-[#F0FDF9] p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#167c70]">${s.eyebrow}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#0F2A26] text-[#7AE582]">${s.pill}</span>
+              </div>
+              <h4 class="text-base sm:text-lg font-bold text-[#0F2A26] mt-0 mb-1">${s.title}</h4>
+              <p class="text-sm text-zinc-700 m-0">${s.body}</p>
+              ${s.extra}
+            </div>
+          `;
+        }
+      }
+
+      function stopDemo() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        cloudDemo?.classList.add("is-paused");
+        if (playLabel) playLabel.textContent = "Play demo";
+      }
+
+      function startDemo() {
+        stopDemo();
+        cloudDemo?.classList.remove("is-paused");
+        if (playLabel) playLabel.textContent = "Pause demo";
+        timerId = setInterval(() => {
+          renderStep((activeIdx + 1) % stepsData.length);
+        }, 2800);
+      }
+
+      stepBtns.forEach((btn) => {
+        btn.addEventListener(
+          "click",
+          () => {
+            const idx = parseInt(btn.dataset.cpdStep || "0", 10);
+            stopDemo();
+            renderStep(Number.isNaN(idx) ? 0 : idx);
+          },
+          { signal: ac.signal }
+        );
+      });
+
+      playBtn?.addEventListener(
+        "click",
+        () => {
+          if (timerId !== null) stopDemo();
+          else startDemo();
+        },
+        { signal: ac.signal }
+      );
+
+      renderStep(0);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        stopDemo();
+      } else {
+        startDemo();
+      }
+
+      cleanups.push(() => {
+        stopDemo();
+        ac.abort();
+        delete cloudDemo.dataset.demoEnhanced;
+      });
+    }
+
+    // =========================================================================
+    // 16. Hulm POS PKR Plan Pricing Calculator
+    // =========================================================================
+    const hpcWidget = document.querySelector<HTMLElement>(".hulm-pricing-calculator-widget");
+    if (hpcWidget && hpcWidget.dataset.hpcEnhanced !== "true") {
+      hpcWidget.dataset.hpcEnhanced = "true";
+      const ac = new AbortController();
+
+      const uInput = hpcWidget.querySelector<HTMLInputElement>("#hpc-u");
+      const bInput = hpcWidget.querySelector<HTMLInputElement>("#hpc-b");
+      const uValBadge = hpcWidget.querySelector<HTMLElement>("#hpc-uv-badge");
+      const bValBadge = hpcWidget.querySelector<HTMLElement>("#hpc-bv-badge");
+      const capPill = hpcWidget.querySelector<HTMLElement>("#hpc-capacity-pill");
+      const planEl = hpcWidget.querySelector<HTMLElement>("#hpc-plan");
+      const planSubEl = hpcWidget.querySelector<HTMLElement>("#hpc-plan-sub");
+      const featuresEl = hpcWidget.querySelector<HTMLElement>("#hpc-features");
+      const goLink = hpcWidget.querySelector<HTMLAnchorElement>("#hpc-go");
+      const tierPills = Array.from(hpcWidget.querySelectorAll<HTMLElement>("[data-tier-pill]"));
+
+      const tierDetails: Record<
+        string,
+        {
+          label: string;
+          capacity: string;
+          href: string;
+          cta: string;
+          features: string[];
+        }
+      > = {
+        starter: {
+          label: "Starter: PKR 2,500/month",
+          capacity: "1 user • 1 branch",
+          href: "https://app.hulmsolutions.com/Register?plan=starter",
+          cta: "Start free trial →",
+          features: [
+            "POS billing & cash management",
+            "Basic inventory & sales reports",
+            "FBR integration & offline billing",
+          ],
+        },
+        growth: {
+          label: "Growth: PKR 5,500/month",
+          capacity: "Up to 5 users • 2 branches",
+          href: "https://app.hulmsolutions.com/Register?plan=growth",
+          cta: "Start free trial →",
+          features: [
+            "Everything in Starter, up to 2 shops",
+            "CRM, loyalty & customer records",
+            "Vendors, purchase orders & order workflows",
+          ],
+        },
+        business: {
+          label: "Business: PKR 11,000/month",
+          capacity: "Up to 10 users • 5 branches",
+          href: "https://app.hulmsolutions.com/Register?plan=business",
+          cta: "Start free trial →",
+          features: [
+            "Everything in Growth, up to 5 branches",
+            "Accounting dashboards & automation",
+            "API integrations & multi-branch view",
+          ],
+        },
+        enterprise: {
+          label: "Enterprise: ask for a quote",
+          capacity: "Tailored users & branches",
+          href: "/contact/?plan=enterprise",
+          cta: "Ask for a quote →",
+          features: [
+            "Custom rollout across 6+ branches or 11+ staff",
+            "Dedicated account manager & SLA options",
+            "Custom module development & onboarding",
+          ],
+        },
+      };
+
+      function setSliderFill(input: HTMLInputElement | null) {
+        if (!input) return;
+        const min = parseFloat(input.min || "1");
+        const max = parseFloat(input.max || "100");
+        const val = parseFloat(input.value || String(min));
+        const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+        input.style.setProperty("--range-pct", `${pct}%`);
+      }
+
+      function updateHpcPricing() {
+        const u = Math.max(1, parseInt(uInput?.value || "1", 10) || 1);
+        const b = Math.max(1, parseInt(bInput?.value || "1", 10) || 1);
+
+        setSliderFill(uInput);
+        setSliderFill(bInput);
+
+        if (uValBadge) {
+          uValBadge.innerHTML = `<span id="hpc-uv">${u}</span>&nbsp;${u === 1 ? "user" : "users"}`;
+        }
+        if (bValBadge) {
+          bValBadge.innerHTML = `<span id="hpc-bv">${b}</span>&nbsp;${b === 1 ? "branch" : "branches"}`;
+        }
+
+        const key =
+          u <= 1 && b <= 1
+            ? "starter"
+            : u <= 5 && b <= 2
+              ? "growth"
+              : u <= 10 && b <= 5
+                ? "business"
+                : "enterprise";
+
+        const tier = tierDetails[key];
+        if (planEl) planEl.textContent = tier.label;
+        if (capPill) capPill.textContent = tier.capacity;
+        if (planSubEl) {
+          planSubEl.textContent = `Sized for ${u} staff ${u === 1 ? "login" : "logins"} across ${b} ${b === 1 ? "branch" : "branches"}.`;
+        }
+        if (featuresEl) {
+          featuresEl.innerHTML = tier.features
+            .map(
+              (f) =>
+                `<li class="flex items-start gap-2 !text-white/90"><span class="text-[#7AE582] font-bold">&check;</span><span>${f}</span></li>`
+            )
+            .join("");
+        }
+        if (goLink) {
+          goLink.href = tier.href;
+          goLink.textContent = tier.cta;
+        }
+
+        tierPills.forEach((pill) => {
+          pill.classList.toggle("is-active", pill.dataset.tierPill === key);
+        });
+      }
+
+      uInput?.addEventListener("input", updateHpcPricing, { signal: ac.signal });
+      bInput?.addEventListener("input", updateHpcPricing, { signal: ac.signal });
+      updateHpcPricing();
+
+      cleanups.push(() => {
+        ac.abort();
+        delete hpcWidget.dataset.hpcEnhanced;
+      });
+    }
+
+    return () => {
+      cleanups.forEach((fn) => fn());
+    };
   }, []);
 
   return null;

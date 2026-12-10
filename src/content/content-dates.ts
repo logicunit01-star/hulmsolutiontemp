@@ -27,7 +27,7 @@ export const BLOG_CONTENT_UPDATED: Record<string, string> = {
   "best-free-pos-software-and-system": "2025-01-16T12:00:00+05:00",
   "how-does-pos-machine-work": "2025-01-23T12:00:00+05:00",
   "what-is-point-of-sale-transaction": "2025-02-07T12:00:00+05:00",
-  "cloud-pos-software-for-retail-stores": "2026-10-28T12:00:00+05:00",
+  "cloud-pos-software-for-retail-stores": "2026-12-10T16:12:00+05:00",
   "what-is-pos-experience-12-tips-to-satisfy-your-customers": "2025-02-11T12:00:00+05:00",
   "pos-reconciliation": "2025-02-28T12:00:00+05:00",
   "what-is-a-pos-person-meaning-and-responsibilities": "2025-03-07T12:00:00+05:00",

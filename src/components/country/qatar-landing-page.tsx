@@ -1,14 +1,17 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   ArrowRight,
   BarChart3,
   Boxes,
+  CalendarClock,
   Check,
   ChevronRight,
+  Clock,
   Globe,
   MapPin,
+  PackageCheck,
+  PackageX,
   Pill,
   Receipt,
   ShieldCheck,
@@ -16,6 +19,7 @@ import {
   Users,
   UtensilsCrossed,
   WalletCards,
+  Zap,
 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
@@ -58,30 +62,24 @@ const quickStats = [
   { value: "1 month", label: "free trial" },
 ] as const;
 
-const posShowcaseImages = [
+const beforeAfterPairs = [
   {
-    src: "/images/home/hero-pos-terminal.webp",
-    alt: "Hulm POS checkout terminal showing product catalog, cart, and billing totals",
-    width: 1024,
-    height: 498,
-    caption: "Scan, pay, and print receipts in seconds",
-    featured: true,
+    before: "Handwritten bills, long queues",
+    beforeIcon: Clock,
+    after: "Scan, pay, print in seconds",
+    afterIcon: Zap,
   },
   {
-    src: "/images/product/pos-inventory-screen.webp",
-    alt: "Hulm POS live inventory screen tracking product stock levels",
-    width: 800,
-    height: 462,
-    caption: "Live stock & reorder tracking",
-    featured: false,
+    before: "Stock counted by guesswork",
+    beforeIcon: PackageX,
+    after: "Live stock and reorder alerts",
+    afterIcon: PackageCheck,
   },
   {
-    src: "/images/home/dashboard/hulm-pos-sales-history.webp",
-    alt: "Hulm POS daily sales history and transaction records",
-    width: 2048,
-    height: 994,
-    caption: "Daily sales & ticket history",
-    featured: false,
+    before: "One report at month end",
+    beforeIcon: CalendarClock,
+    after: "Daily sales by branch",
+    afterIcon: BarChart3,
   },
 ] as const;
 
@@ -656,51 +654,47 @@ export function QatarLandingPage() {
 
             <div
               className="lg:col-span-6 space-y-3"
-              aria-label="Hulm POS software screenshots"
+              aria-label="Before and after using POS"
             >
-              {posShowcaseImages
-                .filter((img) => img.featured)
-                .map((img) => (
-                  <figure
-                    key={img.src}
-                    className="overflow-hidden rounded-2xl border border-[#eadde2] bg-[#faf3f5] p-2 shadow-sm"
+              {beforeAfterPairs.map((pair) => {
+                const BeforeIcon = pair.beforeIcon;
+                const AfterIcon = pair.afterIcon;
+                return (
+                  <div
+                    key={pair.before}
+                    className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
                   >
-                    <Image
-                      src={img.src}
-                      alt={img.alt}
-                      width={img.width}
-                      height={img.height}
-                      sizes="(min-width: 1024px) 540px, calc(100vw - 32px)"
-                      className="h-auto w-full rounded-xl border border-[#eadde2]/70 bg-white object-cover"
-                    />
-                    <figcaption className="px-2 pt-2 pb-1 text-xs font-semibold text-[#5d5058]">
-                      {img.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {posShowcaseImages
-                  .filter((img) => !img.featured)
-                  .map((img) => (
-                    <figure
-                      key={img.src}
-                      className="overflow-hidden rounded-2xl border border-[#eadde2] bg-[#faf3f5] p-2 shadow-sm"
-                    >
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        width={img.width}
-                        height={img.height}
-                        sizes="(min-width: 1024px) 260px, (min-width: 640px) 46vw, calc(100vw - 32px)"
-                        className="h-auto w-full rounded-xl border border-[#eadde2]/70 bg-white object-cover"
-                      />
-                      <figcaption className="px-1.5 pt-2 pb-0.5 text-xs font-semibold text-[#5d5058]">
-                        {img.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
-              </div>
+                    <div className="flex items-start gap-3 rounded-xl p-3.5 sm:p-4 bg-[#fdecee] text-[#7a1a2b] border border-[#f4c9d0] text-sm leading-snug">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#f9d7dc] text-[#8a1538]"
+                      >
+                        <BeforeIcon className="h-4.5 w-4.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <strong className="block font-bold text-xs uppercase tracking-wider mb-1 text-[#7a1a2b]">
+                          Before
+                        </strong>
+                        <span>{pair.before}</span>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3 rounded-xl p-3.5 sm:p-4 bg-[#e8f6ee] text-[#14532d] border border-[#bfe5cd] text-sm leading-snug">
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#ccebd8] text-[#14532d]"
+                      >
+                        <AfterIcon className="h-4.5 w-4.5" />
+                      </span>
+                      <div className="min-w-0">
+                        <strong className="block font-bold text-xs uppercase tracking-wider mb-1 text-[#14532d]">
+                          With POS
+                        </strong>
+                        <span>{pair.after}</span>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </Container>

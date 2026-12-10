@@ -7,7 +7,6 @@ import {
   BarChart3,
   Boxes,
   Building2,
-  Check,
   CheckCircle2,
   ClipboardList,
   ExternalLink,
@@ -17,13 +16,12 @@ import {
   Smartphone,
   Sparkles,
   Star,
-  TrendingUp,
-  Zap,
 } from "lucide-react";
 
 import { FaqDetails } from "@/components/seo/faq-details";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { HomeIndustriesCarousel } from "@/components/home/HomeIndustriesCarousel";
+import { HomePricingEstimator } from "@/components/home/HomePricingEstimator";
 import { DashboardTabs } from "@/components/home/DashboardTabs";
 import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
 import { OutcomesSection } from "@/components/home/OutcomesSection";
@@ -304,7 +302,7 @@ export default function HomePage() {
         }}
       />
 
-      <Section data-reveal className="relative overflow-hidden py-16 sm:py-20 lg:py-24">
+      <Section data-reveal className="relative overflow-hidden py-10 sm:py-16 lg:py-20">
         {/* Soft background ambient gradient */}
         <div
           aria-hidden="true"
@@ -312,120 +310,14 @@ export default function HomePage() {
         />
 
         <Container>
-          <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#dce7e3] bg-white p-5 sm:p-10 lg:grid lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-14 lg:p-14 shadow-[0_24px_70px_-25px_rgba(21,40,37,0.12)]">
-            {/* Subtle decorative top accent line */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[#167c70] to-transparent"
-            />
-
-            {/* Left Column: Heading, description & value pillars */}
-            <div>
-              <div className="mb-3.5 sm:mb-4 inline-flex items-center gap-1.5 rounded-full border border-[#167c70]/20 bg-[#167c70]/8 px-3.5 py-1 text-xs font-semibold text-[#167c70]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>{homeContent.pricing.eyebrow}</span>
-              </div>
-
-              <h2
-                data-eyebrow={homeContent.pricing.eyebrow}
-                className="text-xl font-bold tracking-tight text-[#0F2A26] text-balance sm:text-3xl lg:text-[34px] lg:leading-[1.22]"
-              >
-                {homeContent.pricing.heading}
-              </h2>
-
-              <p className="mt-3.5 sm:mt-4 text-sm sm:text-base leading-relaxed text-zinc-600 sm:text-lg max-w-xl">
-                {homeContent.pricing.description}
-              </p>
-
-              {/* 3 Value Pillars */}
-              <div className="mt-6 sm:mt-8 grid grid-cols-1 gap-3.5 sm:gap-4 border-t border-zinc-100 pt-5 sm:pt-6 sm:grid-cols-3">
-                <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                    <Zap className="h-4.5 w-4.5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#0F2A26]">Quick Setup</p>
-                    <p className="text-xs leading-relaxed text-zinc-500">Be up and running same day with onboarding.</p>
-                  </div>
-                </div>
-                <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                    <ShieldCheck className="h-4.5 w-4.5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#0F2A26]">No Hidden Costs</p>
-                    <p className="text-xs leading-relaxed text-zinc-500">Transparent monthly billing with no setup penalties.</p>
-                  </div>
-                </div>
-                <div className="flex sm:flex-col items-center sm:items-start gap-3 sm:gap-1.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                    <TrendingUp className="h-4.5 w-4.5" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-[#0F2A26]">Scales With You</p>
-                    <p className="text-xs leading-relaxed text-zinc-500">Add counters, registers, and branches as you grow.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Premium High-Converting Pricing Card */}
-            <div className="relative mt-7 sm:mt-8 lg:mt-0 overflow-hidden rounded-2xl border-2 border-[#167c70]/25 bg-gradient-to-b from-[#f8fbf9] via-white to-[#f4f9f6] p-5 sm:p-8 shadow-[0_20px_45px_-12px_rgba(22,124,112,0.12)]">
-              {/* Card Header */}
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center rounded-md bg-[#167c70]/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#167c70]">
-                  {homeContent.pricing.note}
-                </span>
-              </div>
-
-              {/* Price display */}
-              <div className="mt-3.5 sm:mt-4 flex items-baseline gap-2">
-                <span className="text-3xl font-extrabold tracking-tight text-[#0F2A26] sm:text-5xl">
-                  {homeContent.pricing.price}
-                </span>
-                <span className="text-sm font-semibold text-zinc-500">
-                  {homeContent.pricing.cadence}
-                </span>
-              </div>
-              <p className="mt-1 text-xs text-zinc-500">Billed monthly &bull; Cancel or change plans anytime</p>
-
-              {/* Small Table of Inclusions */}
-              <div className="mt-5 sm:mt-6 overflow-hidden rounded-xl border border-zinc-200/90 bg-white">
-                <table className="w-full text-left text-xs sm:text-[13px] border-collapse">
-                  <caption className="sr-only">Starter Plan Inclusions</caption>
-                  <tbody className="divide-y divide-zinc-100">
-                    {homeContent.pricing.bullets.map((feature) => (
-                      <tr key={feature} className="transition-colors hover:bg-zinc-50/60">
-                        <td className="py-2.5 px-3 sm:px-4 font-medium text-zinc-700">
-                          {feature}
-                        </td>
-                        <td className="py-2.5 px-3 sm:px-4 text-right">
-                          <span className="inline-flex items-center gap-1 font-semibold text-[#167c70]">
-                            <Check className="h-3.5 w-3.5 stroke-[2.5]" aria-hidden="true" />
-                            <span className="text-[11px] sm:text-xs">Included</span>
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-
-              {/* CTA Button */}
-              <Button asChild size="lg" className="group mt-6 sm:mt-7 h-12 w-full justify-center rounded-xl bg-[#0F2A26] text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#167c70]">
-                <Link href={homeContent.pricing.cta.href}>
-                  <span>{homeContent.pricing.cta.label}</span>
-                  <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-              </Button>
-
-              {/* Trust Reassurance */}
-              <div className="mt-3.5 sm:mt-4 flex items-center justify-center gap-1.5 text-xs font-medium text-zinc-500">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#167c70]" />
-                <span>90-day free trial &bull; Instant activation</span>
-              </div>
-            </div>
-          </div>
+          <HomePricingEstimator
+            eyebrow={homeContent.pricing.eyebrow}
+            heading={homeContent.pricing.heading}
+            description={homeContent.pricing.description}
+            ctaHref={homeContent.pricing.cta.href}
+            ctaLabel={homeContent.pricing.cta.label}
+            starterBullets={homeContent.pricing.bullets}
+          />
         </Container>
       </Section>
 

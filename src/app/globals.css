@@ -1730,7 +1730,10 @@
   .cloud-pos-demo-widget .hulm-live-dot,
   .cloud-pos-demo-widget .cpd-wire-stream,
   .cloud-pos-demo-widget .cpd-stage-panel,
-  .cloud-pos-demo-widget .hulm-receipt-slip {
+  .cloud-pos-demo-widget .hulm-receipt-slip,
+  .website-store-demo-widget .hulm-live-dot,
+  .website-store-demo-widget .hulm-store-pop,
+  .website-store-demo-widget .hulm-sync-wire-active {
     animation: none !important;
   }
   .cloud-pos-demo-widget .cpd-node,
@@ -1738,4 +1741,35 @@
   .hulm-pricing-calculator-widget .hulm-range-slider::-webkit-slider-thumb {
     transition: none !important;
   }
+}
+
+/* Website Store Demo Animations (Hulm Theme) */
+@keyframes hulmStorePop {
+  from {
+    opacity: 0;
+    transform: translateX(-28px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.website-store-demo-widget .hulm-live-dot {
+  animation: hulmLivePulse 1.6s ease-in-out infinite;
+}
+
+.website-store-demo-widget .hulm-store-pop {
+  animation: hulmStorePop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.website-store-demo-widget .hulm-sync-wire-active {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-primary) 0 14px,
+    var(--color-lime) 14px 18px,
+    transparent 18px 28px
+  );
+  background-size: 28px 100%;
+  animation: hulmWireFlow 0.75s linear infinite;
 }

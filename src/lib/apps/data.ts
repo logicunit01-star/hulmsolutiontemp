@@ -1176,18 +1176,18 @@ export const appsData: Record<string, AppDetailData> = {
   "website": {
     slug: "website",
     name: "Website & Ecommerce Store",
-    title: "Connected Ecommerce Store | Hulm Solutions",
-    metaTitle: "Connected Ecommerce Store | Hulm Solutions",
-    metaDescription: "Start selling online with Hulm's one-click ecommerce store. Fast setup, management, & integrations to grow your business. Get your free demo!",
+    title: "POS With Online Store: One-Tap Ecommerce Website | Hulm POS",
+    metaTitle: "POS With Online Store: One-Tap Ecommerce Website | Hulm POS",
+    metaDescription: "Turn your Hulm POS inventory into an ecommerce website in one tap. Products, prices and stock stay in sync. Try Hulm POS free for 1 month.",
     icon: Store,
     hero: {
       badge: "ONE-TAP ECOMMERCE",
-      headline: "One-Tap Ecommerce Store - Turn Your Inventory into Online Sales",
-      subheadline: "The only POS module that turns your entire business inventory into a professional e-commerce store with one single click. No developers, no hosting headaches, just your products live and ready to sell.",
-      primaryCtaText: "Start 90-Day Free Trial",
+      headline: "POS With an Online Store, Built in One Tap",
+      subheadline: "With Hulm POS, the products you already manage become your ecommerce website. Pick what to sell, tap publish and share your store link.",
+      primaryCtaText: "Start 1-month free trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
-      secondaryCtaText: "Contact Us",
-      secondaryCtaLink: "/contact/"
+      secondaryCtaText: "Try the one-tap demo",
+      secondaryCtaLink: "#demo"
     },
     whatIs: {
       headline: "From POS to Ecommerce Store in Three Taps",
@@ -1277,28 +1277,28 @@ export const appsData: Record<string, AppDetailData> = {
       ]
     },
     faq: {
-      headline: "Ecommerce Online Store FAQs",
-      description: "Answers to common questions about launching an online store with Hulm.",
+      headline: "Frequently asked questions",
+      description: "Answers to common questions about launching an online store with Hulm POS.",
       items: [
         {
-          question: "Do I need any technical knowledge to set up my ecommerce store?",
-          answer: "None at all. The Website module is a one-tap activation inside your existing POS dashboard. No code, no configuration, and no design work required. Your products and categories appear online automatically."
+          question: "Do I need technical knowledge?",
+          answer: "No coding is needed. You manage products from your POS."
         },
         {
-          question: "What happens when I add new products in my POS?",
-          answer: "New products appear on your store automatically, usually within seconds. This also applies to price updates, stock level changes, product descriptions, and images."
+          question: "Do new products appear on the website?",
+          answer: "Published catalogue changes, including price and stock, sync from your POS."
         },
         {
-          question: "Can I use my own custom domain (like myshop.com)?",
-          answer: "Yes. On the Starter plan you get a yourname.mywebsite.pk domain, and you can easily connect any custom .com or .pk domain you own."
+          question: "Can I use my own domain?",
+          answer: "Yes. You can connect a .com or .pk domain that you own."
         },
         {
-          question: "Where do online orders go? Does my team need a separate system?",
-          answer: "No separate system. Every online order appears directly in your POS dashboard, the same place you manage in-store sales. Inventory is automatically deducted when an order comes in."
+          question: "How do customers pay?",
+          answer: "By cash on delivery or bank transfer."
         },
         {
-          question: "What payment methods are available for my customers?",
-          answer: "Customers can pay by cash on delivery or direct bank transfer. Online payment gateways are not available yet; they are planned for a future update."
+          question: "Is there a free trial?",
+          answer: "You can try Hulm POS free for 1 month. Confirm website module access with the team."
         }
       ]
     }

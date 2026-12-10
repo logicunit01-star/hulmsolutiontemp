@@ -63,7 +63,6 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
       "/reporting-module/",
       "/logistics-management-software/",
       "/cattle-management-software/",
-      "/website/",
       "/industries/",
       "/industries/bakery-pos-system/",
       "/industries/cafe/",
@@ -87,4 +86,5 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
   "/pos-software-karachi/": "2026-12-03T16:07:00+05:00",
   "/pos-software-lahore/": "2026-12-03T18:15:00+05:00",
   "/pos-software-islamabad/": "2026-12-03T18:15:00+05:00",
+  "/website/": "2026-12-10T19:00:00+05:00",
 };

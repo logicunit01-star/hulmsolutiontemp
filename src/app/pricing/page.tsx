@@ -24,6 +24,8 @@ import { LinkChips } from "@/components/seo/link-chips";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
+import { PricingPlansTabs } from "@/components/pages/pricing/pricing-plans-tabs";
+import { homeContent } from "@content/pages/home";
 import { pricingContent } from "@content/pages/pricing";
 import { pageJsonLd, seoMetadata, SITE_URL } from "@/lib/seo/page-seo";
 
@@ -163,72 +165,84 @@ export default function PricingPage() {
 
       <Section data-reveal className="pt-10 md:pt-14 lg:pt-16">
         <Container>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4 items-stretch">
-            {pricingContent.plans.map((plan) => (
-              <article
-                key={plan.name}
-                data-track-location={`pricing_plan_${plan.name.toLowerCase()}`}
-                className={`lift relative flex h-full flex-col rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
-                  plan.highlighted
-                    ? "border-2 border-[#167c70] bg-gradient-to-b from-[#f8fbf9] via-white to-[#f4f9f6] shadow-[0_20px_45px_-12px_rgba(22,124,112,0.18)]"
-                    : "border border-[#E4E2DA] bg-white shadow-xs hover:border-[#167c70]/30 hover:shadow-md"
-                }`}
-              >
-                {plan.highlighted ? (
-                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#167c70] px-3 py-0.5 text-xs font-bold text-white shadow-sm">
-                    <Sparkles className="h-3 w-3" /> Most Popular
-                  </span>
-                ) : null}
-                <div className={plan.highlighted ? "pt-2" : ""}>
-                  <p className="text-sm font-bold uppercase tracking-wider text-[#167c70]">{plan.name}</p>
-                  <h2 className="mt-2 min-h-14 text-xl font-bold leading-7 text-[#0F2A26]">{plan.audience}</h2>
-                  <p className="mt-2 min-h-16 text-sm leading-6 text-zinc-600">{plan.summary}</p>
-                </div>
-
-                <div className="mt-5 border-y border-zinc-100 py-5">
-                  <p className="text-3xl font-extrabold tracking-tight text-[#0F2A26]">
-                    {plan.price}
-                    <span className="ml-2 text-sm font-medium text-zinc-500">{plan.cadence}</span>
-                  </p>
-                  <p className="mt-2.5 flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700">
-                    <Building2 className="h-4 w-4 text-[#167c70]" />
-                    {plan.capacity}
-                  </p>
-                </div>
-
-                <ul className="mt-5 flex-1 space-y-3">
-                  {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm leading-5 text-zinc-700">
-                      <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#167c70]/10 text-[#167c70] mt-0.5">
-                        <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                      </div>
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  asChild
-                  size="lg"
-                  className={
-                    plan.highlighted
-                      ? "mt-8 w-full bg-[#0F2A26] text-white hover:bg-[#167c70]"
-                      : "mt-8 w-full"
-                  }
-                  variant={plan.highlighted ? "default" : "outline"}
-                >
-                  <Link
-                    href={plan.cta.href}
-                    target={plan.cta.href.startsWith("http") ? "_blank" : undefined}
-                    rel={plan.cta.href.startsWith("http") ? "noreferrer" : undefined}
+          <PricingPlansTabs
+            estimator={{
+              eyebrow: homeContent.pricing.eyebrow,
+              heading: homeContent.pricing.heading,
+              description: homeContent.pricing.description,
+              ctaHref: "/pricing/",
+              ctaLabel: "Compare all plans",
+              starterBullets: homeContent.pricing.bullets,
+            }}
+            plansPanel={
+              <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4 items-stretch">
+                {pricingContent.plans.map((plan) => (
+                  <article
+                    key={plan.name}
+                    data-track-location={`pricing_plan_${plan.name.toLowerCase()}`}
+                    className={`lift relative flex h-full flex-col rounded-2xl p-6 sm:p-7 transition-all duration-300 ${
+                      plan.highlighted
+                        ? "border-2 border-[#167c70] bg-gradient-to-b from-[#f8fbf9] via-white to-[#f4f9f6] shadow-[0_20px_45px_-12px_rgba(22,124,112,0.18)]"
+                        : "border border-[#E4E2DA] bg-white shadow-xs hover:border-[#167c70]/30 hover:shadow-md"
+                    }`}
                   >
-                    {plan.cta.label}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
-              </article>
-            ))}
-          </div>
+                    {plan.highlighted ? (
+                      <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full bg-[#167c70] px-3 py-0.5 text-xs font-bold text-white shadow-sm">
+                        <Sparkles className="h-3 w-3" /> Most Popular
+                      </span>
+                    ) : null}
+                    <div className={plan.highlighted ? "pt-2" : ""}>
+                      <p className="text-sm font-bold uppercase tracking-wider text-[#167c70]">{plan.name}</p>
+                      <h2 className="mt-2 min-h-14 text-xl font-bold leading-7 text-[#0F2A26]">{plan.audience}</h2>
+                      <p className="mt-2 min-h-16 text-sm leading-6 text-zinc-600">{plan.summary}</p>
+                    </div>
+
+                    <div className="mt-5 border-y border-zinc-100 py-5">
+                      <p className="text-3xl font-extrabold tracking-tight text-[#0F2A26]">
+                        {plan.price}
+                        <span className="ml-2 text-sm font-medium text-zinc-500">{plan.cadence}</span>
+                      </p>
+                      <p className="mt-2.5 flex items-center gap-2 text-xs sm:text-sm font-semibold text-zinc-700">
+                        <Building2 className="h-4 w-4 text-[#167c70]" />
+                        {plan.capacity}
+                      </p>
+                    </div>
+
+                    <ul className="mt-5 flex-1 space-y-3">
+                      {plan.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-2.5 text-xs sm:text-sm leading-5 text-zinc-700">
+                          <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#167c70]/10 text-[#167c70] mt-0.5">
+                            <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                          </div>
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Button
+                      asChild
+                      size="lg"
+                      className={
+                        plan.highlighted
+                          ? "mt-8 w-full bg-[#0F2A26] text-white hover:bg-[#167c70]"
+                          : "mt-8 w-full"
+                      }
+                      variant={plan.highlighted ? "default" : "outline"}
+                    >
+                      <Link
+                        href={plan.cta.href}
+                        target={plan.cta.href.startsWith("http") ? "_blank" : undefined}
+                        rel={plan.cta.href.startsWith("http") ? "noreferrer" : undefined}
+                      >
+                        {plan.cta.label}
+                        <ArrowRight className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </article>
+                ))}
+              </div>
+            }
+          />
           <p className="mx-auto mt-7 max-w-3xl text-center text-xs sm:text-sm leading-6 text-zinc-500">
             Prices are shown in PKR. Confirm the billing schedule, applicable taxes, optional services and final payable amount with Hulm before purchase.
             Subscriptions follow our{" "}

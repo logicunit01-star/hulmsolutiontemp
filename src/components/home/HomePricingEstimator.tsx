@@ -1,23 +1,17 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   Check,
+  ChevronDown,
   Globe,
   ShieldCheck,
   Sparkles,
   TrendingUp,
   Zap,
 } from "lucide-react";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 type TierKey = "starter" | "growth" | "business" | "enterprise";
 type CountryCode = "PK" | "SA" | "AE" | "QA" | "US";
@@ -54,6 +48,8 @@ export interface HomePricingEstimatorProps {
   ctaHref: string;
   ctaLabel: string;
   starterBullets: readonly string[];
+  hideCountrySelector?: boolean;
+  onSecondaryClick?: () => void;
 }
 
 const REGISTER_URL = "https://app.hulmsolutions.com/Register";
@@ -474,13 +470,41 @@ export function HomePricingEstimator({
   ctaHref,
   ctaLabel,
   starterBullets,
+  hideCountrySelector = false,
+  onSecondaryClick,
 }: HomePricingEstimatorProps) {
   const usersInputId = useId();
   const branchesInputId = useId();
+  const countryListboxId = useId();
 
   const [countryCode, setCountryCode] = useState<CountryCode>("PK");
+  const [countryMenuOpen, setCountryMenuOpen] = useState<boolean>(false);
   const [users, setUsers] = useState<number>(1);
   const [branches, setBranches] = useState<number>(1);
+  const countryDropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!countryMenuOpen) return;
+    function handleClickOutside(event: MouseEvent) {
+      if (
+        countryDropdownRef.current &&
+        !countryDropdownRef.current.contains(event.target as Node)
+      ) {
+        setCountryMenuOpen(false);
+      }
+    }
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setCountryMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [countryMenuOpen]);
 
   const configs = buildCountryConfigs(starterBullets, ctaHref, ctaLabel);
   const activeCountry = configs[countryCode];
@@ -530,38 +554,87 @@ export function HomePricingEstimator({
               <span>{eyebrow}</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-zinc-500 hidden sm:inline">
-                Country:
-              </span>
-              <Select
-                value={countryCode}
-                onValueChange={(val) => setCountryCode(val as CountryCode)}
-              >
-                <SelectTrigger
-                  aria-label="Select country for pricing"
-                  className="h-8 w-auto min-w-[168px] gap-1.5 rounded-full border-[#dce7e3] bg-[#FAF9F5] px-3 py-1 text-xs font-semibold text-[#0F2A26] shadow-2xs hover:border-[#167c70]/40 focus:ring-[#167c70] whitespace-nowrap"
-                >
-                  <div className="flex items-center gap-1.5 whitespace-nowrap">
-                    <Globe className="h-3.5 w-3.5 text-[#167c70] shrink-0" aria-hidden="true" />
-                    <SelectValue />
-                  </div>
-                </SelectTrigger>
-                <SelectContent align="end">
-                  {COUNTRY_LIST.map((item) => (
-                    <SelectItem key={item.code} value={item.code} className="text-xs font-medium">
-                      <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <span className="inline-flex h-4 w-5 items-center justify-center rounded bg-[#167c70]/10 text-[10px] font-bold text-[#167c70]">
-                          {item.code}
-                        </span>
-                        <span>{item.label}</span>
-                        <span className="text-zinc-400">({item.currency})</span>
+            {!hideCountrySelector ? (
+              <div className="flex items-center gap-1.5">
+                <span className="text-[11px] font-semibold text-zinc-500 hidden sm:inline">
+                  Country:
+                </span>
+                <div className="relative" ref={countryDropdownRef}>
+                  <button
+                    type="button"
+                    onClick={() => setCountryMenuOpen((prev) => !prev)}
+                    aria-label="Select country for pricing"
+                    aria-haspopup="listbox"
+                    aria-expanded={countryMenuOpen}
+                    aria-controls={countryListboxId}
+                    className="flex h-8 w-auto min-w-[168px] items-center justify-between gap-2 rounded-full border border-[#dce7e3] bg-[#FAF9F5] px-3 py-1 text-xs font-semibold text-[#0F2A26] shadow-2xs transition-colors hover:border-[#167c70]/40 focus:outline-none focus:ring-2 focus:ring-[#167c70] focus:ring-offset-1 cursor-pointer whitespace-nowrap"
+                  >
+                    <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                      <Globe className="h-3.5 w-3.5 text-[#167c70] shrink-0" aria-hidden="true" />
+                      <span className="inline-flex h-4 w-5 items-center justify-center rounded bg-[#167c70]/10 text-[10px] font-bold text-[#167c70]">
+                        {activeCountry.code}
                       </span>
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                      <span>{activeCountry.country}</span>
+                      <span className="text-zinc-400">({activeCountry.currency})</span>
+                    </span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 text-zinc-400 transition-transform duration-150 ${
+                        countryMenuOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  {countryMenuOpen ? (
+                    <ul
+                      id={countryListboxId}
+                      role="listbox"
+                      aria-label="Select country"
+                      className="absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-60 rounded-xl border border-[#dce7e3] bg-white p-1 shadow-lg z-40"
+                    >
+                      {COUNTRY_LIST.map((item) => {
+                        const isSelected = item.code === countryCode;
+                        return (
+                          <li
+                            key={item.code}
+                            role="option"
+                            aria-selected={isSelected}
+                            tabIndex={0}
+                            onClick={() => {
+                              setCountryCode(item.code);
+                              setCountryMenuOpen(false);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setCountryCode(item.code);
+                                setCountryMenuOpen(false);
+                              }
+                            }}
+                            className={`flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs font-medium cursor-pointer transition-colors ${
+                              isSelected
+                                ? "bg-[#F0FDF9] text-[#0F2A26] font-semibold"
+                                : "text-zinc-700 hover:bg-[#FAF9F5]"
+                            }`}
+                          >
+                            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                              <span className="inline-flex h-4 w-5 items-center justify-center rounded bg-[#167c70]/10 text-[10px] font-bold text-[#167c70]">
+                                {item.code}
+                              </span>
+                              <span>{item.label}</span>
+                              <span className="text-zinc-400">({item.currency})</span>
+                            </span>
+                            {isSelected ? (
+                              <Check className="h-3.5 w-3.5 text-[#167c70] shrink-0" aria-hidden="true" />
+                            ) : null}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
+                </div>
+              </div>
+            ) : null}
           </div>
 
           <h2
@@ -775,12 +848,22 @@ export function HomePricingEstimator({
 
           <p className="text-[11px] text-white/70 mt-3 mb-0 leading-relaxed text-center">
             {activeCountry.trialNote}.{" "}
-            <Link
-              href={activeCountry.pageHref}
-              className="underline font-semibold text-[#7AE582] hover:text-white ml-1"
-            >
-              {activeCountry.pageLinkLabel}
-            </Link>
+            {onSecondaryClick ? (
+              <button
+                type="button"
+                onClick={onSecondaryClick}
+                className="underline font-semibold text-[#7AE582] hover:text-white ml-1 cursor-pointer"
+              >
+                {activeCountry.pageLinkLabel}
+              </button>
+            ) : (
+              <Link
+                href={activeCountry.pageHref}
+                className="underline font-semibold text-[#7AE582] hover:text-white ml-1"
+              >
+                {activeCountry.pageLinkLabel}
+              </Link>
+            )}
             {countryCode !== "PK" ? (
               <>
                 {" · "}

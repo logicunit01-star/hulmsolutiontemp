@@ -8,13 +8,10 @@ import {
   ExternalLink,
   Layers3,
   ReceiptText,
-  ShieldCheck,
   Sparkles,
-  TrendingUp,
   Users,
   Workflow,
   X,
-  Zap,
 } from "lucide-react";
 
 import { FaqDetails } from "@/components/seo/faq-details";
@@ -129,37 +126,6 @@ export default function PricingPage() {
               </li>
             ))}
           </ul>
-
-          {/* 3 Value Pillars (from homepage theme) */}
-          <div className="mx-auto mt-12 max-w-4xl grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-[#E4E2DA] pt-8 text-left">
-            <div className="flex items-start gap-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                <Zap className="h-4.5 w-4.5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F2A26]">Quick Setup</p>
-                <p className="text-xs text-zinc-500 leading-relaxed">Be up and running same day with onboarding.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                <ShieldCheck className="h-4.5 w-4.5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F2A26]">No Hidden Costs</p>
-                <p className="text-xs text-zinc-500 leading-relaxed">Transparent billing with no setup penalties.</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3 rounded-xl border border-[#E4E2DA] bg-[#FAF9F5] p-4">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#167c70]/10 text-[#167c70]">
-                <TrendingUp className="h-4.5 w-4.5" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-[#0F2A26]">Scales With You</p>
-                <p className="text-xs text-zinc-500 leading-relaxed">Add counters and branches as you grow.</p>
-              </div>
-            </div>
-          </div>
         </Container>
       </section>
 

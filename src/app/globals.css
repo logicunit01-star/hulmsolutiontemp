@@ -1800,9 +1800,50 @@
   animation: hulmWireFlow 0.6s linear infinite;
 }
 
+/* ==========================================================================
+   Integrations Hub Diagram & Card Flow Wires (Hulm Theme)
+   ========================================================================== */
+@keyframes hulmHubLineFlow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+@keyframes hulmCardWireFlow {
+  to {
+    background-position: 16px 0;
+  }
+}
+
+.hulm-hub-line {
+  stroke-dasharray: 5 5;
+  animation: hulmHubLineFlow 0.9s linear infinite;
+}
+
+.hulm-integration-wire {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #167C70 0 8px,
+    transparent 8px 16px
+  );
+  background-size: 16px 100%;
+  animation: hulmCardWireFlow 0.7s linear infinite;
+}
+
+.hulm-integration-wire-muted {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #A1A1AA 0 6px,
+    transparent 6px 14px
+  );
+  background-size: 14px 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hulm-viz-bob,
-  .hulm-viz-wire {
+  .hulm-viz-wire,
+  .hulm-hub-line,
+  .hulm-integration-wire {
     animation: none !important;
   }
 }

@@ -1,183 +1,239 @@
-import { Container } from "@/components/ui/container";
-import { Section } from "@/components/ui/section";
-import { Plug, ShoppingCart, Calculator, ArrowRight, ShieldCheck, Code2, Boxes, Sparkles } from "lucide-react";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
+
 import { FinalCta } from "@/components/home/final-cta";
 import { GoogleReviewsSection } from "@/components/home/GoogleReviewsSection";
-import Link from "next/link";
+import { IntegrationCatalog } from "@/components/pages/integration/integration-catalog";
+import {
+  CATALOG_SECTION,
+  EXPLORE_LINKS,
+  INTEGRATION_FAQ_ITEMS,
+  INTEGRATION_FAQ_SECTION,
+  INTEGRATION_HERO,
+  SETUP_SECTION,
+  WHATSAPP_CALLOUT,
+} from "@/components/pages/integration/integration-data";
+import { IntegrationHubDiagram } from "@/components/pages/integration/integration-hub-diagram";
+import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { FaqDetails } from "@/components/seo/faq-details";
 import { JsonLd } from "@/components/seo/json-ld";
 import { LinkChips } from "@/components/seo/link-chips";
-import { pageJsonLd, seoMetadata, softwareNode } from "@/lib/seo/page-seo";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/ui/container";
+import { Section } from "@/components/ui/section";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { whatsappUrl } from "@/lib/contact-info";
 import { preloadHeroPattern } from "@/lib/hero-pattern";
+import { pageJsonLd, seoMetadata, softwareNode } from "@/lib/seo/page-seo";
 
 // Live WordPress title + meta description (they carry the current rankings).
 export const metadata = seoMetadata("/integration/");
 
-const faqItems = [
-  {
-    q: "What is POS integration?",
-    a: "POS integration connects your point of sale with other tools, such as payment gateways, accounting software, ecommerce stores and tax authorities, so sales data moves between systems instead of being re-typed.",
-  },
-  {
-    q: "Does Hulm POS integrate with Shopify and WooCommerce?",
-    a: "Supported connectors can exchange products, stock and orders between Hulm POS and a WooCommerce or Shopify store, based on the configuration agreed during setup. Hulm stays the point of sale at your counter, so the connector links your Shopify store to Hulm rather than to a separate Shopify POS.",
-    link: { label: "Hulm ecommerce store", href: "/website/" },
-  },
-  {
-    q: "Is FBR integration available?",
-    a: "Yes. Eligible sales can be connected to a configured FBR invoice workflow; registration, device and reporting requirements are confirmed during setup.",
-    link: { label: "FBR integrated POS", href: "/fbr-integrated-pos-pakistan/" },
-  },
-  {
-    q: "Which payment gateways can the POS use?",
-    a: "Payment gateway integrations are not available yet; they are planned for a future update. Today you can record cash, card, mobile-wallet and bank-transfer payments at checkout.",
-  },
-  {
-    q: "Can I build a custom integration?",
-    a: "API integrations are listed on the Business plan, and API access is available as an add-on. Confirm the scope with the Hulm team.",
-    link: { label: "POS pricing", href: "/pricing/" },
-  },
-];
-
 const schema = pageJsonLd({
   route: "/integration/",
   crumbs: [{ name: "Integrations", path: "/integration/" }],
-  node: { ...softwareNode("Hulm POS", "Hulm POS integrations for accounting, ecommerce, FBR and custom APIs."), featureList: ["FBR integration", "WooCommerce and Shopify", "Accounting software", "API and custom integrations"] },
-  faq: faqItems,
+  node: {
+    ...softwareNode(
+      "Hulm POS",
+      "Hulm POS integrations for tax invoicing, online stores, accounting, CRM, inventory and custom APIs."
+    ),
+    featureList: [
+      "Tax and e-invoicing (FBR, ZATCA, GTA)",
+      "Online stores (Shopify, WooCommerce, Hulm Store)",
+      "Accounting and ERP exports",
+      "CRM, loyalty and inventory",
+      "Custom API integrations",
+    ],
+  },
+  faq: INTEGRATION_FAQ_ITEMS,
 });
-
-const integrations = [
-  {
-    title: "FBR Integration (Pakistan)",
-    href: "/fbr-integrated-pos-pakistan/",
-    linkLabel: "Explore FBR integrated POS",
-    description: "Connect eligible sales to a configured FBR invoice workflow. Registration, device and reporting requirements are confirmed during setup.",
-    icon: ShieldCheck,
-    color: "text-[#167c70]",
-    bg: "bg-[#167c70]/10 border border-[#167c70]/20"
-  },
-  {
-    title: "Ecommerce & Online Store Integrations",
-    href: "/website/",
-    linkLabel: "Explore the Hulm ecommerce store",
-    description: "Supported WooCommerce and Shopify connectors can exchange products, stock and orders between Hulm POS and your online store based on the agreed configuration.",
-    icon: ShoppingCart,
-    color: "text-[#167c70]",
-    bg: "bg-[#167c70]/10 border border-[#167c70]/20"
-  },
-  {
-    title: "Accounting & Finance Integrations",
-    href: "/contact/",
-    linkLabel: "Ask about accounting integrations",
-    description: "Use supported exports or integrations for accounting workflows. Available fields and synchronisation schedules depend on the selected setup.",
-    icon: Calculator,
-    color: "text-blue-600",
-    bg: "bg-blue-50 border border-blue-100"
-  },
-  {
-    title: "Payment Gateway Integrations (Coming Soon)",
-    href: "/contact/",
-    linkLabel: "Ask to be notified",
-    description: "Online payment gateway integrations are planned. Until then, record cash, card, mobile-wallet and bank-transfer payments against each sale at checkout.",
-    icon: Plug,
-    color: "text-amber-600",
-    bg: "bg-amber-50 border border-amber-100"
-  },
-  {
-    title: "Inventory & CRM, Built In",
-    description: "Inventory management and customer management are native Hulm apps, so stock and customer records stay connected to each sale without a separate integration.",
-    icon: Boxes,
-    href: "/inventory-management/",
-    linkLabel: "Explore inventory management",
-    color: "text-[#167c70]",
-    bg: "bg-[#167c70]/10 border border-[#167c70]/20"
-  },
-  {
-    title: "API & Custom Integrations",
-    description: "API integrations are listed on the Business plan and API access is available as an add-on. Scope is confirmed before implementation.",
-    icon: Code2,
-    href: "/pricing/",
-    linkLabel: "See plans with API integrations",
-    color: "text-zinc-700",
-    bg: "bg-zinc-100 border border-zinc-200"
-  }
-];
 
 export default function IntegrationPage() {
   preloadHeroPattern();
+
   return (
-    <div className="relative flex flex-col min-h-screen overflow-hidden bg-white">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip bg-white">
       <JsonLd data={schema} />
-      <Breadcrumbs items={[{ name: "Integrations" }]} className="border-b border-[#E4E2DA]/70 bg-white" />
-      {/* Hero */}
-      <section className="relative overflow-hidden border-b border-zinc-200/70 bg-white pt-10 pb-16 sm:pt-14 lg:pt-16 lg:pb-20 text-center">
-        <div aria-hidden="true" className="bg-grid-fade pointer-events-none absolute inset-0" />
+      <Breadcrumbs
+        items={[{ name: "Integrations" }]}
+        className="border-b border-line bg-white"
+      />
 
-        <div className="relative z-10 max-w-3xl mx-auto px-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#167c70]/20 bg-[#167c70]/6 px-3.5 py-1 text-xs font-semibold text-[#167c70] tracking-wide mb-5">
-            <Sparkles className="w-3.5 h-3.5 text-[#167c70]" />
-            <span>Ecosystem Integrations</span>
-          </div>
-          <h1 className="text-3xl font-bold leading-[1.18] tracking-[-0.03em] text-[#0F2A26] text-balance sm:text-4xl lg:text-[44px] mb-4">
-            Hulm POS integration for retail, restaurants, Shopify &amp; more
-          </h1>
-          <p className="text-base sm:text-lg text-zinc-600 font-normal leading-relaxed max-w-2xl mx-auto">
-            Connect your retail POS or restaurant POS with supported commerce, accounting, payment and tax workflows, including Shopify, WooCommerce and FBR. We confirm compatibility and configuration before implementation.
-          </p>
-        </div>
-      </section>
+      {/* Hero + Interactive Hub Diagram */}
+      <Section className="relative overflow-hidden border-b border-border bg-white pt-14 pb-16 sm:pt-20 md:pb-24">
+        <div
+          aria-hidden="true"
+          className="bg-grid-fade pointer-events-none absolute inset-0"
+        />
+        <Container className="relative z-10">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
+            {/* Left Column: Narrative & CTAs */}
+            <div className="flex flex-col items-start">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/70 bg-background-muted px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+                <Sparkles
+                  className="h-3.5 w-3.5 text-secondary"
+                  aria-hidden="true"
+                />
+                <span>{INTEGRATION_HERO.badge}</span>
+              </div>
 
-      <Section data-reveal className="bg-[#F7F6F2] py-20 border-b border-[#E4E2DA]">
-        <Container>
-          <div className="mx-auto mb-12 max-w-3xl text-center space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#167c70]">
-              Unified Data
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2A26] tracking-tight">Hulm Solutions POS integration ecosystem</h2>
-            <p className="text-base text-zinc-600 leading-relaxed font-normal">Why POS integrations matter: every connected tool removes a manual step between the sale, the stock count and the books.</p>
-          </div>
-          <div className="grid md:grid-cols-2 gap-6">
-            {integrations.map((integration, idx) => {
-              const Icon = integration.icon;
-              return (
-                <div key={idx} className="lift bg-white p-7 lg:p-9 rounded-2xl border border-[#E4E2DA] shadow-xs flex flex-col md:flex-row gap-5 items-start hover:border-[#167c70] transition-colors">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${integration.bg} ${integration.color}`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-[#0F2A26] mb-2">{integration.title}</h3>
-                    <p className="text-zinc-600 leading-relaxed text-sm mb-4 font-normal">
-                      {integration.description}
-                    </p>
-                    <Link href={integration.href} className="inline-flex items-center text-[#167c70] font-semibold text-sm hover:text-[#105f56] transition-colors">
-                      {integration.linkLabel} <ArrowRight className="w-4 h-4 ml-1.5" />
-                    </Link>
-                  </div>
-                </div>
-              );
-            })}
+              <h1 className="text-display mb-5 text-balance text-text">
+                {INTEGRATION_HERO.headlineStart}{" "}
+                <span className="mark-lime">
+                  {INTEGRATION_HERO.headlineHighlight}
+                </span>
+              </h1>
+
+              <p className="mb-8 text-lg leading-relaxed text-text-muted">
+                {INTEGRATION_HERO.description}
+              </p>
+
+              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+                <Button
+                  asChild
+                  size="lg"
+                  className="w-full bg-primary text-white hover:bg-primary-hover sm:w-auto"
+                >
+                  <Link href={INTEGRATION_HERO.primaryCta.href}>
+                    <span>{INTEGRATION_HERO.primaryCta.label}</span>
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="w-full border-border bg-white text-text sm:w-auto"
+                >
+                  <Link
+                    href={INTEGRATION_HERO.secondaryCta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>{INTEGRATION_HERO.secondaryCta.label}</span>
+                    <ExternalLink
+                      className="ml-2 h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+
+            {/* Right Column: Hub Diagram */}
+            <IntegrationHubDiagram />
           </div>
         </Container>
       </Section>
 
-      <Section data-reveal className="bg-white py-16 md:py-24 border-b border-[#E4E2DA]">
-        <Container className="max-w-3xl">
-          <div className="text-center mb-10 space-y-3">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#167c70]">
-              Got Questions?
+      {/* Filterable Integration Catalog */}
+      <Section
+        id="integration-catalog"
+        muted
+        data-reveal
+        className="border-b border-line"
+      >
+        <Container>
+          <div className="mx-auto mb-10 max-w-3xl space-y-3 text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              {CATALOG_SECTION.eyebrow}
             </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2A26] tracking-tight">POS integration FAQs</h2>
+            <h2 className="text-3xl font-semibold text-text md:text-4xl">
+              {CATALOG_SECTION.heading}
+            </h2>
+            <p className="text-base leading-relaxed text-text-muted">
+              {CATALOG_SECTION.description}
+            </p>
           </div>
-          <FaqDetails items={faqItems} />
-          <LinkChips heading="Explore Hulm POS apps" items={[
-            { label: "POS features", href: "/features/" },
-            { label: "Inventory management", href: "/inventory-management/" },
-            { label: "Customer management", href: "/customer-management/" },
-            { label: "Retail store POS", href: "/industries/retail-store/" },
-            { label: "Restaurant POS", href: "/industries/restaurant-pos/" },
-            { label: "ZATCA e-invoicing POS", href: "/zatca/" },
-          ]} centered className="mt-10" />
+
+          <IntegrationCatalog />
+        </Container>
+      </Section>
+
+      {/* Setup Steps */}
+      <Section data-reveal className="border-b border-line bg-white">
+        <Container>
+          <div className="mx-auto mb-12 max-w-3xl space-y-3 text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              {SETUP_SECTION.eyebrow}
+            </span>
+            <h2 className="text-3xl font-semibold text-text md:text-4xl">
+              {SETUP_SECTION.heading}
+            </h2>
+          </div>
+
+          <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SETUP_SECTION.steps.map((step, index) => {
+              const stepNumber = String(index + 1).padStart(2, "0");
+              return (
+                <li
+                  key={step}
+                  className="lift flex flex-col justify-between rounded-2xl border border-line bg-background-muted p-6"
+                >
+                  <div>
+                    <div className="mb-4 flex items-center justify-between">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-ink font-mono text-sm font-bold text-lime">
+                        {stepNumber}
+                      </span>
+                      <CheckCircle2
+                        className="h-5 w-5 text-primary/60"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <p className="mb-0 text-base font-semibold leading-snug text-text">
+                      {step}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </Container>
+      </Section>
+
+      {/* FAQs + WhatsApp Callout + Related Chips */}
+      <Section
+        data-reveal
+        muted
+        className="border-b border-line py-16 md:py-24"
+      >
+        <Container className="max-w-3xl">
+          <div className="mb-10 space-y-3 text-center">
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+              {INTEGRATION_FAQ_SECTION.eyebrow}
+            </span>
+            <h2 className="text-3xl font-semibold text-text md:text-4xl">
+              {INTEGRATION_FAQ_SECTION.heading}
+            </h2>
+          </div>
+
+          <FaqDetails items={INTEGRATION_FAQ_ITEMS} />
+
+          {/* WhatsApp Conversion Card */}
+          <div className="mt-12 rounded-3xl border border-primary/30 bg-ink p-8 text-center text-white shadow-elevation-2 sm:p-10">
+            <h2 className="mt-0 mb-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              {WHATSAPP_CALLOUT.heading}
+            </h2>
+            <p className="mx-auto mb-6 max-w-md text-base text-white/85">
+              {WHATSAPP_CALLOUT.description}
+            </p>
+            <Link
+              href={whatsappUrl(WHATSAPP_CALLOUT.whatsappPrompt)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-lime px-7 py-3.5 text-sm font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:bg-lime/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            >
+              <WhatsAppIcon className="h-5 w-5" />
+              <span>{WHATSAPP_CALLOUT.ctaLabel}</span>
+            </Link>
+          </div>
+
+          <LinkChips
+            heading="Explore Hulm POS apps"
+            items={EXPLORE_LINKS}
+            centered
+            className="mt-12"
+          />
         </Container>
       </Section>
 

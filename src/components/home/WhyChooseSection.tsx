@@ -7,7 +7,7 @@ import { supportFeatureLabel } from "@content/pages/home";
 const proofPoints = [
   "Start from PKR 2,500/month per user",
   "No setup fee",
-  "Free 90-day trial",
+  "Free 1-month trial",
   "No credit card required",
   "Free data import from Excel",
   "Use it in multiple locations",

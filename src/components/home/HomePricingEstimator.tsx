@@ -87,7 +87,7 @@ function buildCountryConfigs(
       pageHref: pkFallbackHref || "/pricing/",
       pageLinkLabel: pkFallbackLabel || "See pricing",
       unitLabel: { singular: "branch", plural: "branches" },
-      trialNote: "90-day free trial • Instant activation",
+      trialNote: "1-month free trial • Instant activation",
       tiers: {
         starter: {
           name: "Starter",
@@ -157,7 +157,7 @@ function buildCountryConfigs(
       pageHref: "/pos-software-ksa/#pricing",
       pageLinkLabel: "KSA pricing details",
       unitLabel: { singular: "branch", plural: "branches" },
-      trialNote: "90-day free trial • Excludes 15% VAT",
+      trialNote: "1-month free trial • Excludes 15% VAT",
       tiers: {
         starter: {
           name: "Starter",
@@ -233,7 +233,7 @@ function buildCountryConfigs(
       pageHref: "/pos-software-uae/#pricing",
       pageLinkLabel: "UAE pricing details",
       unitLabel: { singular: "branch", plural: "branches" },
-      trialNote: "90-day free trial • Excludes 5% UAE VAT",
+      trialNote: "1-month free trial • Excludes 5% UAE VAT",
       tiers: {
         starter: {
           name: "Starter",

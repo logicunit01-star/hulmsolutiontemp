@@ -36,7 +36,7 @@ const GCC_ISOS = ["AE", "SA", "QA", "KW", "BH", "OM"] as const;
 
 export function UaeForm({
   formHeading = "Start selling with Hulm POS in the UAE today",
-  formSubheading = "90 days free. No credit card. Setup help on WhatsApp, 9 AM to 6 PM Dubai time.",
+  formSubheading = "1 month free. No credit card. Setup help on WhatsApp, 9 AM to 6 PM Dubai time.",
 }: UaeFormProps) {
   const [formData, setFormData] = useState({
     name: "",

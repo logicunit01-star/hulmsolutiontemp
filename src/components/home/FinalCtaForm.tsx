@@ -201,7 +201,7 @@ export function FinalCtaForm({
         </div>
 
         <div className="pt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs text-zinc-500 font-medium">
-          <span>🔒 Free 90-day trial</span>
+          <span>🔒 Free 1-month trial</span>
           <span>•</span>
           <span>No credit card needed</span>
         </div>

@@ -40,7 +40,7 @@ const WHATSAPP_DEMO_URL = whatsappUrl(
   "Hello Hulm team, I'd like to book a live demo for Hulm POS in the UAE (/pos-software-uae/)."
 );
 
-export const UAE_META_TITLE = "POS Software UAE | POS System Dubai – Free 90-Day Trial";
+export const UAE_META_TITLE = "POS Software UAE | POS System Dubai – Free 1-Month Trial";
 export const UAE_META_DESCRIPTION =
   "Hulm is POS software UAE businesses can start in minutes: AED billing from AED 119/mo, 5% VAT invoices, Arabic/English receipts, offline mode and multi-branch control.";
 
@@ -58,7 +58,7 @@ const quickStats = [
   { value: "عربي", label: "Arabic interface", isArabic: true },
   { value: "Offline", label: "keeps selling", isArabic: false },
   { value: "7", label: "Emirates, one dashboard", isArabic: false },
-  { value: "90 days", label: "free, no card", isArabic: false },
+  { value: "1 month", label: "free, no card", isArabic: false },
 ] as const;
 
 const whyCloudCards = [
@@ -355,11 +355,11 @@ const comparisonRows = [
 export const uaeFaqs: FaqDetailsItem[] = [
   {
     q: "What is the best POS system in UAE?",
-    a: "The best POS system in UAE bills in AED, prints 5% VAT tax invoices, supports Arabic/English receipts, tracks stock live and manages every branch from one dashboard. Hulm POS covers all of these and starts free for 90 days.",
+    a: "The best POS system in UAE bills in AED, prints 5% VAT tax invoices, supports Arabic/English receipts, tracks stock live and manages every branch from one dashboard. Hulm POS covers all of these and starts free for 1 month.",
   },
   {
     q: "How much does POS software in Dubai cost?",
-    a: "Cloud POS software in Dubai runs on a monthly subscription, while traditional systems add upfront licence and server costs. Hulm plans in the UAE start at AED 119 per month (Starter), AED 219 per month (Growth) and AED 349 per month (Business), excluding 5% VAT, with a 90-day free trial.",
+    a: "Cloud POS software in Dubai runs on a monthly subscription, while traditional systems add upfront licence and server costs. Hulm plans in the UAE start at AED 119 per month (Starter), AED 219 per month (Growth) and AED 349 per month (Business), excluding 5% VAT, with a 1-month free trial.",
     link: { label: "Pricing plans", href: "/pricing/" },
   },
   {
@@ -699,7 +699,7 @@ export function UaeLandingPage() {
                   size="lg"
                   className="min-h-[48px] bg-[#C8A138] hover:bg-[#d8b146] text-[#0F2A26] font-bold rounded-lg px-6 text-sm shadow-sm transition-colors"
                 >
-                  <a href="#trial-form">Start 90-Day Free Trial</a>
+                  <a href="#trial-form">Start 1-Month Free Trial</a>
                 </Button>
 
                 <Button
@@ -749,7 +749,7 @@ export function UaeLandingPage() {
           <div className="rounded-2xl border border-[#C6D8CF] border-l-4 border-l-[#167c70] bg-[#EAF2EE]/75 p-5 sm:p-7">
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#0F2A26] mb-0">
               <strong className="font-bold">What is the best POS system in UAE?</strong>{" "}
-              The best POS system in UAE bills in AED, prints FTA-compliant 5% VAT tax invoices, supports Arabic/English receipts, tracks stock in real time and controls every branch from one cloud dashboard. Hulm POS delivers all of this from AED 119 per month, with a 90-day free trial.
+              The best POS system in UAE bills in AED, prints FTA-compliant 5% VAT tax invoices, supports Arabic/English receipts, tracks stock in real time and controls every branch from one cloud dashboard. Hulm POS delivers all of this from AED 119 per month, with a 1-month free trial.
             </p>
           </div>
 
@@ -1240,7 +1240,7 @@ export function UaeLandingPage() {
           </div>
 
           <p className="mt-6 text-xs sm:text-[13px] text-zinc-600 leading-relaxed mb-0">
-            All plans include a 90-day free trial, no credit card required, WhatsApp onboarding and cancel anytime. Running 6+ branches in the UAE?{" "}
+            All plans include a 1-month free trial, no credit card required, WhatsApp onboarding and cancel anytime. Running 6+ branches in the UAE?{" "}
             <a
               href={WHATSAPP_DEMO_URL}
               target="_blank"

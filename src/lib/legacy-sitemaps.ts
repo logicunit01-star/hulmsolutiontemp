@@ -23,6 +23,7 @@ export const newSitePaths = [
   "/blog/forget-to-update-stock/",
   "/blog/one-branch-profitable-another-losing-branch-performance/",
   "/blog/manage-shop-remotely/",
+  "/blog/supplier-purchase-stock-tracking/",
 ];
 
 // Non-blog pages were rebuilt with the new site; blog posts keep their original modified date.

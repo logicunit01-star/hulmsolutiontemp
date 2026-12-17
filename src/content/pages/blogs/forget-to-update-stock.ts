@@ -117,7 +117,7 @@ export const forgetToUpdateStockBlog: SingleBlogData = {
   <li><strong>Eliminate separate stock entries:</strong> Never ask employees to record a sale on a counter register and then open an Excel sheet to update stock.</li>
   <li><strong>Use barcode scanning at checkout:</strong> Scanning the barcode records the sale, issues the customer receipt, and subtracts the exact quantity from stock simultaneously.</li>
   <li><strong>Enable automatic stock updates after sales:</strong> Ensure your <a href="/inventory-management/" class="text-[#167c70] font-semibold underline">inventory management software for retail stores</a> deducts quantities instantly when checkout completes.</li>
-  <li><strong>Record supplier inward shipments digitally:</strong> Log incoming stock immediately using purchase invoices rather than keeping paper slips in a drawer.</li>
+  <li><strong>Record supplier inward shipments digitally:</strong> Follow a structured <a href="/blog/supplier-purchase-stock-tracking/" class="text-[#167c70] font-semibold underline">supplier purchase and stock tracking</a> workflow to log verified incoming quantities rather than keeping paper slips in a drawer.</li>
   <li><strong>Handle returns and damages within the POS:</strong> Create standard digital workflows for returned items, exchanges, and expired goods.</li>
   <li><strong>Perform regular cycle audits:</strong> Count 10 to 20 fast-moving products weekly to catch unrecorded shrinkage before month-end.</li>
 </ol>

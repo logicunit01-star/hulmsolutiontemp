@@ -11,6 +11,7 @@ import { forgetToUpdateStockBlog } from "@/content/pages/blogs/forget-to-update-
 import { oneBranchProfitableAnotherLosingBlog } from "@/content/pages/blogs/one-branch-profitable-another-losing-branch-performance";
 import { manageShopRemotelyBlog } from "@/content/pages/blogs/manage-shop-remotely";
 import { cloudPosSoftwareForRetailStoresBlog } from "@/content/pages/blogs/cloud-pos-software-for-retail-stores";
+import { supplierPurchaseStockTrackingBlog } from "@/content/pages/blogs/supplier-purchase-stock-tracking";
 
 export interface SingleBlogData {
   slug: string;
@@ -30,6 +31,7 @@ export interface SingleBlogData {
 }
 
 export const allBlogsData: Record<string, SingleBlogData> = {
+  "supplier-purchase-stock-tracking": supplierPurchaseStockTrackingBlog,
   "manage-shop-remotely": manageShopRemotelyBlog,
   "one-branch-profitable-another-losing-branch-performance": oneBranchProfitableAnotherLosingBlog,
   "forget-to-update-stock": forgetToUpdateStockBlog,

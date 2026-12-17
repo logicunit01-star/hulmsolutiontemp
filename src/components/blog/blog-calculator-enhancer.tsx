@@ -2008,6 +2008,407 @@ export function BlogCalculatorEnhancer() {
       });
     }
 
+    // =========================================================================
+    // 17. Supplier Purchase-to-Stock & Weighted Average Valuation Calculator
+    // =========================================================================
+    const ssvcWidget = document.querySelector<HTMLElement>(".supplier-stock-valuation-calculator-widget");
+    if (ssvcWidget && ssvcWidget.dataset.ssvcEnhanced !== "true") {
+      ssvcWidget.dataset.ssvcEnhanced = "true";
+      const ac = new AbortController();
+
+      const inOpening = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-opening");
+      const inOpeningCost = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-opening-cost");
+      const inOrdered = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-ordered");
+      const inReceived = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-received");
+      const inDamaged = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-damaged");
+      const inPurchaseCost = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-purchase-cost");
+      const inSold = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-sold");
+      const inPhysical = ssvcWidget.querySelector<HTMLInputElement>("#ssvc-physical");
+
+      const outAccepted = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-accepted");
+      const outShort = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-short");
+      const outClosing = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-closing");
+      const outVariance = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-variance");
+      const outWeightedCost = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-weighted-cost");
+      const outStockValue = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-stock-value");
+      const outDamagedValue = ssvcWidget.querySelector<HTMLElement>("#ssvc-out-damaged-value");
+      const statusBadge = ssvcWidget.querySelector<HTMLElement>("#ssvc-status-badge");
+      const diagnosisBox = ssvcWidget.querySelector<HTMLElement>("#ssvc-diagnosis-box");
+      const presetBtns = Array.from(ssvcWidget.querySelectorAll<HTMLButtonElement>(".ssvc-preset-btn"));
+
+      const fmtNum = (n: number) => Math.round(n).toLocaleString();
+      const fmtRs = (n: number) => `Rs. ${Math.round(n).toLocaleString()}`;
+
+      function calculateSupplierStock() {
+        const opening = Math.max(0, parseFloat(inOpening?.value || "0") || 0);
+        const openingCost = Math.max(0, parseFloat(inOpeningCost?.value || "0") || 0);
+        const ordered = Math.max(0, parseFloat(inOrdered?.value || "0") || 0);
+        const received = Math.max(0, parseFloat(inReceived?.value || "0") || 0);
+        const damaged = Math.min(received, Math.max(0, parseFloat(inDamaged?.value || "0") || 0));
+        const purchaseCost = Math.max(0, parseFloat(inPurchaseCost?.value || "0") || 0);
+        const sold = Math.max(0, parseFloat(inSold?.value || "0") || 0);
+        const physical = Math.max(0, parseFloat(inPhysical?.value || "0") || 0);
+
+        const accepted = Math.max(0, received - damaged);
+        const notDelivered = Math.max(0, ordered - received);
+        const closing = opening + accepted - sold;
+        const variance = physical - closing;
+
+        const totalUnitsForAvg = opening + accepted;
+        const totalPoolCost = opening * openingCost + accepted * purchaseCost;
+        const weightedAvgCost =
+          totalUnitsForAvg > 0
+            ? totalPoolCost / totalUnitsForAvg
+            : purchaseCost > 0
+              ? purchaseCost
+              : openingCost;
+
+        const remainingValue = Math.max(0, closing) * weightedAvgCost;
+        const damagedValue = damaged * purchaseCost;
+
+        if (outAccepted) outAccepted.textContent = `${fmtNum(accepted)} units`;
+        if (outShort) outShort.textContent = `${fmtNum(notDelivered)} units`;
+        if (outClosing) outClosing.textContent = `${fmtNum(closing)} units`;
+        if (outWeightedCost) outWeightedCost.textContent = `Rs. ${weightedAvgCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
+        if (outStockValue) outStockValue.textContent = fmtRs(remainingValue);
+        if (outDamagedValue) outDamagedValue.textContent = fmtRs(damagedValue);
+
+        if (outVariance) {
+          if (variance === 0) {
+            outVariance.textContent = "0 units (Matched)";
+            outVariance.className = "block text-base sm:text-lg font-extrabold text-[#7AE582] font-mono mt-0.5";
+          } else if (variance < 0) {
+            outVariance.textContent = `-${fmtNum(Math.abs(variance))} units short`;
+            outVariance.className = "block text-base sm:text-lg font-extrabold text-rose-400 font-mono mt-0.5";
+          } else {
+            outVariance.textContent = `+${fmtNum(variance)} units over`;
+            outVariance.className = "block text-base sm:text-lg font-extrabold text-amber-300 font-mono mt-0.5";
+          }
+        }
+
+        if (statusBadge && diagnosisBox) {
+          const alerts: string[] = [];
+          if (notDelivered > 0) alerts.push(`${fmtNum(notDelivered)} ordered units were not delivered`);
+          if (damaged > 0) alerts.push(`${fmtNum(damaged)} damaged units (${fmtRs(damagedValue)}) must stay separated from saleable stock`);
+
+          if (variance === 0 && notDelivered === 0 && damaged === 0) {
+            statusBadge.textContent = "100% Reconciled";
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+            diagnosisBox.className = "p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 leading-relaxed";
+            diagnosisBox.innerHTML = `Your physical count (<strong>${fmtNum(physical)} units</strong>) matches expected closing saleable stock (<strong>${fmtNum(closing)} units</strong>) at a weighted average cost of <strong>Rs. ${weightedAvgCost.toLocaleString(undefined, { maximumFractionDigits: 2 })}/unit</strong> (total inventory value: <strong>${fmtRs(remainingValue)}</strong>).`;
+          } else if (variance < 0) {
+            statusBadge.textContent = `${fmtNum(Math.abs(variance))}-Unit Shortage`;
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+            diagnosisBox.className = "p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-950 leading-relaxed";
+            const gapRs = Math.abs(variance) * weightedAvgCost;
+            diagnosisBox.innerHTML = `Your system expects <strong>${fmtNum(closing)} saleable units</strong>, but only <strong>${fmtNum(physical)} units</strong> are on the shelf — a <strong>${fmtNum(Math.abs(variance))}-unit gap (${fmtRs(gapRs)})</strong> to investigate (unrecorded sales, unlogged damage, transfer, or counting mistake).${alerts.length ? ` Also note: ${alerts.join("; ")}.` : ""}`;
+          } else if (variance > 0) {
+            statusBadge.textContent = `+${fmtNum(variance)}-Unit Overage`;
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            diagnosisBox.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed";
+            diagnosisBox.innerHTML = `Physical shelf count (<strong>${fmtNum(physical)}</strong>) is <strong>${fmtNum(variance)} units higher</strong> than your record (<strong>${fmtNum(closing)}</strong>). Check whether an earlier purchase was received onto shelves without being entered into stock, or if a customer return wasn't logged.`;
+          } else {
+            statusBadge.textContent = "Delivery Adjustment Needed";
+            statusBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+            diagnosisBox.className = "p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed";
+            diagnosisBox.innerHTML = `Physical count matches closing saleable stock (<strong>${fmtNum(closing)} units</strong>), but ${alerts.join(" and ")}. Resolve missing or damaged items with the supplier before finalizing payment.`;
+          }
+        }
+      }
+
+      const ssvcPresets: Record<
+        string,
+        {
+          opening: number;
+          openingCost: number;
+          ordered: number;
+          received: number;
+          damaged: number;
+          purchaseCost: number;
+          sold: number;
+          physical: number;
+        }
+      > = {
+        "blog-example": {
+          opening: 20,
+          openingCost: 500,
+          ordered: 100,
+          received: 100,
+          damaged: 2,
+          purchaseCost: 500,
+          sold: 35,
+          physical: 78,
+        },
+        "abc-delivery": {
+          opening: 0,
+          openingCost: 0,
+          ordered: 100,
+          received: 96,
+          damaged: 2,
+          purchaseCost: 628,
+          sold: 14,
+          physical: 80,
+        },
+        "weighted-avg": {
+          opening: 50,
+          openingCost: 500,
+          ordered: 50,
+          received: 50,
+          damaged: 0,
+          purchaseCost: 550,
+          sold: 40,
+          physical: 60,
+        },
+      };
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener(
+          "click",
+          () => {
+            const p = ssvcPresets[btn.dataset.ssvcPreset || "blog-example"];
+            if (!p) return;
+            if (inOpening) inOpening.value = String(p.opening);
+            if (inOpeningCost) inOpeningCost.value = String(p.openingCost);
+            if (inOrdered) inOrdered.value = String(p.ordered);
+            if (inReceived) inReceived.value = String(p.received);
+            if (inDamaged) inDamaged.value = String(p.damaged);
+            if (inPurchaseCost) inPurchaseCost.value = String(p.purchaseCost);
+            if (inSold) inSold.value = String(p.sold);
+            if (inPhysical) inPhysical.value = String(p.physical);
+
+            presetBtns.forEach((b) => {
+              if (b === btn) {
+                b.className = "ssvc-preset-btn px-3 py-1.5 rounded-xl border border-[#167c70] bg-[#167c70] text-white text-xs font-bold transition-colors cursor-pointer";
+              } else {
+                b.className = "ssvc-preset-btn px-3 py-1.5 rounded-xl border border-[#E4E2DA] bg-white text-zinc-700 hover:border-[#167c70] text-xs font-bold transition-colors cursor-pointer";
+              }
+            });
+            calculateSupplierStock();
+          },
+          { signal: ac.signal }
+        );
+      });
+
+      [inOpening, inOpeningCost, inOrdered, inReceived, inDamaged, inPurchaseCost, inSold, inPhysical].forEach((el) => {
+        el?.addEventListener("input", calculateSupplierStock, { signal: ac.signal });
+      });
+
+      calculateSupplierStock();
+
+      cleanups.push(() => {
+        ac.abort();
+        delete ssvcWidget.dataset.ssvcEnhanced;
+      });
+    }
+
+    // =========================================================================
+    // 18. 7-Step Goods Receiving (GRN) & Supplier Invoice Audit Tool
+    // =========================================================================
+    const grnWidget = document.querySelector<HTMLElement>(".grn-invoice-audit-widget");
+    if (grnWidget && grnWidget.dataset.grnEnhanced !== "true") {
+      grnWidget.dataset.grnEnhanced = "true";
+      const ac = new AbortController();
+
+      const stepCheckboxes = Array.from(grnWidget.querySelectorAll<HTMLInputElement>(".grn-step-cb"));
+      const stepScorePill = grnWidget.querySelector<HTMLElement>("#grn-score-pill");
+      const rows = Array.from(grnWidget.querySelectorAll<HTMLElement>("[data-grn-row]"));
+      const outTotOrdered = grnWidget.querySelector<HTMLElement>("#grn-tot-ordered");
+      const outTotReceived = grnWidget.querySelector<HTMLElement>("#grn-tot-received");
+      const outTotAccepted = grnWidget.querySelector<HTMLElement>("#grn-tot-accepted");
+      const outTotDamaged = grnWidget.querySelector<HTMLElement>("#grn-tot-damaged");
+      const outTotShort = grnWidget.querySelector<HTMLElement>("#grn-tot-short");
+      const outTotInvoiced = grnWidget.querySelector<HTMLElement>("#grn-tot-invoiced");
+      const outGapUnits = grnWidget.querySelector<HTMLElement>("#grn-out-gap-units");
+      const outGapRs = grnWidget.querySelector<HTMLElement>("#grn-out-gap-rs");
+      const outVerdictBadge = grnWidget.querySelector<HTMLElement>("#grn-verdict-badge");
+      const outVerdictText = grnWidget.querySelector<HTMLElement>("#grn-verdict-text");
+      const presetBtns = Array.from(grnWidget.querySelectorAll<HTMLButtonElement>(".grn-preset-btn"));
+      const copyBtn = grnWidget.querySelector<HTMLButtonElement>("#grn-copy-claim");
+      const copyFeedback = grnWidget.querySelector<HTMLElement>("#grn-copy-feedback");
+
+      let latestClaimText = "";
+
+      function updateChecklistScore() {
+        const checkedCount = stepCheckboxes.filter((cb) => cb.checked).length;
+        if (stepScorePill) {
+          stepScorePill.textContent = `${checkedCount} / ${stepCheckboxes.length} Receiving Steps Verified`;
+          if (checkedCount === stepCheckboxes.length) {
+            stepScorePill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+          } else {
+            stepScorePill.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200";
+          }
+        }
+      }
+
+      function updateGrnAudit() {
+        let totOrd = 0;
+        let totRec = 0;
+        let totAcc = 0;
+        let totDmg = 0;
+        let totShort = 0;
+        let totInv = 0;
+        let totInvoicedRs = 0;
+        let totAcceptedRs = 0;
+        const claimLines: string[] = [];
+
+        rows.forEach((row) => {
+          const itemName = row.dataset.itemName || "Product";
+          const ordEl = row.querySelector<HTMLInputElement>(".grn-in-ord");
+          const recEl = row.querySelector<HTMLInputElement>(".grn-in-rec");
+          const dmgEl = row.querySelector<HTMLInputElement>(".grn-in-dmg");
+          const invEl = row.querySelector<HTMLInputElement>(".grn-in-inv");
+          const costEl = row.querySelector<HTMLInputElement>(".grn-in-cost");
+
+          const accCell = row.querySelector<HTMLElement>(".grn-cell-acc");
+          const shortCell = row.querySelector<HTMLElement>(".grn-cell-short");
+
+          const ord = Math.max(0, parseInt(ordEl?.value || "0", 10) || 0);
+          const rec = Math.max(0, parseInt(recEl?.value || "0", 10) || 0);
+          const dmg = Math.min(rec, Math.max(0, parseInt(dmgEl?.value || "0", 10) || 0));
+          const inv = Math.max(0, parseInt(invEl?.value || "0", 10) || 0);
+          const cost = Math.max(0, parseFloat(costEl?.value || "0") || 0);
+
+          const acc = Math.max(0, rec - dmg);
+          const shortQty = Math.max(0, ord - rec);
+          const rowGap = inv - acc;
+
+          totOrd += ord;
+          totRec += rec;
+          totAcc += acc;
+          totDmg += dmg;
+          totShort += shortQty;
+          totInv += inv;
+          totInvoicedRs += inv * cost;
+          totAcceptedRs += acc * cost;
+
+          if (accCell) accCell.textContent = String(acc);
+          if (shortCell) shortCell.textContent = String(shortQty);
+
+          if (rowGap !== 0 || dmg > 0 || shortQty > 0) {
+            claimLines.push(
+              `- ${itemName}: Invoiced ${inv}, Received ${rec}, Damaged ${dmg}, Accepted ${acc} (Difference: ${rowGap} units / Rs. ${Math.round(Math.abs(rowGap) * cost).toLocaleString()})`
+            );
+          }
+        });
+
+        const gapUnits = totInv - totAcc;
+        const gapRs = totInvoicedRs - totAcceptedRs;
+
+        if (outTotOrdered) outTotOrdered.textContent = String(totOrd);
+        if (outTotReceived) outTotReceived.textContent = String(totRec);
+        if (outTotAccepted) outTotAccepted.textContent = String(totAcc);
+        if (outTotDamaged) outTotDamaged.textContent = String(totDmg);
+        if (outTotShort) outTotShort.textContent = String(totShort);
+        if (outTotInvoiced) outTotInvoiced.textContent = String(totInv);
+
+        if (outGapUnits) {
+          outGapUnits.textContent = gapUnits === 0 ? "0 units" : `${gapUnits > 0 ? gapUnits : Math.abs(gapUnits)} units`;
+        }
+        if (outGapRs) {
+          outGapRs.textContent = `Rs. ${Math.round(Math.abs(gapRs)).toLocaleString()}`;
+        }
+
+        if (outVerdictBadge && outVerdictText) {
+          if (gapUnits === 0 && totDmg === 0 && totShort === 0) {
+            outVerdictBadge.textContent = "Verified — Safe to Approve Payment";
+            outVerdictBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+            outVerdictText.innerHTML = `All <strong>${totAcc} accepted units</strong> match your Purchase Order and Supplier Invoice (<strong>Rs. ${Math.round(totAcceptedRs).toLocaleString()}</strong>).`;
+          } else {
+            outVerdictBadge.textContent = `${Math.abs(gapUnits)}-Unit Invoice Discrepancy — Resolve Before Paying`;
+            outVerdictBadge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200";
+            outVerdictText.innerHTML = `Supplier invoiced <strong>${totInv} units (Rs. ${Math.round(totInvoicedRs).toLocaleString()})</strong>, but only <strong>${totAcc} saleable units (Rs. ${Math.round(totAcceptedRs).toLocaleString()})</strong> were accepted (${totShort} short, ${totDmg} damaged). Hold payment and request a credit note, replacement, or corrected invoice for <strong>Rs. ${Math.round(Math.abs(gapRs)).toLocaleString()}</strong>.`;
+          }
+        }
+
+        latestClaimText =
+          claimLines.length > 0
+            ? `Goods Receiving Verification Note:\nOrdered: ${totOrd} | Physically Received: ${totRec} | Accepted: ${totAcc} | Damaged: ${totDmg} | Invoiced: ${totInv}\n\nDiscrepancy Breakdown:\n${claimLines.join("\n")}\n\nTotal Difference: ${gapUnits} units (Rs. ${Math.round(Math.abs(gapRs)).toLocaleString()}). Please issue a credit note, replacement, or corrected invoice.`
+            : `Goods Receiving Verification Note:\nAll ${totAcc} units received and accepted in full (Total Value: Rs. ${Math.round(totAcceptedRs).toLocaleString()}). Approved for payment.`;
+      }
+
+      const grnPresets: Record<string, Array<{ ord: number; rec: number; dmg: number; inv: number; cost: number }>> = {
+        abc: [
+          { ord: 40, rec: 40, dmg: 0, inv: 40, cost: 550 },
+          { ord: 30, rec: 28, dmg: 1, inv: 30, cost: 1200 },
+          { ord: 30, rec: 28, dmg: 1, inv: 30, cost: 160 },
+        ],
+        matched: [
+          { ord: 40, rec: 40, dmg: 0, inv: 40, cost: 550 },
+          { ord: 30, rec: 30, dmg: 0, inv: 30, cost: 1200 },
+          { ord: 30, rec: 30, dmg: 0, inv: 30, cost: 160 },
+        ],
+      };
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener(
+          "click",
+          () => {
+            const pList = grnPresets[btn.dataset.grnPreset || "abc"];
+            if (!pList) return;
+            rows.forEach((row, idx) => {
+              const item = pList[idx];
+              if (!item) return;
+              const ordEl = row.querySelector<HTMLInputElement>(".grn-in-ord");
+              const recEl = row.querySelector<HTMLInputElement>(".grn-in-rec");
+              const dmgEl = row.querySelector<HTMLInputElement>(".grn-in-dmg");
+              const invEl = row.querySelector<HTMLInputElement>(".grn-in-inv");
+              const costEl = row.querySelector<HTMLInputElement>(".grn-in-cost");
+              if (ordEl) ordEl.value = String(item.ord);
+              if (recEl) recEl.value = String(item.rec);
+              if (dmgEl) dmgEl.value = String(item.dmg);
+              if (invEl) invEl.value = String(item.inv);
+              if (costEl) costEl.value = String(item.cost);
+            });
+            presetBtns.forEach((b) => {
+              if (b === btn) {
+                b.className = "grn-preset-btn px-3 py-1.5 rounded-xl border border-[#167c70] bg-[#167c70] text-white text-xs font-bold transition-colors cursor-pointer";
+              } else {
+                b.className = "grn-preset-btn px-3 py-1.5 rounded-xl border border-[#E4E2DA] bg-white text-zinc-700 hover:border-[#167c70] text-xs font-bold transition-colors cursor-pointer";
+              }
+            });
+            updateGrnAudit();
+          },
+          { signal: ac.signal }
+        );
+      });
+
+      rows.forEach((row) => {
+        row.querySelectorAll<HTMLInputElement>("input").forEach((inp) => {
+          inp.addEventListener("input", updateGrnAudit, { signal: ac.signal });
+        });
+      });
+
+      stepCheckboxes.forEach((cb) => {
+        cb.addEventListener("change", updateChecklistScore, { signal: ac.signal });
+      });
+
+      copyBtn?.addEventListener(
+        "click",
+        async () => {
+          try {
+            if (navigator.clipboard && latestClaimText) {
+              await navigator.clipboard.writeText(latestClaimText);
+              if (copyFeedback) {
+                copyFeedback.classList.remove("hidden");
+                setTimeout(() => copyFeedback.classList.add("hidden"), 3000);
+              }
+            }
+          } catch {
+            // Clipboard may be unavailable in restricted contexts
+          }
+        },
+        { signal: ac.signal }
+      );
+
+      updateChecklistScore();
+      updateGrnAudit();
+
+      cleanups.push(() => {
+        ac.abort();
+        delete grnWidget.dataset.grnEnhanced;
+      });
+    }
+
     return () => {
       cleanups.forEach((fn) => fn());
     };

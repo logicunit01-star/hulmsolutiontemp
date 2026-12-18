@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Schibsted_Grotesk } from "next/font/google";
 import "./globals.css";
 import { RevealObserver } from "@/components/motion/reveal-observer";
+import { HashScrollHandler } from "@/components/navigation/hash-scroll-handler";
 import { StickyMobileCta } from "@/components/leads/sticky-mobile-cta";
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { MicrosoftClarity } from "@/components/analytics/clarity";
@@ -140,6 +141,7 @@ export default function RootLayout({
         <WhatsAppFloat />
         <StickyMobileCta />
         <RevealObserver />
+        <HashScrollHandler />
         <SiteTracking />
       </body>
     </html>

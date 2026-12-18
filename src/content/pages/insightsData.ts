@@ -15,7 +15,7 @@ export type Insight = {
 export const insightsData: Insight[] = [
   {
     id: "supplier-purchase-stock-tracking",
-    title: "You Bought 100 Items from a Supplier. Can You Prove How Many Are Still in Your Shop?",
+    title: "You Bought 100 Items from a Supplier. How Many Are Actually Left in Your Shop?",
     slug: "supplier-purchase-stock-tracking",
     excerpt: "Learn how to track supplier purchases, verify received quantities, calculate stock value, and prevent inventory discrepancies in your shop.",
     category: "Inventory & Purchasing",

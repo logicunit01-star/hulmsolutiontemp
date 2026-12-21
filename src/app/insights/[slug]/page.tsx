@@ -12,6 +12,7 @@ import { BlogCarouselEnhancer } from "@/components/blog/blog-carousel-enhancer";
 import { BlogCalculatorEnhancer } from "@/components/blog/blog-calculator-enhancer";
 import { blogDates, extractFaq, prepareArticleHtml } from "@/lib/blog-seo";
 import { BLOG_BYLINE, EDITORIAL_TEAM, PRIMARY_AUTHOR, bylineEntity, bylineSchemaNodes } from "@/lib/authors";
+import { BestPosRetail2027 } from "@/components/blog/best-pos-retail-2027";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -47,8 +48,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SingleInsightPage({ params }: Props) {
   const { slug } = await params;
 
-  // All posts (including best-pos-system-for-retail) now render from the full live article
-  // content in allBlogsData; the cut-down BlogDetail version dropped sections, the FAQ and schema.
+  if (slug === "best-pos-system-for-retail") {
+    return <BestPosRetail2027 />;
+  }
+
   const post = allBlogsData[slug];
 
   if (!post) {

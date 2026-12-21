@@ -184,9 +184,9 @@ export const insightsData: Insight[] = [
   },
   {
     id: "2",
-    title: "Best POS System for Retail Stores in 2026 – Complete Guide",
+    title: "Best POS System for Retail in Pakistan (2026–2027)",
     slug: "best-pos-system-for-retail",
-    excerpt: "Discover best POS system for retail stores in 2026. Compare features & pricing of top solutions. Get a free demo or exclusive discounts!",
+    excerpt: "Best retail POS software in Pakistan for 2026–2027: HulmPOS is our #1 pick. Compare 11 systems on price, FBR, offline billing and fit.",
     category: "Retail Strategy",
     date: "2025-04-16",
     readTime: "9 min read",

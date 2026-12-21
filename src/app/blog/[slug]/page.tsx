@@ -5,6 +5,7 @@ import { getProductionParityPage, productionMetadata } from "@/lib/production-pa
 import { blogDates } from "@/lib/blog-seo";
 import { BLOG_BYLINE, bylineEntity } from "@/lib/authors";
 import { allBlogsData } from "@/content/pages/allBlogsData";
+import { BEST_POS_RETAIL_META } from "@/components/blog/best-pos-retail-2027";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -17,6 +18,44 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const route = `/blog/${slug}/`;
+
+  if (slug === "best-pos-system-for-retail") {
+    const existingOgImage =
+      getProductionParityPage(route)?.openGraphImage || BEST_POS_RETAIL_META.ogImage;
+    return {
+      title: { absolute: BEST_POS_RETAIL_META.title },
+      description: BEST_POS_RETAIL_META.description,
+      alternates: { canonical: BEST_POS_RETAIL_META.canonicalPath, types: SITE_FEEDS },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
+      authors: [{ name: bylineEntity(BLOG_BYLINE.author).name, url: bylineEntity(BLOG_BYLINE.author).url }],
+      openGraph: {
+        type: "article",
+        title: BEST_POS_RETAIL_META.title,
+        description: BEST_POS_RETAIL_META.description,
+        url: BEST_POS_RETAIL_META.canonicalPath,
+        images: [{ url: existingOgImage }],
+        publishedTime: BEST_POS_RETAIL_META.datePublishedIso,
+        modifiedTime: BEST_POS_RETAIL_META.dateModifiedIso,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: BEST_POS_RETAIL_META.title,
+        description: BEST_POS_RETAIL_META.description,
+        images: [existingOgImage],
+      },
+    };
+  }
+
   if (getProductionParityPage(route)) {
     // Live title/description (rankings) + crawler dates from src/content/content-dates.ts.
     const base = productionMetadata(route);

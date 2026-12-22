@@ -88,4 +88,5 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
   "/pos-software-lahore/": "2026-12-03T18:15:00+05:00",
   "/pos-software-islamabad/": "2026-12-03T18:15:00+05:00",
   "/website/": "2026-12-10T19:00:00+05:00",
+  "/industries/restaurant-pos/": "2026-12-22T12:00:00+05:00",
 };

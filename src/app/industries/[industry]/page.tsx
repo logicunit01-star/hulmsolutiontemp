@@ -46,9 +46,11 @@ import { industriesData } from "@/content/pages/industriesData";
 import { priorityIndustriesData } from "@/content/pages/priorityIndustriesData";
 import { IndustryFeatures } from "@/components/industries/industry-features";
 import { industrySeo } from "@/content/pages/industrySeo";
-import { pageJsonLd, seoMetadata, softwareNode } from "@/lib/seo/page-seo";
+import { pageJsonLd, seoMetadata, SITE_FEEDS, softwareNode } from "@/lib/seo/page-seo";
 import { industryLinks, linksExcept } from "@/lib/seo/site-links";
 import { CafePageContent } from "@/components/industries/cafe-page";
+import { RestaurantPageContent } from "@/components/industries/restaurant-page";
+import { restaurantMeta } from "@/lib/industries/restaurant-data";
 
 function getFeatureIcon(title: string) {
   const t = title.toLowerCase();
@@ -172,6 +174,35 @@ export async function generateMetadata({ params }: Props) {
       },
     };
   }
+  if (industry === "restaurant-pos") {
+    return {
+      title: { absolute: restaurantMeta.title },
+      description: restaurantMeta.description,
+      alternates: { canonical: "/industries/restaurant-pos/", types: SITE_FEEDS },
+      openGraph: {
+        type: "website",
+        siteName: "Hulm Solutions",
+        locale: "en_PK",
+        title: restaurantMeta.title,
+        description: restaurantMeta.description,
+        url: "/industries/restaurant-pos/",
+        images: [
+          {
+            url: restaurantMeta.ogImage,
+            width: 1200,
+            height: 630,
+            alt: restaurantMeta.ogAlt,
+          },
+        ],
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: restaurantMeta.title,
+        description: restaurantMeta.description,
+        images: [restaurantMeta.ogImage],
+      },
+    };
+  }
   const data = allIndustriesData[industry];
   if (!data) return { title: "Industry Not Found | Hulm Solutions" };
   // Live WordPress title + meta description (they carry the current rankings).
@@ -207,6 +238,9 @@ export default async function IndustrySubpage({ params }: Props) {
   const { industry } = await params;
   if (industry === "cafe") {
     return <CafePageContent />;
+  }
+  if (industry === "restaurant-pos") {
+    return <RestaurantPageContent />;
   }
   const data = allIndustriesData[industry];
 

@@ -13,23 +13,23 @@ export const restaurantMeta = {
 
 export const restaurantHero = {
   badge: "Restaurant POS Software · Pakistan",
-  headlineLead: "POS software for restaurant: take the order, ",
-  headlineHighlight: "run the kitchen, close the bill",
+  headlineLead: "Take order, run kitchen & close the bill with ",
+  headlineHighlight: "Hulm Restaurant POS",
   description:
-    "Hulm is cloud restaurant POS software from Karachi. It handles dine-in, takeaway and delivery orders, kitchen slips, billing, stock and accounts for restaurants in Pakistan.",
+    "Hulm is cloud restaurant POS software in Pakistan starts at PKR 2,500/month. It handles dine-in, takeaway and delivery orders, kitchen slips, billing, stock and accounts for restaurants in Pakistan.",
   primaryCta: {
-    label: "Start 1-month free trial",
-    href: "https://app.hulmsolutions.com/Register",
-  },
-  secondaryCta: {
-    label: "Book a restaurant demo",
+    label: "Book a Restaurant Demo",
     href: "/contact/",
   },
+  secondaryCta: {
+    label: "Start 1-Month Free Trial",
+    href: "https://app.hulmsolutions.com/Register",
+  },
   trustPoints: [
-    "From PKR 2,500 per month",
-    "16 connected apps",
+    "Real-Time Stock & Inventory Tracking",
+    "Kitchen Order Slips & Billing",
+    "Dine-in, Takeaway & Delivery Management",
     "Offline billing with auto sync",
-    "Rated 5.0 on Google (9 reviews)",
   ],
   sampleTicket: {
     title: "Table 7, dine-in (sample)",

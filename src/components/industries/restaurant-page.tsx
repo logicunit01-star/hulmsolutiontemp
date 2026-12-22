@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 
 import { RestaurantServiceTabs } from "@/components/industries/restaurant-service-tabs";
+import { RestaurantWorkflowAnimation } from "@/components/industries/restaurant-workflow-animation";
 import { FaqDetails } from "@/components/seo/faq-details";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
@@ -206,13 +207,9 @@ export function RestaurantPageContent() {
                   size="lg"
                   className="h-12 rounded-full bg-primary px-7 text-sm font-semibold text-white shadow-sm hover:bg-primary-hover"
                 >
-                  <Link
-                    href={restaurantHero.primaryCta.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
+                  <Link href={restaurantHero.primaryCta.href}>
                     {restaurantHero.primaryCta.label}
-                    <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
                 <Button
@@ -221,9 +218,13 @@ export function RestaurantPageContent() {
                   variant="outline"
                   className="h-12 rounded-full border-line bg-white px-6 text-sm font-semibold text-ink hover:bg-paper"
                 >
-                  <Link href={restaurantHero.secondaryCta.href}>
+                  <Link
+                    href={restaurantHero.secondaryCta.href}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
                     {restaurantHero.secondaryCta.label}
-                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                    <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
               </div>
@@ -241,79 +242,14 @@ export function RestaurantPageContent() {
               </ul>
             </div>
 
-            {/* Right column: Sample KOT ticket visual */}
+            {/* Right column: Animated Restaurant POS workflow */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-tr from-primary/15 via-lime/15 to-transparent blur-2xl"
                 />
-                <div
-                  aria-label="Sample order ticket"
-                  className="overflow-hidden rounded-2xl border border-line bg-white shadow-elevation-2"
-                >
-                  {/* Ticket header bar */}
-                  <div className="flex items-center justify-between border-b-4 border-lime bg-ink px-6 py-4 text-white">
-                    <div>
-                      <p className="mb-0 text-[11px] font-semibold uppercase tracking-widest text-lime">
-                        {restaurantHero.sampleTicket.station}
-                      </p>
-                      <h2 className="mt-1 text-lg font-bold text-white">
-                        {restaurantHero.sampleTicket.title}
-                      </h2>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-xs font-semibold text-white">
-                      <span className="h-2 w-2 rounded-full bg-lime" />
-                      {restaurantHero.sampleTicket.ticketRef}
-                    </span>
-                  </div>
-
-                  {/* Ticket line items */}
-                  <div className="divide-y divide-dashed divide-line px-6 py-2">
-                    {restaurantHero.sampleTicket.items.map((item) => (
-                      <div
-                        key={item.name}
-                        className="flex items-baseline justify-between gap-4 py-3.5 text-[15px] text-ink"
-                      >
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-mono text-sm font-bold text-primary">
-                            {item.qty}
-                          </span>
-                          <span className="font-semibold">{item.name}</span>
-                        </div>
-                        {item.note ? (
-                          <span className="shrink-0 rounded-md bg-paper px-2.5 py-0.5 text-xs font-semibold text-ink-soft">
-                            {item.note}
-                          </span>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Ticket flow footer */}
-                  <div className="border-t border-line bg-paper px-6 py-4">
-                    <div className="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold text-ink">
-                      {restaurantHero.sampleTicket.stages.map((stage, idx) => (
-                        <span key={stage} className="inline-flex items-center gap-1.5">
-                          <span
-                            className={
-                              idx === restaurantHero.sampleTicket.stages.length - 1
-                                ? "rounded-full bg-primary px-2.5 py-0.5 text-white"
-                                : "text-ink"
-                            }
-                          >
-                            {stage}
-                          </span>
-                          {idx < restaurantHero.sampleTicket.stages.length - 1 ? (
-                            <span aria-hidden="true" className="text-primary">
-                              →
-                            </span>
-                          ) : null}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <RestaurantWorkflowAnimation />
               </div>
             </div>
           </div>

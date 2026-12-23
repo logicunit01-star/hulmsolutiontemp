@@ -23,7 +23,8 @@ type CategoryId =
   | "apparel"
   | "supermarket"
   | "auto"
-  | "jewelry";
+  | "jewelry"
+  | "baby";
 
 interface CategoryMeta {
   id: CategoryId;
@@ -39,6 +40,7 @@ const CATEGORIES: CategoryMeta[] = [
   { id: "supermarket", label: "Supermarkets" },
   { id: "auto", label: "Automotive & Hardware" },
   { id: "jewelry", label: "Gold & Jewellery" },
+  { id: "baby", label: "Baby & Kids" },
 ];
 
 function getStudyCategory(study: CaseStudy): CategoryId {
@@ -63,6 +65,8 @@ function getStudyCategory(study: CaseStudy): CategoryId {
       return "auto";
     case "al-zahra-jewellers":
       return "jewelry";
+    case "sara-zara-baby-kids-store":
+      return "baby";
     default:
       return "retail";
   }
@@ -246,12 +250,18 @@ export function CaseStudiesDirectory({ studies }: CaseStudiesDirectoryProps) {
               </div>
 
               <div className="pt-4 border-t border-[#E4E2DA] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <div className="text-xs text-zinc-500 italic max-w-md line-clamp-1">
-                  &ldquo;{featuredStory.quote.text}&rdquo; -{" "}
-                  <span className="font-semibold text-[#0F2A26] not-italic">
-                    {featuredStory.quote.author}
-                  </span>
-                </div>
+                {featuredStory.quote ? (
+                  <div className="text-xs text-zinc-500 italic max-w-md line-clamp-1">
+                    &ldquo;{featuredStory.quote.text}&rdquo; -{" "}
+                    <span className="font-semibold text-[#0F2A26] not-italic">
+                      {featuredStory.quote.author}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="text-xs text-zinc-500 max-w-md line-clamp-1">
+                    {featuredStory.clientProfile.size}
+                  </div>
+                )}
                 <Link
                   href={`/pos-case-studies/${featuredStory.slug}/`}
                   className="inline-flex items-center gap-2 text-sm font-bold text-[#167c70] hover:text-[#105f56] group transition-colors shrink-0"
@@ -361,12 +371,18 @@ export function CaseStudiesDirectory({ studies }: CaseStudiesDirectoryProps) {
                 </div>
 
                 {/* Short Client Quote Snippet */}
-                <div className="relative pl-3 border-l-2 border-[#167c70] text-xs text-zinc-600 italic line-clamp-2 mb-5 font-normal">
-                  &ldquo;{study.quote.text}&rdquo;
-                  <span className="block not-italic font-semibold text-[#0F2A26] text-[11px] mt-1">
-                    - {study.quote.author}
-                  </span>
-                </div>
+                {study.quote ? (
+                  <div className="relative pl-3 border-l-2 border-[#167c70] text-xs text-zinc-600 italic line-clamp-2 mb-5 font-normal">
+                    &ldquo;{study.quote.text}&rdquo;
+                    <span className="block not-italic font-semibold text-[#0F2A26] text-[11px] mt-1">
+                      - {study.quote.author}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="relative pl-3 border-l-2 border-[#167c70] text-xs text-zinc-600 line-clamp-2 mb-5 font-normal">
+                    {study.solution}
+                  </div>
+                )}
 
                 {/* Card Footer Link */}
                 <div className="pt-3 border-t border-[#E4E2DA]/70 flex items-center justify-between mt-auto">
@@ -405,7 +421,7 @@ export function CaseStudiesDirectory({ studies }: CaseStudiesDirectoryProps) {
             }}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#167c70] text-white text-xs font-bold hover:bg-[#105f56] transition-colors"
           >
-            Show All 11 Case Studies
+            Show All {studies.length} Case Studies
           </button>
         </div>
       )}

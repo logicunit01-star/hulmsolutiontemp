@@ -1944,3 +1944,88 @@
     animation-play-state: paused;
   }
 }
+
+/* Reporting Module Responsive Data Table (@container stacked mobile layout) */
+.reporting-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.reporting-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  --label-2: "Answers";
+  --label-3: "Used by";
+}
+
+.reporting-table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.reporting-table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+}
+
+.reporting-table-wrapper tbody tr:hover th {
+  background: var(--color-paper);
+}
+
+@container (width < 600px) {
+  .reporting-table-wrapper table,
+  .reporting-table-wrapper thead,
+  .reporting-table-wrapper tbody,
+  .reporting-table-wrapper tr,
+  .reporting-table-wrapper th,
+  .reporting-table-wrapper td {
+    display: block;
+  }
+
+  .reporting-table-wrapper thead {
+    display: none;
+  }
+
+  .reporting-table-wrapper tbody tr {
+    border-top: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+  }
+
+  .reporting-table-wrapper tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .reporting-table-wrapper tbody th,
+  .reporting-table-wrapper tbody td {
+    position: static;
+    border: 0;
+    padding: 0.25rem 0;
+    background: transparent;
+  }
+
+  .reporting-table-wrapper tbody th {
+    font-size: 0.95rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .reporting-table-wrapper tbody tr:hover th {
+    background: transparent;
+  }
+
+  .reporting-table-wrapper tbody td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .reporting-table-wrapper tbody td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+}

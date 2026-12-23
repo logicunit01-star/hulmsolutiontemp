@@ -102,17 +102,17 @@ export const appsData: Record<string, AppDetailData> = {
   "purchase-orders": {
     slug: "purchase-orders",
     name: "Purchase Orders",
-    title: "Purchase Order Management Software - PO Software by Hulm",
-    metaTitle: "Purchase Order | Purchase Order Management Software - Hulm",
-    metaDescription: "Streamline your procurement process with Purchase Order Management Software. Improve efficiency, accuracy & control over orders, all while reducing costs.",
+    title: "Purchase Order Management Software | PO System – HULM",
+    metaTitle: "Purchase Order Management Software | PO System – HULM",
+    metaDescription: "HULM purchase order management software connects requests, RFQs, POs, goods receipts, supplier bills, payments and stock in one cloud system. Try it free.",
     icon: ShoppingCart,
     hero: {
-      badge: "PROCUREMENT AUTOMATION",
-      headline: "Purchase Order Management Software - PO Software by Hulm",
-      subheadline: "Simplify how your business creates, tracks, and manages purchase orders. Automate approvals, reduce errors, and gain full control over suppliers.",
-      primaryCtaText: "Start 1-Month Free Trial",
+      badge: "PURCHASE ORDERS",
+      headline: "Purchase Order Management Software for Growing Businesses",
+      subheadline: "HULM is a cloud purchase order management system that takes you from purchase request to supplier payment. Goods you receive update your stock, and purchases post to your accounts automatically.",
+      primaryCtaText: "Start 1-month free trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
-      secondaryCtaText: "Contact Us",
+      secondaryCtaText: "Book a demo",
       secondaryCtaLink: "/contact/"
     },
     whatIs: {
@@ -210,48 +210,36 @@ export const appsData: Record<string, AppDetailData> = {
       ]
     },
     faq: {
-      headline: "Frequently Asked Questions",
-      description: "Get quick answers to common questions about our services and support in our FAQ section.",
+      headline: "Purchase order management FAQs",
+      description: "Quick answers about PO numbers, three-way matching, purchase requests, inventory sync and multi-branch control.",
       items: [
         {
-          question: "What is purchase order software?",
-          answer: "Purchase order software is a digital tool that helps businesses create, manage, track, and approve purchase orders. It streamlines procurement, reduces errors, and saves time compared to manual processes."
-        },
-        {
-          question: "Who can use purchase order management software?",
-          answer: "Our purchase order software is flexible and fits any industry, including manufacturing, retail, restaurants, pharmacies, and wholesale distributors."
-        },
-        {
-          question: "What is a purchase order?",
-          answer: "A purchase order (PO) is a formal document issued by a buyer to a seller, detailing the types, quantities, and agreed prices for products or services."
+          question: "What is a PO management system?",
+          answer: "It is software that creates purchase orders and tracks each one through delivery, billing and payment."
         },
         {
           question: "What is a purchase order number?",
-          answer: "A purchase order number is a unique reference number assigned to a purchase order for easy tracking and accounting across all systems."
+          answer: "A unique reference that links an order to its delivery, supplier bill and payment. In HULM you can set how documents are numbered."
         },
         {
-          question: "How do purchase orders work?",
-          answer: "The buyer creates a PO detailing what they need. Once the seller accepts it, it becomes a legally binding contract. The seller delivers the goods, and the buyer pays according to the terms."
+          question: "What is three-way matching?",
+          answer: "Comparing the purchase order, goods receipt and supplier bill before paying, so you pay for what you ordered and received."
         },
         {
-          question: "What are purchase orders?",
-          answer: "Purchase orders are official documents confirming an order between a buyer and supplier before delivery."
+          question: "What is the difference between a purchase request and a purchase order?",
+          answer: "A request is internal and says what staff need. A purchase order goes to the supplier and states what you are buying."
         },
         {
           question: "Is a purchase order a contract?",
-          answer: "A PO is not a complete contract but becomes legally binding once the supplier accepts it, ensuring both sides agree on terms."
+          answer: "It generally becomes binding once the supplier accepts it. Terms and local law matter, so ask a lawyer about your case."
         },
         {
-          question: "What is a blanket purchase order?",
-          answer: "A blanket PO is a long-term agreement to buy goods or services repeatedly from one supplier under set conditions and locked-in pricing."
+          question: "Does HULM connect purchase orders with inventory?",
+          answer: "Yes. Goods receipts update stock, and low-stock alerts feed reorder suggestions."
         },
         {
-          question: "How to generate a purchase order?",
-          answer: "With Hulm software, you can easily generate a purchase order using pre-filled templates and send it directly to your suppliers from the dashboard."
-        },
-        {
-          question: "What is a purchase order invoice?",
-          answer: "A purchase order invoice is the supplier's bill that references the original PO number, ensuring correct billing and matching before payment."
+          question: "Can I use it for more than one branch?",
+          answer: "Yes. Several branches run from one account, and each user can be limited to their own branch and role."
         }
       ]
     }
@@ -1049,17 +1037,17 @@ export const appsData: Record<string, AppDetailData> = {
   "reporting-module": {
     slug: "reporting-module",
     name: "Reporting & Analytics",
-    title: "Reporting & Analytics Module | POS Insights by Hulm",
-    metaTitle: "Reporting & Analytics Module | POS Insights by Hulm",
-    metaDescription: "Turn sales data into insights with Hulm's Reporting Module. Real-time dashboards, KPI tracking, and automated reports for smarter business decisions.",
+    title: "POS Reporting Software & Sales Dashboard | HULM",
+    metaTitle: "POS Reporting Software & Sales Dashboard | HULM",
+    metaDescription: "HULM POS reporting software shows sales, bills due, customer ageing and profit and loss by branch, with a summary dashboard and custom report builder.",
     icon: BarChart3,
     hero: {
-      badge: "DATA-DRIVEN DECISIONS",
-      headline: "Streamline Your Business with Hulm Reporting Module",
-      subheadline: "Hulm's reporting module transforms raw transactional data into actionable insights that inspire performance, streamline operations, and optimize business strategies, all from one centralized, easy-to-use platform.",
-      primaryCtaText: "Start 1-Month Free Trial",
+      badge: "REPORTING & ANALYTICS",
+      headline: "POS reporting software for sales, stock, purchases and accounts",
+      subheadline: "HULM Reports turns the records from your till, stock room and accounts into sales reports, a summary dashboard and custom reports. Nothing needs to be typed in twice.",
+      primaryCtaText: "Start 1-month free trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
-      secondaryCtaText: "Contact Us",
+      secondaryCtaText: "Book a demo",
       secondaryCtaLink: "/contact/"
     },
     whatIs: {
@@ -1150,24 +1138,28 @@ export const appsData: Record<string, AppDetailData> = {
       ]
     },
     faq: {
-      headline: "Frequently Asked Questions",
-      description: "Questions about the Hulm reporting module, POS reports and business reporting and analytics.",
+      headline: "POS reporting FAQs",
+      description: "Quick answers about reports, branch profit and loss, browser access, offline sync and user permissions.",
       items: [
         {
-          question: "Can I view sales reports from my phone when I am away from the store?",
-          answer: "Hulm uses cloud-based access. Available dashboards, devices and permissions depend on the selected plan and configuration."
+          question: "What reports does HULM POS provide?",
+          answer: "Sales by product, customer and period, open orders, customer ageing, purchasing reports, bills due, match status and accounting statements. A report builder covers custom needs."
         },
         {
-          question: "Does Hulm generate reports for FBR tax filing?",
-          answer: "Yes. Hulm provides structured tax reports detailing taxable sales, tax amounts collected, exempt sales, and registered invoices with QR codes for straightforward FBR filing."
+          question: "Can I see profit and loss for each branch?",
+          answer: "Yes. Trial balance, profit and loss and balance sheet are available by branch."
         },
         {
-          question: "Can I schedule automated daily sales reports to my email?",
-          answer: "Yes, you can configure the system to automatically email you an end-of-day summary every night detailing total revenue, top items sold, and cashier cash reconciliations."
+          question: "Can I check reports on my phone?",
+          answer: "The back office works in a web browser, so there is nothing to install. What you can see depends on your role and plan."
         },
         {
-          question: "Can I export data to Excel or PDF for my accountant?",
-          answer: "Every report in the reporting module can be exported with a single click to Excel, CSV, or PDF."
+          question: "Do reports work when the internet is down?",
+          answer: "The till keeps selling offline. Those sales appear in the connected records after they sync."
+        },
+        {
+          question: "Can I limit who sees financial reports?",
+          answer: "Yes. User roles and branch limits control what each person can see and do."
         }
       ]
     }

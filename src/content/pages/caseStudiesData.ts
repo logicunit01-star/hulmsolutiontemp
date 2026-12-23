@@ -29,7 +29,7 @@ export type CaseStudy = {
     metric: string;
     description: string;
   }[];
-  quote: {
+  quote?: {
     text: string;
     author: string;
     role: string;
@@ -1092,6 +1092,78 @@ export const caseStudiesData: CaseStudy[] = [
       {
         question: "How does Hulm POS handle FBR tax compliance and delivery orders for restaurants?",
         answer: "Hulm POS generates real-time FBR digital tax invoices with unique QR codes for dine-in, takeaway, and online delivery aggregator orders, while categorizing provincial services sales tax (PRA/SRB/ICT) automatically."
+      }
+    ]
+  },
+  {
+    id: "sara-zara-baby-kids-store",
+    slug: "sara-zara-baby-kids-store-pos",
+    title: "Barcode & Receipt POS for Sara Zara Baby & Kids Store",
+    metaTitle: "Sara Zara Baby & Kids Store POS Case Study: Barcode & Receipt Billing",
+    metaDescription: "See how Sara Zara Baby & Kids Store uses Hulm POS for seamless product barcode labeling, fast barcode scanning, and instant receipt printing at checkout.",
+    client: "Sara Zara Baby & Kids Store",
+    industry: "Baby & Kids Retail",
+    location: "Pakistan",
+    businessSize: "Single-Location Baby & Kids Store",
+    image: "/images/case-studies/sara-zara-baby-store.webp",
+    excerpt: "Sara Zara Baby & Kids Store needed a reliable way to barcode every baby product and issue clear printed receipts at the counter. Hulm POS delivered seamless barcode generation, scanning, and receipt printing in one workflow.",
+    clientProfile: {
+      name: "Sara Zara Baby & Kids Store",
+      type: "Baby & Kids Retail Store",
+      location: "Pakistan",
+      size: "Baby & Kids Retail Outlet",
+      description: "Sara Zara Baby & Kids Store serves parents and families shopping for everyday baby items and kids' essentials. With a wide variety of small and similarly packaged baby products on the shelves, having accurate barcodes on items and fast, clean receipts for customers is essential for smooth counter operations."
+    },
+    challenge: "Selling a wide mix of baby items without standardized product barcodes and fast receipt printing made checkout, pricing checks, and customer exchanges harder to manage smoothly.",
+    challengePoints: [
+      "Unbarcoded baby items: Many baby and kids products arrive without consistent retail barcodes, making manual price lookup slow and prone to billing mistakes.",
+      "Need for clean customer receipts: Parents purchasing multiple baby items expect an itemized, professional printed receipt for records and easy exchanges.",
+      "Connected billing workflow: The store needed barcode labeling, counter scanning, and receipt generation to work together seamlessly from a single POS system without juggling separate tools."
+    ],
+    solution: "Deployed Hulm POS with built-in product barcode generation and label printing, fast barcode scanning at checkout, and instant itemized receipt printing.",
+    solutionPoints: [
+      "Seamless barcode setup allowing the store to assign, generate, and print scannable product barcodes directly from Hulm POS for every baby item.",
+      "Instant scan-to-cart billing so counter staff scan any tagged product and add the exact item name and price to the bill without manual entry.",
+      "Automatic itemized receipt printing delivering clear, branded customer receipts immediately upon checkout completion.",
+      "Unified product and sales records keeping barcode catalogs, stock counts, and issued receipts linked inside one cloud POS dashboard."
+    ],
+    implementationSteps: [
+      {
+        title: "Product Catalog & Barcode Setup",
+        description: "Organized baby items in Hulm POS and mapped existing or newly generated scannable barcodes to each product and price."
+      },
+      {
+        title: "Barcode Label Configuration",
+        description: "Configured clean thermal barcode labels so unbarcoded items could be tagged quickly and scanned reliably at the billing counter."
+      },
+      {
+        title: "Receipt Template & Printer Setup",
+        description: "Set up itemized store receipt formatting and connected thermal receipt printing for instant checkout handoff."
+      },
+      {
+        title: "Checkout Workflow Testing",
+        description: "Verified end-to-end barcode scanning, discount handling, and receipt printing so daily sales run smoothly from day one."
+      }
+    ],
+    results: [
+      { metric: "1-Scan", description: "Fast product lookup and checkout via barcode scanning" },
+      { metric: "Instant", description: "Itemized printed receipt issued with every customer sale" },
+      { metric: "Seamless", description: "Barcode labeling, billing, and receipts in one POS" },
+      { metric: "Accurate", description: "Consistent item pricing and digital sales records" }
+    ],
+    conclusion: "Sara Zara Baby & Kids Store now runs a smooth, professional checkout workflow built around baby and kids retail. Barcodes and printed receipts work seamlessly together inside Hulm POS, giving the store accurate billing and a dependable experience for every customer.",
+    faqs: [
+      {
+        question: "Can Hulm POS generate and print barcodes for baby items that do not have one?",
+        answer: "Yes. Hulm POS lets stores generate unique barcodes for any product, assign prices and product names, and print scannable barcode labels using standard thermal label printers."
+      },
+      {
+        question: "Does Hulm POS automatically print receipts after scanning products?",
+        answer: "Yes. Once items are scanned into the cart and payment is completed, Hulm POS immediately prints a clear, itemized receipt while storing a digital copy in the sales history."
+      },
+      {
+        question: "Can a baby and kids store manage discounts and opening offers on barcoded items?",
+        answer: "Yes. Hulm POS supports product-level and bill-level discounts, so seasonal sales and opening offers are applied accurately during barcode checkout and displayed clearly on the printed receipt."
       }
     ]
   }

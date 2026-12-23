@@ -24,6 +24,7 @@ export const newSitePaths = [
   "/blog/one-branch-profitable-another-losing-branch-performance/",
   "/blog/manage-shop-remotely/",
   "/blog/supplier-purchase-stock-tracking/",
+  "/pos-case-studies/sara-zara-baby-kids-store-pos/",
 ];
 
 // Non-blog pages were rebuilt with the new site; blog posts keep their original modified date.

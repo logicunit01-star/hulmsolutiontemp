@@ -10,7 +10,7 @@ export const caseStudyByRoute: Record<string, string> = {
   "/industries/retail-store/": "pos-system-for-retail-the-laptop-store",
   "/industries/electric-store/": "pos-system-for-real-tech-store",
   "/industries/clothing-store/": "khaas-pret-apparel-pos-lahore",
-  "/industries/toys-store/": "pos-system-for-retail-the-laptop-store",
+  "/industries/toys-store/": "sara-zara-baby-kids-store-pos",
   "/industries/jewellery-shop/": "al-zahra-jewellers-pos-karachi",
   "/industries/furniture-store/": "pos-system-for-real-tech-store",
   "/industries/bakery-pos-system/": "cupcake-queen-bakery-pos-qatar",
@@ -43,15 +43,19 @@ export function CaseStudyCard({ route }: { route: string }) {
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl">
               How {study.client} runs on Hulm POS
             </h2>
-            <blockquote className="mt-5 flex gap-3 text-base leading-7 text-zinc-700">
-              <Quote className="mt-1 h-6 w-6 shrink-0 text-[#25a18e]" aria-hidden="true" />
-              <span>
-                “{study.quote.text}”
-                <span className="mt-2 block text-sm font-semibold text-[#0F2A26]">
-                  {study.quote.author}, {study.quote.role}
+            {study.quote ? (
+              <blockquote className="mt-5 flex gap-3 text-base leading-7 text-zinc-700">
+                <Quote className="mt-1 h-6 w-6 shrink-0 text-[#25a18e]" aria-hidden="true" />
+                <span>
+                  “{study.quote.text}”
+                  <span className="mt-2 block text-sm font-semibold text-[#0F2A26]">
+                    {study.quote.author}, {study.quote.role}
+                  </span>
                 </span>
-              </span>
-            </blockquote>
+              </blockquote>
+            ) : (
+              <p className="mt-5 text-base leading-7 text-zinc-700">{study.excerpt}</p>
+            )}
             <Link
               href={`/pos-case-studies/${study.slug}/`}
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#167c70] hover:text-[#125f57]"

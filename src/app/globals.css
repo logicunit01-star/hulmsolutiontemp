@@ -2029,3 +2029,169 @@
     color: var(--color-ink);
   }
 }
+
+/* Inventory Management Responsive Data Tables (@container stacked mobile layout) */
+.inventory-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.inventory-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.inventory-table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.inventory-table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+}
+
+.inventory-table-wrapper tbody tr:hover th {
+  background: var(--color-paper);
+}
+
+@container (width < 600px) {
+  .inventory-table-wrapper table,
+  .inventory-table-wrapper thead,
+  .inventory-table-wrapper tbody,
+  .inventory-table-wrapper tr,
+  .inventory-table-wrapper th,
+  .inventory-table-wrapper td {
+    display: block;
+  }
+
+  .inventory-table-wrapper thead {
+    display: none;
+  }
+
+  .inventory-table-wrapper tbody tr {
+    border-top: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+  }
+
+  .inventory-table-wrapper tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .inventory-table-wrapper tbody th,
+  .inventory-table-wrapper tbody td {
+    position: static;
+    border: 0;
+    padding: 0.25rem 0;
+    background: transparent;
+  }
+
+  .inventory-table-wrapper tbody th {
+    font-size: 0.95rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .inventory-table-wrapper tbody tr:hover th {
+    background: transparent;
+  }
+
+  .inventory-table-wrapper tbody td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .inventory-table-wrapper tbody td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+}
+
+/* Reusable Responsive Stacked Data Table (@container stacked mobile layout) */
+.stacked-table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.stacked-table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.stacked-table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.stacked-table-wrapper tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+}
+
+.stacked-table-wrapper tbody tr:hover th {
+  background: var(--color-paper);
+}
+
+@container (width < 600px) {
+  .stacked-table-wrapper table,
+  .stacked-table-wrapper thead,
+  .stacked-table-wrapper tbody,
+  .stacked-table-wrapper tr,
+  .stacked-table-wrapper th,
+  .stacked-table-wrapper td {
+    display: block;
+  }
+
+  .stacked-table-wrapper thead {
+    display: none;
+  }
+
+  .stacked-table-wrapper tbody tr {
+    border-top: 0;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+  }
+
+  .stacked-table-wrapper tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .stacked-table-wrapper tbody th,
+  .stacked-table-wrapper tbody td {
+    position: static;
+    border: 0;
+    padding: 0.25rem 0;
+    background: transparent;
+  }
+
+  .stacked-table-wrapper tbody th {
+    font-size: 0.95rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .stacked-table-wrapper tbody tr:hover th {
+    background: transparent;
+  }
+
+  .stacked-table-wrapper tbody td:nth-child(2)::before {
+    content: var(--label-2) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  .stacked-table-wrapper tbody td:nth-child(3)::before {
+    content: var(--label-3) ": ";
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+}

@@ -149,13 +149,13 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
               
               {/* Client Featured Image */}
               {study.image && (
-                <div className="relative w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-[#E4E2DA] shadow-sm bg-white">
+                <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#E4E2DA] shadow-sm bg-white">
                   <Image
                     src={study.image}
                     alt={`${study.client} POS case study`}
                     fill
-                    loading="lazy"
-                    sizes="(min-width: 1024px) 800px, calc(100vw - 32px)"
+                    loading="eager"
+                    sizes="(min-width: 1024px) 900px, calc(100vw - 32px)"
                     className="object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
@@ -383,9 +383,15 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                   {study.results.map((res, idx) => (
                     <div
                       key={idx}
-                      className="bg-[#FAF9F5] p-4 rounded-xl border border-[#E4E2DA] text-center"
+                      className="min-w-0 bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E4E2DA] text-center"
                     >
-                      <div className="text-2xl sm:text-3xl font-bold text-[#167c70] mb-1">
+                      <div
+                        className={`font-bold text-[#167c70] leading-tight mb-1 break-words ${
+                          res.metric.length >= 7
+                            ? "text-lg xl:text-xl"
+                            : "text-xl xl:text-2xl"
+                        }`}
+                      >
                         {res.metric}
                       </div>
                       <div className="text-[11px] font-medium text-zinc-600 leading-tight">

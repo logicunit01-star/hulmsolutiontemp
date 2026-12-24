@@ -248,17 +248,17 @@ export const appsData: Record<string, AppDetailData> = {
   "vendors-management": {
     slug: "vendors-management",
     name: "Vendor Management",
-    title: "Vendor Management System | Supplier Tools by Hulm",
-    metaTitle: "Vendor Management System | Supplier Tools by Hulm",
-    metaDescription: "Simplify supplier relationships with Hulm's Vendor Management System. Track performance, automate orders, and centralize vendor data in one platform.",
+    title: "Vendor Management Software & System | Hulm POS",
+    metaTitle: "Vendor Management Software & System | Hulm POS",
+    metaDescription: "Cloud based vendor management software for supplier records, purchase orders, price history, balances and reports. Try Hulm free for 1 month.",
     icon: Handshake,
     hero: {
-      badge: "SUPPLIER ECOSYSTEM",
-      headline: "Streamline Your Business with Hulm Vendor Management System",
-      subheadline: "Simplify supplier relationships, communication, and effective procurement workflows. Scale according to your precise business needs, from local suppliers to nationwide distribution.",
-      primaryCtaText: "Start 1-Month Free Trial",
+      badge: "VENDOR MANAGEMENT",
+      headline: "Vendor Management Software for Purchasing and Stock",
+      subheadline: "Hulm is a cloud based vendor management system inside your POS. Keep supplier details, purchase rates, orders, receipts and outstanding balances in one place.",
+      primaryCtaText: "Start 1-month free trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
-      secondaryCtaText: "Contact Us",
+      secondaryCtaText: "Book a demo",
       secondaryCtaLink: "/contact/"
     },
     whatIs: {
@@ -350,24 +350,32 @@ export const appsData: Record<string, AppDetailData> = {
       ]
     },
     faq: {
-      headline: "Frequently Asked Questions",
-      description: "Common questions about Hulm Vendor Management System.",
+      headline: "Frequently asked questions",
+      description: "Quick answers about vendor management systems, credit tracking, price alerts, Excel imports and plan availability.",
       items: [
         {
-          question: "How does Hulm help track supplier pricing changes?",
-          answer: "Hulm records the historical unit cost of every item received from each vendor. If a supplier raises their price on an incoming order, the system alerts you immediately before you finalize the invoice."
+          question: "What does VMS stand for?",
+          answer: "Vendor management system: software for managing supplier records, orders, payments and performance."
         },
         {
-          question: "Can I manage vendor credit and outstanding balances in Hulm?",
-          answer: "Yes. Hulm includes a complete vendor ledger where you can record partial payments, track credit terms (e.g. Net 30), and see total outstanding balances for each supplier."
+          question: "What is a cloud based vendor management system?",
+          answer: "A vendor management system you access online, so authorised staff work from the same supplier records."
         },
         {
-          question: "Can I import my existing suppliers from an Excel spreadsheet?",
-          answer: "Yes, you can import your entire vendor directory, including contact details, addresses, NTN numbers, and item lists in one click using our CSV/Excel template."
+          question: "Can Hulm track supplier credit and balances?",
+          answer: "Yes. The vendor ledger records credit terms, partial payments and outstanding balances."
         },
         {
-          question: "Does the vendor management system connect directly with my purchase orders?",
-          answer: "Vendor details can be connected to purchase-order workflows. Confirm the catalogue, rate and delivery fields required for your setup."
+          question: "Does Hulm track supplier price changes?",
+          answer: "Yes. It keeps past unit costs and alerts you to an increase before you finalise the invoice."
+        },
+        {
+          question: "Can I import suppliers from Excel?",
+          answer: "Yes. Use the CSV or Excel template for contacts, addresses, NTN numbers and item lists."
+        },
+        {
+          question: "Which plan includes vendor management?",
+          answer: "Vendor and purchase management are included from the Growth plan."
         }
       ]
     }
@@ -888,17 +896,17 @@ export const appsData: Record<string, AppDetailData> = {
   "inventory-management": {
     slug: "inventory-management",
     name: "Inventory Management",
-    title: "POS Inventory Management Software | Inventory Control Software",
-    metaTitle: "POS Inventory Management Software | Inventory Control Software",
-    metaDescription: "Optimize your business with the best inventory control software. Enhance efficiency & stock control with Hulm POS Inventory Management. Free trial available.",
+    title: "Cloud Based Inventory Management Software | Hulm POS",
+    metaTitle: "Cloud Based Inventory Management Software | Hulm POS",
+    metaDescription: "Cloud based inventory management software for small businesses. Track stock, reorders, expiry and branches in one POS system. Try Hulm free for 1 month.",
     icon: Package,
     hero: {
-      badge: "REAL-TIME STOCK CONTROL",
+      badge: "INVENTORY MANAGEMENT",
       headline: "Cloud Based Inventory Management Software",
-      subheadline: "Track stock movement, review current quantities and configure reorder workflows around the way your business purchases and sells products.",
-      primaryCtaText: "Start 1-Month Free Trial",
+      subheadline: "Hulm is a cloud based inventory management system built into your POS. Every sale, return, supplier receipt and branch transfer updates your stock, so you know what to sell, move and reorder.",
+      primaryCtaText: "Start 1-month free trial",
       primaryCtaLink: "https://app.hulmsolutions.com/Register",
-      secondaryCtaText: "Contact Us",
+      secondaryCtaText: "Book a demo",
       secondaryCtaLink: "/contact/"
     },
     whatIs: {
@@ -995,40 +1003,32 @@ export const appsData: Record<string, AppDetailData> = {
       ]
     },
     faq: {
-      headline: "Inventory Management FAQs",
-      description: "Quick answers to common questions about Hulm inventory management software.",
+      headline: "Frequently asked questions",
+      description: "Quick answers about cloud stock tracking, POS sync, Excel imports, multi-branch transfers and pricing.",
       items: [
         {
-          question: "How to improve inventory management?",
-          answer: "You can improve inventory management by using software that tracks stock in real time, sets reorder points, and automates reporting. Businesses that adopt automated systems eliminate stockouts and reduce carrying costs."
+          question: "How does a cloud based inventory management system work?",
+          answer: "It stores product and stock records online. Sales, returns, receipts and transfers update the quantities, and reports show what to reorder."
         },
         {
-          question: "What is inventory management?",
-          answer: "Inventory management is the process of tracking, controlling, and optimizing stock to meet customer demand efficiently. It helps businesses avoid overstocking and prevent stockouts."
+          question: "What is the best inventory management system for a small business?",
+          answer: "One that matches your size and industry. Hulm suits Pakistani SMEs wanting POS, inventory, multi-location control and FBR integration together."
         },
         {
-          question: "How to manage inventory?",
-          answer: "To manage inventory effectively, businesses should categorize items, set reorder levels, and monitor stock movement regularly. The most efficient way is using cloud-based POS inventory management software like Hulm."
+          question: "Does Hulm include a POS system with inventory management?",
+          answer: "Yes. Sales made in Hulm POS update the same stock records. No separate connector is needed."
         },
         {
-          question: "How does inventory management software work?",
-          answer: "Inventory management software works by automatically updating stock levels when items are sold or received. It integrates with POS systems, warehouses, and online stores in real time."
+          question: "Can I move my Excel stock list into Hulm?",
+          answer: "Yes. Upload products with bulk Excel or CSV import."
         },
         {
-          question: "What is the first step of inventory management?",
-          answer: "The first step of inventory management is recording and categorizing all products in your system, including details like SKUs, quantities, and storage locations."
+          question: "Can I manage stock in more than one branch?",
+          answer: "Yes, on the Growth and Business plans, including transfers between branches."
         },
         {
-          question: "Is inventory management included in every Hulm POS plan?",
-          answer: "Yes. Inventory management is included in every Hulm plan: basic inventory management on Starter, and multi-branch stock and transfers on Growth and Business."
-        },
-        {
-          question: "How much does inventory management software cost?",
-          answer: "The cost depends on features and business size. Hulm provides full inventory management integrated into its POS platform for just PKR 2,500 per month with a 1-month free trial."
-        },
-        {
-          question: "Which inventory management system is best?",
-          answer: "The best inventory management system is one that matches your business size and industry needs. Hulm is one option for Pakistani SMEs that want inventory, multi-location controls, FBR integration and POS workflows in one system. Compare the required features, setup and support before choosing."
+          question: "How much does it cost?",
+          answer: "Hulm plans start at PKR 2,500 per month with a 1-month free trial. Features differ by plan."
         }
       ]
     }

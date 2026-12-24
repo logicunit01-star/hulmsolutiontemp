@@ -57,8 +57,6 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
       "/about/",
       "/contact/",
       "/author/",
-      "/inventory-management/",
-      "/vendors-management/",
       "/customer-management/",
       "/order-management/",
       "/logistics-management-software/",
@@ -91,4 +89,6 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
   "/purchase-orders/": "2026-12-23T15:27:00+05:00",
   "/pos-case-studies/": "2026-12-23T15:32:00+05:00",
   "/pos-case-studies/sara-zara-baby-kids-store-pos/": "2026-12-23T15:32:00+05:00",
+  "/vendors-management/": "2026-12-24T19:13:20+05:00",
+  "/inventory-management/": "2026-12-24T19:13:00+05:00",
 };

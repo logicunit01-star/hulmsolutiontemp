@@ -1,0 +1,442 @@
+/*
+ * Route-scoped styles for /pos-software-usa/ only.
+ * Every selector is gated on [data-usa-page] so other routes are completely unaffected,
+ * even during client-side navigation.
+ */
+
+html:has([data-usa-page]) {
+  scroll-padding-top: 84px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has([data-usa-page]) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Visually hide root-layout global chrome on /pos-software-usa/ without editing layout.tsx */
+/* Keep global .wa-float visible so the floating WhatsApp button matches all other pages. */
+body:has([data-usa-page]) > header,
+body:has([data-usa-page]) > footer,
+body:has([data-usa-page]) > div.fixed.inset-x-0.bottom-0.z-40 {
+  display: none !important;
+}
+
+/* On mobile, sync floating WhatsApp button strictly with UsaStickyBar (which includes WhatsApp) */
+@media (max-width: 767px) {
+  html[data-usa-sticky="on"] .wa-float {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  html:has([data-usa-page])[data-usa-sticky="off"] .wa-float {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Prevent accidental horizontal overflow on narrow mobile viewports (e.g. 360px) */
+body:has([data-usa-page]) {
+  overflow-x: clip;
+}
+
+/* Base typography: 17px+ body copy, generous readable leading */
+[data-usa-page] {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: #0F2A26;
+  overflow-x: clip;
+}
+
+[data-usa-page] p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Small metadata / legal / caption exceptions */
+[data-usa-page] .usa-small {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+[data-usa-page] .usa-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+[data-usa-page] .usa-eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Accessible focus rings */
+[data-usa-page] a:focus-visible,
+[data-usa-page] button:focus-visible,
+[data-usa-page] summary:focus-visible,
+[data-usa-page] input:focus-visible,
+[data-usa-page] select:focus-visible,
+[data-usa-page] [tabindex="0"]:focus-visible {
+  outline: 2px solid #167C70;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+[data-usa-page] [data-usa-dark] a:focus-visible,
+[data-usa-page] [data-usa-dark] button:focus-visible {
+  outline-color: #7AE582;
+}
+
+/* Skip link */
+[data-usa-page] .usa-skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #0F2A26;
+  color: #FFFFFF;
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+
+[data-usa-page] .usa-skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Scrollable real HTML tables */
+[data-usa-page] .usa-table-wrap {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #D5D2C8;
+  border-radius: 16px;
+  background: #FFFFFF;
+}
+
+[data-usa-page] .usa-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-align: left;
+}
+
+[data-usa-page] .usa-table thead th {
+  background: #0F2A26;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+  padding: 16px;
+  border-bottom: 1px solid #0F2A26;
+  white-space: nowrap;
+}
+
+[data-usa-page] .usa-table tbody th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #FFFFFF;
+  color: #0F2A26;
+  font-weight: 700;
+  padding: 16px;
+  border-bottom: 1px solid #E4E2DA;
+  border-right: 1px solid #E4E2DA;
+  vertical-align: top;
+}
+
+[data-usa-page] .usa-table tbody td {
+  padding: 16px;
+  border-bottom: 1px solid #E4E2DA;
+  color: #243834;
+  vertical-align: top;
+}
+
+[data-usa-page] .usa-table tbody tr:last-child th,
+[data-usa-page] .usa-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+[data-usa-page] .usa-table tbody tr.usa-row-highlight th[scope="row"],
+[data-usa-page] .usa-table tbody tr.usa-row-highlight td {
+  background: #EEF7F5;
+  border-top: 1px solid #B7DDD5;
+  border-bottom: 1px solid #B7DDD5;
+}
+
+[data-usa-page] .usa-table tbody tr.usa-row-highlight th[scope="row"] {
+  box-shadow: inset 4px 0 0 #167C70;
+}
+
+[data-usa-page] .usa-table-compact {
+  min-width: 540px;
+}
+
+[data-usa-page] .usa-table-compare {
+  min-width: 720px;
+}
+
+[data-usa-page] .usa-table-facts {
+  min-width: 480px;
+}
+
+@media (max-width: 639px) {
+  [data-usa-page] .usa-table-facts {
+    min-width: 100%;
+  }
+
+  [data-usa-page] .usa-table-facts thead {
+    display: none;
+  }
+
+  [data-usa-page] .usa-table-facts tbody,
+  [data-usa-page] .usa-table-facts tr,
+  [data-usa-page] .usa-table-facts th[scope="row"],
+  [data-usa-page] .usa-table-facts td {
+    display: block;
+    width: 100%;
+  }
+
+  [data-usa-page] .usa-table-facts tbody th[scope="row"] {
+    position: static;
+    border-right: none;
+    border-bottom: none;
+    padding: 16px 16px 4px;
+    background: #FFFFFF;
+    font-size: 0.9375rem;
+    color: #167C70;
+  }
+
+  [data-usa-page] .usa-table-facts tbody td {
+    padding: 0 16px 16px;
+    border-bottom: 1px solid #E4E2DA;
+  }
+}
+
+/* Accessible Tabs */
+[data-usa-page] .usa-tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  border-bottom: 2px solid #E4E2DA;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+
+[data-usa-page] .usa-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+[data-usa-page] .usa-tab {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #3E4F4B;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+[data-usa-page] .usa-tab:hover {
+  color: #0F2A26;
+}
+
+[data-usa-page] .usa-tab[aria-selected="true"] {
+  color: #0F2A26;
+}
+
+[data-usa-page] .usa-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px 0;
+  border-block-end: 3px solid #167C70;
+}
+
+@media (forced-colors: active) {
+  [data-usa-page] .usa-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+[data-usa-page] .usa-tabpanels {
+  display: grid;
+}
+
+[data-usa-page] .usa-tabpanel {
+  grid-area: 1 / 1;
+}
+
+/* Form validation only after user interaction (never premature red borders on load) */
+[data-usa-page] .usa-input:user-invalid {
+  border-color: #B42318;
+  background-color: #FEF3F2;
+}
+
+/* Mobile bottom padding so the fixed mobile sticky bar never overlaps footer content */
+@media (max-width: 767px) {
+  [data-usa-page] {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Scroll margin for all anchored sections */
+[data-usa-page] section[id],
+[data-usa-page] div[id] {
+  scroll-margin-top: 88px;
+}
+
+/* Ensure FAQ answers render comfortable 17px body text */
+[data-usa-page] details p {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* Minimal editorial receipt edge */
+[data-usa-page] .usa-receipt-edge {
+  background-image:
+    linear-gradient(135deg, #FFFFFF 50%, transparent 50%),
+    linear-gradient(225deg, #FFFFFF 50%, transparent 50%);
+  background-size: 12px 10px;
+  background-repeat: repeat-x;
+}
+
+/* Refined minimal FAQ styling */
+[data-usa-page] details {
+  border-color: #E4E2DA;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-usa-page] details[open] {
+  border-color: #167C70;
+  box-shadow: 0 8px 24px -18px rgba(15, 42, 38, 0.25);
+}
+
+[data-usa-page] summary {
+  min-height: 60px;
+}
+
+/* Subtle hero ambient radial glow (pure CSS, zero CLS) */
+[data-usa-page] .usa-hero-surface {
+  background-color: #0F2A26;
+  background-image: radial-gradient(
+    ellipse 70% 60% at 85% 20%,
+    rgba(22, 124, 112, 0.28),
+    transparent 70%
+  );
+}
+
+/* Smooth hover lift for card surfaces */
+[data-usa-page] .usa-card {
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+[data-usa-page] .usa-card:hover {
+  border-color: #BDB9AC;
+  box-shadow: 0 10px 28px -20px rgba(15, 42, 38, 0.22);
+}
+
+/* Subtle zebra/hover readability on desktop tables */
+[data-usa-page] .usa-table tbody tr:not(.usa-row-highlight):hover td,
+[data-usa-page] .usa-table tbody tr:not(.usa-row-highlight):hover th[scope="row"] {
+  background: #FAF9F5;
+}
+
+/* Balanced headings inside USA page */
+[data-usa-page] h1,
+[data-usa-page] h2,
+[data-usa-page] h3 {
+  text-wrap: balance;
+}
+
+/* Minimal 4-step Hero POS Checkout animations (compositor-only, reduced-motion safe) */
+[data-usa-page] .usa-terminal-screen {
+  transform: perspective(260px) rotateX(22deg);
+  background: rgba(11, 24, 22, 0.92);
+}
+
+[data-usa-page] .usa-printed-receipt {
+  transform: translateY(230%);
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+[data-usa-page] .usa-printed-receipt.is-printing {
+  transform: translateY(58%);
+  transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-usa-page] .usa-scan-product {
+  animation: usa-product-slide 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+[data-usa-page] .usa-laser-sweep {
+  background: #E11D48;
+  box-shadow: 0 0 8px rgba(225, 29, 72, 0.85);
+  animation: usa-laser-move 0.9s ease-in-out infinite alternate;
+}
+
+[data-usa-page] .usa-tap-card {
+  opacity: 0;
+  transform: translateY(-28px) rotate(-14deg) scale(0.92);
+  transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-usa-page] .usa-tap-card.is-tapping {
+  opacity: 1;
+  transform: translateY(10px) rotate(-6deg) scale(1);
+}
+
+[data-usa-page] .usa-pulse {
+  animation: usa-soft-pulse 0.9s ease-in-out infinite;
+}
+
+[data-usa-page] .usa-demo-fade {
+  animation: usa-fade-in 0.3s ease forwards;
+}
+
+@keyframes usa-product-slide {
+  from { opacity: 0; transform: translateY(6px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes usa-laser-move {
+  from { top: 15%; }
+  to { top: 82%; }
+}
+
+@keyframes usa-soft-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes usa-fade-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-usa-page] .usa-printed-receipt,
+  [data-usa-page] .usa-printed-receipt.is-printing,
+  [data-usa-page] .usa-tap-card,
+  [data-usa-page] .usa-tap-card.is-tapping {
+    transition: none;
+  }
+  [data-usa-page] .usa-scan-product,
+  [data-usa-page] .usa-laser-sweep,
+  [data-usa-page] .usa-pulse,
+  [data-usa-page] .usa-demo-fade {
+    animation: none;
+  }
+}

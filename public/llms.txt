@@ -15,6 +15,7 @@ Primary use cases: retail POS, restaurant POS, pharmacy POS, cafe POS, bakery PO
 ## Core Pages
 - [Home](https://hulmsolutions.com/): Hulm Solutions homepage: cloud POS software for Pakistani businesses with billing, inventory, FBR integration support and reporting.
 - [Pricing](https://hulmsolutions.com/pricing/): Hulm POS plans: Starter PKR 2,500/month, Growth PKR 5,500, Business PKR 11,000, Enterprise custom. 1-month free trial.
+- [POS Alternatives in Pakistan](https://hulmsolutions.com/pos-alternatives/): Compare popular POS software alternatives in Pakistan (HulmPOS, Mint POS, AmalERP, Oscar POS, SadaPOS, Loyverse), evaluation criteria, offline billing, pricing and FAQs.
 - [Features](https://hulmsolutions.com/features/): Hulm POS features including billing, inventory, restaurant and retail tools, customer management, purchase orders, reports, and business modules.
 - [Industries](https://hulmsolutions.com/industries/): Industry solution hub for Hulm POS across retail, restaurants, cafes, pharmacies, salons, bakeries, stores, and service businesses.
 - [Integrations](https://hulmsolutions.com/integration/): Hulm POS integrations page: the connections currently available.

@@ -53,6 +53,7 @@ const companyLinks = [
   { title: "About Hulm", href: "/about/" },
   { title: "Contact", href: "/contact/" },
   { title: "Sign in", href: "https://app.hulmsolutions.com/", external: true },
+  { title: "Alternatives", href: "/pos-alternatives/" },
 ]
 
 const socialLinks = [

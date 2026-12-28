@@ -17,6 +17,7 @@ import { contactInfo } from "@/lib/contact-info";
 import { SITE_URL } from "@/lib/seo/page-seo";
 import { pricingContent } from "@content/pages/pricing";
 import { homeContent } from "@content/pages/home";
+import { alternativesContent } from "@/content/pages/alternatives";
 
 export const SITE_NAME = "Hulm Solutions";
 
@@ -34,6 +35,7 @@ export function corePages(): LinkItem[] {
     { title: "Hulm POS software (home)", path: "/", note: desc("/") },
     { title: "POS features", path: "/features/", note: desc("/features/") },
     { title: "POS software price in Pakistan", path: "/pricing/", note: desc("/pricing/") },
+    { title: "POS alternatives in Pakistan", path: "/pos-alternatives/", note: "Compare popular POS software alternatives in Pakistan (HulmPOS, Mint POS, AmalERP, Oscar POS, SadaPOS, Loyverse), evaluation criteria, offline billing, pricing and FAQs." },
     { title: "Hulm apps overview", path: "/apps/", note: "All Hulm POS apps and how they connect: POS billing, inventory, purchasing, vendors, customers, orders, reporting, logistics, mobile POS and website." },
     { title: "Mobile POS", path: "/mobile-pos/", note: desc("/mobile-pos/") },
     { title: "Integrations", path: "/integration/", note: desc("/integration/") },
@@ -207,6 +209,7 @@ export function buildLlmsFullTxt(): string {
     "",
     faqBlock("Hulm POS (home)", "/", homeContent.faq.items),
     faqBlock("Pricing", "/pricing/", pricingContent.faq.items),
+    faqBlock("POS alternatives in Pakistan", "/pos-alternatives/", alternativesContent.faq.items),
   ];
 
   for (const app of Object.values(appsData)) {

@@ -1,0 +1,276 @@
+/* Soft mint radial backdrop behind the image-free centered hero */
+.heroGlow {
+  background:
+    radial-gradient(560px 360px at 50% 0%, rgba(37, 161, 142, 0.14), rgba(122, 229, 130, 0.06) 45%, transparent 75%),
+    linear-gradient(180deg, #f8fcfb 0%, #ffffff 100%);
+}
+
+/* Container-query responsive 5-column comparison matrix */
+.matrixRegion {
+  container-type: inline-size;
+  max-inline-size: 100%;
+  overflow: auto;
+  border: 1px solid #e4e2da;
+  border-radius: 1.25rem;
+  background-color: #ffffff;
+  box-shadow: 0 12px 36px -22px rgba(15, 42, 38, 0.18);
+}
+
+.matrixRegion:focus-visible {
+  outline: 2px solid #167c70;
+  outline-offset: 3px;
+}
+
+.matrixTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.matrixTable thead th {
+  padding: 1.25rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid #e4e2da;
+  background-color: #ffffff;
+  color: #0f2a26;
+}
+
+.matrixTable thead th:first-child {
+  inline-size: 30%;
+  vertical-align: middle;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #3e4f4b;
+  padding-inline-start: 1.5rem;
+}
+
+.matrixTable thead th.hulmHeader {
+  background-color: #0f2a26;
+  color: #ffffff;
+  border-bottom-color: #0f2a26;
+}
+
+.matrixTable tbody th,
+.matrixTable tbody td {
+  padding: 1rem 1rem;
+  border-bottom: 1px solid #efede6;
+  vertical-align: middle;
+}
+
+.matrixTable tbody tr:last-child th,
+.matrixTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.matrixTable tbody th {
+  padding-inline-start: 1.5rem;
+  background-color: #ffffff;
+  font-weight: 400;
+}
+
+.matrixTable tbody td {
+  text-align: center;
+}
+
+.matrixTable tbody td.hulmCell {
+  background-color: #f2fbf9;
+}
+
+.matrixTable tbody tr:hover th {
+  background-color: #faf9f5;
+}
+
+.matrixTable tbody tr:hover td:not(.hulmCell) {
+  background-color: #fcfcfa;
+}
+
+.matrixTable tbody tr:hover td.hulmCell {
+  background-color: #eaf7f4;
+}
+
+/* Mobile-friendly stacked cards (zero horizontal scroll under 740px!) */
+@container (width < 740px) {
+  .matrixRegion {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .matrixTable,
+  .matrixTable thead,
+  .matrixTable tbody,
+  .matrixTable tr,
+  .matrixTable th,
+  .matrixTable td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .matrixTable thead {
+    display: none;
+  }
+
+  .matrixTable tbody {
+    display: grid;
+    gap: 0.875rem;
+  }
+
+  .matrixTable tbody tr {
+    border: 1px solid #e4e2da;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 2px 10px -4px rgba(15, 42, 38, 0.08);
+  }
+
+  .matrixTable tbody th {
+    padding: 0.95rem 1.1rem;
+    background-color: #f7f6f2;
+    border-bottom: 1px solid #e4e2da;
+  }
+
+  .matrixTable tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1.1rem;
+    text-align: right;
+    border-bottom: 1px solid #f2f1ec;
+  }
+
+  .matrixTable tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .matrixTable tbody td::before {
+    content: attr(data-option);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3e4f4b;
+    text-align: left;
+  }
+
+  .matrixTable tbody td.hulmCell::before {
+    color: #0f2a26;
+    font-weight: 700;
+  }
+
+  .matrixTable tbody tr:hover th {
+    background-color: #f7f6f2;
+  }
+
+  .matrixTable tbody tr:hover td:not(.hulmCell) {
+    background-color: #ffffff;
+  }
+}
+
+/* Native accessible FAQ disclosure accordion */
+.faqItem {
+  border: 1px solid #e4e2da;
+  border-radius: 0.95rem;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faqItem[open] {
+  border-color: #25a18e;
+  box-shadow: 0 8px 24px -16px rgba(22, 124, 112, 0.32), 0 0 0 1px rgba(37, 161, 142, 0.14);
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  cursor: pointer;
+  padding: 1.15rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f2a26;
+  border-radius: 0.95rem;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary::before {
+  content: "";
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin-block-start: 0.18rem;
+  flex-shrink: 0;
+  background-color: #167c70;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faqSummary:dir(rtl)::before {
+  rotate: 90deg;
+}
+
+.faqItem[open] > .faqSummary::before {
+  rotate: 0deg;
+}
+
+.faqSummary:hover {
+  color: #167c70;
+}
+
+.faqSummary:focus-visible {
+  outline: 2px solid #167c70;
+  outline-offset: 2px;
+}
+
+.faqItem::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faqItem:not([open])::details-content {
+  block-size: 0;
+}
+
+.faqBody {
+  border-top: 1px solid #f1f0ea;
+  padding: 0.95rem 1.35rem 1.25rem 3.3rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3e4f4b;
+}
+
+@media (max-width: 639px) {
+  .faqSummary {
+    padding: 1rem 1.1rem;
+    font-size: 0.98rem;
+  }
+
+  .faqBody {
+    padding: 0.9rem 1.1rem 1.15rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faqSummary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .faqItem::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

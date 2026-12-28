@@ -91,4 +91,5 @@ export const PAGE_CONTENT_UPDATED: Record<string, string> = {
   "/pos-case-studies/sara-zara-baby-kids-store-pos/": "2026-12-23T15:32:00+05:00",
   "/vendors-management/": "2026-12-24T19:13:20+05:00",
   "/inventory-management/": "2026-12-24T19:13:00+05:00",
+  "/pos-alternatives/": "2027-01-01T00:00:00+05:00",
 };

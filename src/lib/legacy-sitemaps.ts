@@ -7,6 +7,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://hulmsolutions.com"
 /** Pages that exist only on the new site (not in the WordPress snapshot). Add new routes here. */
 export const newSitePaths = [
   "/apps/",
+  "/pos-alternatives/",
   "/editorial-policy/",
   "/pos-hardware/",
   "/pos-software-karachi/",

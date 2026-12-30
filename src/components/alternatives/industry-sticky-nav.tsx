@@ -77,7 +77,7 @@ export function IndustryStickyNav({ items }: { items: readonly IndustryNavItem[]
   return (
     <div ref={outerRef} className={styles.stickyNavOuter}>
       <div className={styles.stickyNavInner}>
-        <Container className="flex max-w-5xl items-center justify-between gap-4 py-3">
+        <Container className="flex items-center justify-between gap-4 py-3">
           <span className="hidden text-xs font-bold uppercase tracking-wider text-[#3e4f4b] sm:inline">
             Jump to industry
           </span>

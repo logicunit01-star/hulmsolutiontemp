@@ -81,14 +81,10 @@ export const mintComparisonMeta = {
 export const mintComparisonContent = {
   hero: {
     eyebrow: "POS SOFTWARE COMPARISON",
-    heading: "HulmPOS vs Mint POS: Which POS Software Is Better for Your Business?",
-    paragraphs: [
-      "Choosing the right POS software is about more than printing receipts. Your business needs a system that can manage sales, inventory, suppliers, purchasing, customers and financial records.",
-      "HulmPOS and Mint POS both offer point-of-sale features for Pakistani businesses. However, HulmPOS brings more connected business management capabilities, including browser-based access, mobile POS, purchasing workflows and built-in accounting.",
-    ],
-    compareLinePrefix: "Compare both systems for ",
-    compareLineBold: "retail stores, restaurants and pharmacies",
-    compareLineSuffix: " to find the right solution for your business.",
+    headingLine1: "HulmPOS vs Mint POS:",
+    headingHighlight: "Which POS Software Is Better?",
+    summary:
+      "Compare both systems for retail stores, restaurants and pharmacies. HulmPOS adds browser-based access, mobile POS, connected purchasing and built-in accounting.",
     primaryCta: {
       label: "Start Your 1-Month Free Trial",
       href: "https://app.hulmsolutions.com/Register",
@@ -97,13 +93,12 @@ export const mintComparisonContent = {
       label: "Book a HulmPOS Demo",
       href: "/contact/",
     },
-    highlightsHeading: "Quick Highlights:",
     highlights: [
-      "16 connected business apps with HulmPOS",
-      "Browser-based and mobile POS access",
-      "Retail, restaurant and pharmacy editions",
-      "Purchasing, supplier and inventory management",
-      "Connected business reporting and accounting",
+      "16 connected business apps",
+      "Browser & mobile POS",
+      "Retail, restaurant & pharmacy",
+      "Purchasing & inventory",
+      "Reporting & accounting",
     ],
     reviewNote:
       "Competitor claims reflect publicly published product documentation and FAQs and are reviewed whenever Mint POS updates its product features.",

@@ -5,6 +5,14 @@
     linear-gradient(180deg, #f8fcfb 0%, #ffffff 100%);
 }
 
+/* Executive ambient glow for the dark Final Verdict card */
+.verdictCard {
+  background:
+    radial-gradient(640px 340px at 92% 0%, rgba(122, 229, 130, 0.16), transparent 62%),
+    radial-gradient(520px 320px at 0% 100%, rgba(37, 161, 142, 0.24), transparent 64%),
+    linear-gradient(135deg, #0d2622 0%, #0f2a26 52%, #11352f 100%);
+}
+
 /* State-aware sticky industry navigation wrapper (no overflow-hidden ancestor!) */
 .industryScrollArea {
   overflow-anchor: none;

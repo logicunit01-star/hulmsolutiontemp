@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   Building2,
   Calculator,
   CheckCircle2,
@@ -10,6 +11,7 @@ import {
   HelpCircle,
   Layers,
   MessageCircle,
+  Monitor,
   PackageCheck,
   Smartphone,
   Sparkles,
@@ -247,32 +249,24 @@ export default function HulmPosVsMintPosPage() {
         className="border-b border-[#E4E2DA]/60 bg-[#f8fcfb]"
       />
 
-      {/* 1. Short Hero with H1, concise explanation, 2 CTAs & Quick Highlights */}
-      <section className={`${styles.heroGlow} relative pt-10 pb-12 sm:pt-14 sm:pb-16`}>
-        <Container className="max-w-4xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#167c70]/20 bg-white/90 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-[#167c70] shadow-xs">
-            <Sparkles className="h-3.5 w-3.5 text-[#25A18E]" aria-hidden="true" />
+      {/* 1. Minimal SXO Comparison Hero — keeps comparison table right below the fold */}
+      <section className={`${styles.heroGlow} relative pt-8 pb-8 sm:pt-11 sm:pb-10`}>
+        <Container className="text-center">
+          <p className="mb-0 inline-flex items-center gap-1.5 rounded-full border border-[#167c70]/20 bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#167c70] shadow-xs">
+            <Sparkles className="h-3 w-3 text-[#25A18E]" aria-hidden="true" />
             <span>{hero.eyebrow}</span>
-          </div>
+          </p>
 
-          <h1 className="mt-5 text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#0F2A26] text-balance sm:text-5xl">
-            {hero.heading}
+          <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-[#0F2A26] text-balance sm:text-[44px]">
+            {hero.headingLine1}{" "}
+            <span className="block text-[#167c70] sm:mt-0.5">{hero.headingHighlight}</span>
           </h1>
 
-          <div className="mx-auto mt-5 max-w-3xl space-y-3.5 text-base leading-relaxed text-[#3E4F4B] sm:text-[17px]">
-            {hero.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="mb-0">
-                {paragraph}
-              </p>
-            ))}
-            <p className="mb-0">
-              {hero.compareLinePrefix}
-              <strong className="font-semibold text-[#0F2A26]">{hero.compareLineBold}</strong>
-              {hero.compareLineSuffix}
-            </p>
-          </div>
+          <p className="mx-auto mt-3.5 mb-0 max-w-2xl text-[15px] leading-relaxed text-[#3E4F4B] sm:text-base">
+            {hero.summary}
+          </p>
 
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:items-center sm:gap-3">
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link
                 href={hero.primaryCta.href}
@@ -280,8 +274,8 @@ export default function HulmPosVsMintPosPage() {
                 rel="noopener noreferrer"
                 data-track-location="mintpos_hero"
               >
-                {hero.primaryCta.label}
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                <span>{hero.primaryCta.label}</span>
+                <ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
@@ -291,41 +285,36 @@ export default function HulmPosVsMintPosPage() {
             </Button>
           </div>
 
-          {/* Quick Highlights Strip */}
-          <div className="mt-9 rounded-2xl border border-[#E4E2DA] bg-white/95 p-5 text-left shadow-xs sm:p-6 sm:text-center">
-            <p className="mb-3.5 text-xs font-bold uppercase tracking-[0.06em] text-[#167c70]">
-              {hero.highlightsHeading}
-            </p>
-            <ul className="grid gap-2.5 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-3">
-              {hero.highlights.map((highlight) => (
-                <li
-                  key={highlight}
-                  className="flex items-start gap-2 text-sm font-medium leading-snug text-[#0F2A26] sm:items-center"
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-[#167c70] sm:mt-0"
-                    aria-hidden="true"
-                  />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className="mt-5 mb-0 text-xs leading-relaxed text-zinc-600">
-            Last updated:{" "}
+          <p className="mt-4 mb-0 text-xs text-zinc-600">
+            Updated{" "}
             <time dateTime={mintComparisonMeta.modifiedDate} className="font-semibold text-[#0F2A26]">
               {mintComparisonMeta.lastUpdatedLabel}
             </time>{" "}
-            · Reviewed by{" "}
+            ·{" "}
             <Link
               href="/editorial-policy/"
-              className="font-semibold text-[#167c70] underline decoration-[#167c70]/35 underline-offset-2 hover:text-[#0F2A26]"
+              className="font-medium text-[#167c70] underline decoration-[#167c70]/30 underline-offset-2 hover:text-[#0F2A26]"
             >
-              Hulm Solutions Editorial Team
-            </Link>
-            . {hero.reviewNote}
+              Hulm Editorial Team
+            </Link>{" "}
+            ·{" "}
+            <a
+              href="#overall-comparison"
+              className="whitespace-nowrap font-semibold text-[#0F2A26] underline decoration-[#0F2A26]/25 underline-offset-2 hover:text-[#167c70]"
+            >
+              Jump to table ↓
+            </a>
           </p>
+
+          {/* Compact single-row highlight strip aligned to navbar container width */}
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-[#E4E2DA]/80 pt-5 text-xs font-medium text-[#3E4F4B] sm:text-[13px]">
+            {hero.highlights.map((highlight) => (
+              <li key={highlight} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#167c70]" aria-hidden="true" />
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
         </Container>
       </section>
 
@@ -335,7 +324,7 @@ export default function HulmPosVsMintPosPage() {
         data-reveal
         className="scroll-mt-24 border-y border-[#E4E2DA] bg-[#F7F6F2] py-12 md:py-16 lg:py-20"
       >
-        <Container className="max-w-4xl">
+        <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl lg:text-4xl">
               {overallComparison.heading}
@@ -355,7 +344,7 @@ export default function HulmPosVsMintPosPage() {
           </div>
 
           <p className="mt-4 mb-0 text-center text-xs italic leading-relaxed text-zinc-600 sm:text-sm">
-            * {overallComparison.footnote}
+            * {overallComparison.footnote} {hero.reviewNote}
           </p>
 
           <div className="mt-8 rounded-2xl border border-[#167c70]/20 border-l-4 border-l-[#167c70] bg-white p-6 shadow-xs sm:p-7">
@@ -370,7 +359,7 @@ export default function HulmPosVsMintPosPage() {
       {/* 3. Industry-by-Industry Comparison with Sticky Navigation (all content always visible) */}
       <div className={styles.industryScrollArea}>
         <div className="bg-white pt-12 pb-6 md:pt-16">
-          <Container className="max-w-4xl text-center">
+          <Container className="text-center">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-[#167c70]">
               {industryIntro.eyebrow}
             </p>
@@ -395,7 +384,7 @@ export default function HulmPosVsMintPosPage() {
               index % 2 === 1 ? "border-y border-[#E4E2DA] bg-[#F7F6F2]" : "bg-white"
             }`}
           >
-            <Container className="max-w-4xl">
+            <Container>
               <div className="max-w-3xl">
                 <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl">
                   {industry.heading}
@@ -431,8 +420,8 @@ export default function HulmPosVsMintPosPage() {
                       loading="lazy"
                       sizes={
                         industry.screenshots.length > 1
-                          ? "(max-width: 768px) calc(100vw - 32px), 440px"
-                          : "(max-width: 1024px) calc(100vw - 32px), 896px"
+                          ? "(max-width: 768px) calc(100vw - 32px), 600px"
+                          : "(max-width: 1280px) calc(100vw - 48px), 1216px"
                       }
                       className="h-auto w-full"
                     />
@@ -499,7 +488,7 @@ export default function HulmPosVsMintPosPage() {
         data-reveal
         className="border-t border-[#E4E2DA] bg-[#F7F6F2] py-12 md:py-16 lg:py-20"
       >
-        <Container className="max-w-5xl">
+        <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl lg:text-4xl">
               {whyChoose.heading}
@@ -559,56 +548,181 @@ export default function HulmPosVsMintPosPage() {
         </Container>
       </Section>
 
-      {/* 5. Final Verdict Conversion Banner */}
-      <Section data-reveal className="bg-white py-12 md:py-16 lg:py-20">
-        <Container className="max-w-4xl">
+      {/* 5. Final Verdict Conversion Section */}
+      <Section id="final-verdict" data-reveal className="scroll-mt-24 bg-white py-12 md:py-16 lg:py-20">
+        <Container>
           <div
             data-track-location="mintpos_final_verdict"
-            className="rounded-3xl bg-[#0F2A26] px-6 py-10 text-white shadow-[0_24px_60px_-24px_rgba(15,42,38,0.45)] sm:px-10 sm:py-14"
+            className={`${styles.verdictCard} relative overflow-hidden rounded-3xl border border-white/10 p-6 text-white shadow-[0_28px_70px_-28px_rgba(15,42,38,0.55)] sm:p-8 lg:p-10`}
           >
-            <div className="mx-auto max-w-3xl text-center">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                {finalVerdict.heading}
-              </h2>
+            {/* Subtle brand POS equipment texture */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[url('/images/home/cta-bg-pattern.webp')] bg-[length:560px] bg-center bg-repeat opacity-[0.055]"
+            />
 
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-white/85 sm:text-base">
-                <p className="mb-0">{finalVerdict.paragraphs[0]}</p>
-                <p className="mb-0 font-semibold text-[#7AE582]">
+            <div className="relative z-10">
+              {/* Header */}
+              <div className="max-w-3xl">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#7AE582]/30 bg-[#7AE582]/12 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.07em] text-[#7AE582]">
+                  <Award className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Final Verdict</span>
+                </div>
+
+                <h2 className="mt-3.5 text-2xl font-bold leading-[1.16] tracking-[-0.025em] text-white text-balance sm:text-3xl lg:text-[34px]">
+                  {finalVerdict.heading}
+                </h2>
+
+                <p className="mt-3.5 mb-0 border-l-2 border-[#7AE582] pl-4 text-sm font-semibold leading-relaxed text-[#b9f6c0] sm:text-[15px]">
                   {finalVerdict.recommendedParagraph}
-                </p>
-                <p className="mb-0">{finalVerdict.paragraphs[1]}</p>
-                <p className="mb-0">{finalVerdict.paragraphs[2]}</p>
-                <p className="mb-0 text-base font-bold text-white sm:text-lg">
-                  {finalVerdict.closingLine}
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:items-center">
-                <Button
-                  asChild
-                  size="lg"
-                  className="w-full bg-[#7AE582] text-[#0F2A26] hover:bg-white sm:w-auto"
-                >
-                  <Link
-                    href={finalVerdict.primaryCta.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {finalVerdict.primaryCta.label}
-                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="w-full border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white sm:w-auto"
-                >
-                  <a href={waInquiryHref} target="_blank" rel="noopener noreferrer">
-                    <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-                    {finalVerdict.secondaryCtaLabel}
-                  </a>
-                </Button>
+              {/* Two-column verdict breakdown + action card */}
+              <div className="mt-7 grid items-start gap-5 lg:mt-8 lg:grid-cols-12 lg:items-center lg:gap-7">
+                {/* Left: Comparison takeaway cards */}
+                <div className="flex flex-col gap-4 lg:col-span-7">
+                  <article className="rounded-2xl border border-[#7AE582]/30 bg-white/[0.08] p-5 backdrop-blur-sm sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-base font-bold text-white">
+                        <CheckCircle2
+                          className="h-5 w-5 shrink-0 text-[#7AE582]"
+                          aria-hidden="true"
+                        />
+                        HulmPOS
+                      </span>
+                      <span className="rounded-full bg-[#7AE582] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-[#0F2A26]">
+                        Recommended
+                      </span>
+                    </div>
+                    <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-white/90 sm:text-[15px]">
+                      <p className="mb-0">{finalVerdict.paragraphs[1]}</p>
+                      <p className="mb-0">{finalVerdict.paragraphs[2]}</p>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {["Retail stores", "Restaurants", "Pharmacies"].map((label) => (
+                        <span
+                          key={label}
+                          className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white/90"
+                        >
+                          {label}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+
+                  <article className="rounded-2xl border border-white/12 bg-black/20 p-5 sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-2 text-sm font-bold text-white/95 sm:text-base">
+                        <Monitor
+                          className="h-4 w-4 shrink-0 text-white/65"
+                          aria-hidden="true"
+                        />
+                        Mint POS
+                      </span>
+                      <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[11px] font-semibold text-white/75">
+                        Windows offline-first
+                      </span>
+                    </div>
+                    <p className="mt-2.5 mb-0 text-sm leading-relaxed text-white/80">
+                      {finalVerdict.paragraphs[0]}
+                    </p>
+                  </article>
+                </div>
+
+                {/* Right: Elevated white conversion action card */}
+                <aside className="min-w-0 lg:col-span-5">
+                  <div className="rounded-2xl bg-white p-5 text-[#0F2A26] shadow-[0_24px_54px_-22px_rgba(0,0,0,0.5)] sm:p-6">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf7f4] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-[#167c70]">
+                      <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#25A18E]" aria-hidden="true" />
+                      Connected Platform
+                    </span>
+
+                    <h3 className="mt-3.5 text-lg font-bold leading-snug tracking-tight text-[#0F2A26]">
+                      {finalVerdict.closingLine}
+                    </h3>
+
+                    <div className="mt-4 rounded-xl border border-[#E4E2DA] bg-[#F7F6F2] p-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-medium text-[#3E4F4B]">Starts from</span>
+                        <span className="whitespace-nowrap rounded-md bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#167c70] ring-1 ring-[#E4E2DA]">
+                          1 user · 1 branch
+                        </span>
+                      </div>
+                      <p className="mt-1 mb-0 whitespace-nowrap text-2xl font-extrabold tracking-tight text-[#0F2A26]">
+                        PKR 2,500
+                        <span className="ml-1 text-xs font-medium text-zinc-500">/month</span>
+                      </p>
+
+                      <ul className="mt-3 space-y-1.5 border-t border-[#E4E2DA] pt-3 text-xs font-medium text-[#3E4F4B]">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#167c70]"
+                            aria-hidden="true"
+                          />
+                          <span>1-month free trial, no credit card required</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#167c70]"
+                            aria-hidden="true"
+                          />
+                          <span>Import supported products via Excel</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="mt-5 space-y-2.5">
+                      <Button
+                        asChild
+                        size="lg"
+                        className="h-12 w-full bg-[#7AE582] px-4 text-[15px] font-bold text-[#0F2A26] shadow-xs hover:bg-[#0F2A26] hover:text-white"
+                      >
+                        <Link
+                          href={finalVerdict.primaryCta.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>{finalVerdict.primaryCta.label}</span>
+                          <ArrowRight className="ml-2 h-4 w-4 shrink-0" aria-hidden="true" />
+                        </Link>
+                      </Button>
+
+                      <Button
+                        asChild
+                        size="lg"
+                        variant="outline"
+                        className="h-12 w-full border-[#cfd5d2] bg-white px-4 text-[15px] text-[#0F2A26] hover:border-[#167c70] hover:bg-[#f2fbf9]"
+                      >
+                        <a href={waInquiryHref} target="_blank" rel="noopener noreferrer">
+                          <MessageCircle
+                            className="mr-2 h-4 w-4 shrink-0 text-[#167c70]"
+                            aria-hidden="true"
+                          />
+                          <span>{finalVerdict.secondaryCtaLabel}</span>
+                        </a>
+                      </Button>
+
+                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1.5 text-xs text-zinc-600">
+                        <Link
+                          href="/pricing/"
+                          className="font-semibold text-[#167c70] underline decoration-[#167c70]/30 underline-offset-2 hover:text-[#0F2A26]"
+                        >
+                          View pricing plans
+                        </Link>
+                        <span className="text-zinc-300" aria-hidden="true">
+                          ·
+                        </span>
+                        <Link
+                          href="/pos-alternatives/"
+                          className="font-semibold text-[#167c70] underline decoration-[#167c70]/30 underline-offset-2 hover:text-[#0F2A26]"
+                        >
+                          Compare all alternatives
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
               </div>
             </div>
           </div>
@@ -622,7 +736,7 @@ export default function HulmPosVsMintPosPage() {
         data-reveal
         className="scroll-mt-24 border-y border-[#E4E2DA] bg-[#FAF9F5] py-12 md:py-16"
       >
-        <Container className="max-w-3xl">
+        <Container>
           <h2
             id="faq-heading"
             className="text-center text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl"
@@ -630,7 +744,7 @@ export default function HulmPosVsMintPosPage() {
             {faq.heading}
           </h2>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-8 grid gap-3 lg:grid-cols-2 lg:items-start">
             {faq.items.map((item, index) => (
               <details key={item.q} open={index === 0} className={styles.faqItem}>
                 <summary className={styles.faqSummary}>{item.q}</summary>
@@ -645,7 +759,7 @@ export default function HulmPosVsMintPosPage() {
 
       {/* 7. Contextual Internal Links Strip */}
       <Section data-reveal className="bg-white py-12 md:py-16">
-        <Container className="max-w-5xl">
+        <Container>
           <h2 className="text-xl font-bold tracking-tight text-[#0F2A26] sm:text-2xl">
             {internalLinks.heading}
           </h2>

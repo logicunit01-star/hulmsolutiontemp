@@ -1,0 +1,396 @@
+/* Soft mint radial backdrop behind the comparison hero (matches /pos-alternatives/) */
+.heroGlow {
+  background:
+    radial-gradient(580px 360px at 50% 0%, rgba(37, 161, 142, 0.14), rgba(122, 229, 130, 0.06) 45%, transparent 75%),
+    linear-gradient(180deg, #f8fcfb 0%, #ffffff 100%);
+}
+
+/* State-aware sticky industry navigation wrapper (no overflow-hidden ancestor!) */
+.industryScrollArea {
+  overflow-anchor: none;
+}
+
+.stickyNavOuter {
+  position: sticky;
+  inset-block-start: 4rem; /* 64px mobile header */
+  z-index: 30;
+  container-type: scroll-state;
+  container-name: industry-nav;
+}
+
+@media (min-width: 1024px) {
+  .stickyNavOuter {
+    inset-block-start: 72px; /* 72px desktop header */
+  }
+}
+
+.stickyNavInner {
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e4e2da;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Visual transformation when stuck (native scroll-state + JS fallback .is-stuck) */
+@container industry-nav scroll-state(stuck: top) {
+  .stickyNavInner {
+    background-color: rgba(255, 255, 255, 0.98);
+    border-bottom-color: #d4d1c7;
+    box-shadow: 0 10px 26px -18px rgba(15, 42, 38, 0.28);
+  }
+}
+
+.stickyNavOuter:global(.is-stuck) .stickyNavInner {
+  background-color: rgba(255, 255, 255, 0.98);
+  border-bottom-color: #d4d1c7;
+  box-shadow: 0 10px 26px -18px rgba(15, 42, 38, 0.28);
+}
+
+/* Industry anchor link group */
+.industryNavList {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.industryNavList::-webkit-scrollbar {
+  display: none;
+}
+
+.industryNavLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  padding: 0.55rem 1rem;
+  border-radius: 9999px;
+  border: 1px solid #e4e2da;
+  background-color: #ffffff;
+  color: #3e4f4b;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.industryNavLink:hover {
+  border-color: #167c70;
+  color: #0f2a26;
+  background-color: #f2fbf9;
+}
+
+.industryNavLink:focus-visible {
+  outline: 2px solid #167c70;
+  outline-offset: 2px;
+}
+
+/* Active scrollspy state driven via aria-current="true" (works cleanly across all browsers + LightningCSS) */
+.industryNavLink[aria-current="true"] {
+  background-color: #0f2a26;
+  border-color: #0f2a26;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.industryNavNum {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.35rem;
+  block-size: 1.35rem;
+  border-radius: 9999px;
+  background-color: #eaf7f4;
+  color: #167c70;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.industryNavLink[aria-current="true"] .industryNavNum {
+  background-color: #7ae582;
+  color: #0f2a26;
+}
+
+/* Container-query responsive 3-column comparison table */
+.tableRegion {
+  container-type: inline-size;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: 1px solid #e4e2da;
+  border-radius: 1.15rem;
+  background-color: #ffffff;
+  box-shadow: 0 12px 34px -22px rgba(15, 42, 38, 0.16);
+}
+
+.tableRegion:focus-visible {
+  outline: 2px solid #167c70;
+  outline-offset: 3px;
+}
+
+.comparisonTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.comparisonTable thead th {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e4e2da;
+  background-color: #faf9f5;
+  color: #0f2a26;
+  font-size: 0.875rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.comparisonTable thead th:first-child {
+  inline-size: 46%;
+  padding-inline-start: 1.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3e4f4b;
+}
+
+.comparisonTable thead th.hulmHeader {
+  inline-size: 23%;
+  background-color: #0f2a26;
+  border-bottom-color: #0f2a26;
+  color: #7ae582;
+  text-align: center;
+}
+
+.comparisonTable thead th.mintHeader {
+  inline-size: 31%;
+  text-align: center;
+  color: #0f2a26;
+}
+
+.comparisonTable tbody th,
+.comparisonTable tbody td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #efede6;
+  vertical-align: middle;
+}
+
+.comparisonTable tbody tr:last-child th,
+.comparisonTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.comparisonTable tbody th {
+  padding-inline-start: 1.5rem;
+  background-color: #ffffff;
+  color: #0f2a26;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.comparisonTable tbody td {
+  text-align: center;
+}
+
+.comparisonTable tbody td.hulmCell {
+  background-color: #f4fbf9;
+}
+
+.comparisonTable tbody tr:hover th {
+  background-color: #faf9f5;
+}
+
+.comparisonTable tbody tr:hover td:not(.hulmCell) {
+  background-color: #fcfcfa;
+}
+
+.comparisonTable tbody tr:hover td.hulmCell {
+  background-color: #eaf7f4;
+}
+
+/* Mobile stacked feature rows (easy to scan, zero horizontal scroll under 660px) */
+@container (width < 660px) {
+  .tableRegion {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  .comparisonTable,
+  .comparisonTable thead,
+  .comparisonTable tbody,
+  .comparisonTable tr,
+  .comparisonTable th,
+  .comparisonTable td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .comparisonTable thead {
+    display: none;
+  }
+
+  .comparisonTable tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .comparisonTable tbody tr {
+    border: 1px solid #e4e2da;
+    border-radius: 0.95rem;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 2px 10px -4px rgba(15, 42, 38, 0.08);
+  }
+
+  .comparisonTable tbody th {
+    padding: 0.85rem 1rem;
+    background-color: #f7f6f2;
+    border-bottom: 1px solid #e4e2da;
+    font-size: 0.9375rem;
+  }
+
+  .comparisonTable tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 1rem;
+    text-align: right;
+    border-bottom: 1px solid #f2f1ec;
+  }
+
+  .comparisonTable tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .comparisonTable tbody td::before {
+    content: attr(data-brand);
+    flex-shrink: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: #3e4f4b;
+    text-align: left;
+  }
+
+  .comparisonTable tbody td.hulmCell::before {
+    color: #0f2a26;
+  }
+
+  .comparisonTable tbody tr:hover th {
+    background-color: #f7f6f2;
+  }
+
+  .comparisonTable tbody tr:hover td:not(.hulmCell) {
+    background-color: #ffffff;
+  }
+}
+
+/* Native accessible FAQ disclosure accordion */
+.faqItem {
+  border: 1px solid #e4e2da;
+  border-radius: 0.95rem;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faqItem[open] {
+  border-color: #25a18e;
+  box-shadow: 0 8px 24px -16px rgba(22, 124, 112, 0.32), 0 0 0 1px rgba(37, 161, 142, 0.14);
+}
+
+.faqSummary {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  cursor: pointer;
+  padding: 1.15rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f2a26;
+  border-radius: 0.95rem;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary::before {
+  content: "";
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin-block-start: 0.18rem;
+  flex-shrink: 0;
+  background-color: #167c70;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faqSummary:dir(rtl)::before {
+  rotate: 90deg;
+}
+
+.faqItem[open] > .faqSummary::before {
+  rotate: 0deg;
+}
+
+.faqSummary:hover {
+  color: #167c70;
+}
+
+.faqSummary:focus-visible {
+  outline: 2px solid #167c70;
+  outline-offset: 2px;
+}
+
+.faqItem::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.faqItem:not([open])::details-content {
+  block-size: 0;
+}
+
+.faqBody {
+  border-top: 1px solid #f1f0ea;
+  padding: 0.95rem 1.35rem 1.25rem 3.3rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3e4f4b;
+}
+
+@media (max-width: 639px) {
+  .faqSummary {
+    padding: 1rem 1.1rem;
+    font-size: 0.98rem;
+  }
+
+  .faqBody {
+    padding: 0.9rem 1.1rem 1.15rem 1.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faqSummary::before {
+    transition: rotate 0.2s ease;
+  }
+
+  .faqItem::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

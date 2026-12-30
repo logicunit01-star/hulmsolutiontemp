@@ -8,6 +8,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://hulmsolutions.com"
 export const newSitePaths = [
   "/apps/",
   "/pos-alternatives/",
+  "/pos-alternatives/hulmpos-vs-mintpos/",
   "/editorial-policy/",
   "/pos-hardware/",
   "/pos-software-karachi/",

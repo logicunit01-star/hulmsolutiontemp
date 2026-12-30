@@ -272,7 +272,7 @@ export const alternativesContent = {
         id: "mint-pos",
         title: "HulmPOS vs Mint POS",
         subtitle: "Cloud + offline billing vs Windows local-first billing & LAN sync",
-        href: "/blog/best-pos-system-for-retail/#top-11-retail-pos-software-compared",
+        href: "/pos-alternatives/hulmpos-vs-mintpos/",
       },
       {
         id: "amalerp",
@@ -455,7 +455,7 @@ export const alternativesContent = {
         a: "Both systems have different approaches. HulmPOS provides browser-based cloud access with offline billing and connected business workflows. Mint POS emphasizes Windows-based local billing, offline-first operation and local network synchronization. The right choice depends on your hardware, offline requirements and business workflows.",
         link: {
           label: "Read HulmPOS vs Mint POS Comparison",
-          href: "/blog/best-pos-system-for-retail/#top-11-retail-pos-software-compared",
+          href: "/pos-alternatives/hulmpos-vs-mintpos/",
         },
       },
       {

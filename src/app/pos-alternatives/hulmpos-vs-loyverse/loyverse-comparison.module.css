@@ -111,6 +111,78 @@
   background-color: #eaf7f4;
 }
 
+.comparisonTable tfoot th,
+.comparisonTable tfoot td {
+  padding: 1.15rem 1.25rem;
+  border-top: 2px solid #b9d8d1;
+  border-bottom: none;
+  vertical-align: top;
+  background-color: #faf9f5;
+}
+
+.comparisonTable tfoot th {
+  padding-inline-start: 1.5rem;
+  color: #0f2a26;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.resultHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #0f2a26;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.resultIcon {
+  color: #167c70;
+}
+
+.resultSubtext {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: #3e4f4b;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.comparisonTable tfoot td {
+  text-align: center;
+}
+
+.comparisonTable tfoot td.hulmResultCell {
+  background-color: #e4f4ef;
+  border-top-color: #167c70;
+}
+
+.resultSummary {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.resultBar {
+  inline-size: min(100%, 150px);
+  block-size: 6px;
+  border-radius: 9999px;
+  background-color: #e4e2da;
+  overflow: hidden;
+}
+
+.resultBarFill {
+  block-size: 100%;
+  border-radius: 9999px;
+  background-color: #667085;
+}
+
+.resultBarFillWinner {
+  background-color: #167c70;
+}
+
 /* Mobile stacked feature rows (zero horizontal scroll under 660px) */
 @container (width < 660px) {
   .tableRegion {
@@ -124,6 +196,7 @@
   .comparisonTable,
   .comparisonTable thead,
   .comparisonTable tbody,
+  .comparisonTable tfoot,
   .comparisonTable tr,
   .comparisonTable th,
   .comparisonTable td {
@@ -188,6 +261,72 @@
 
   .comparisonTable tbody tr:hover td:not(.hulmCell) {
     background-color: #ffffff;
+  }
+
+  .comparisonTable tfoot {
+    margin-block-start: 0.95rem;
+  }
+
+  .comparisonTable tfoot tr {
+    border: 2px solid #167c70;
+    border-radius: 0.95rem;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -16px rgba(15, 42, 38, 0.25);
+  }
+
+  .comparisonTable tfoot th {
+    padding: 0.9rem 1rem;
+    background-color: #0f2a26;
+    border-top: none;
+    color: #ffffff;
+  }
+
+  .resultHeading {
+    color: #ffffff;
+  }
+
+  .resultIcon {
+    color: #7ae582;
+  }
+
+  .resultSubtext {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .comparisonTable tfoot td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-top: 1px solid #e4e2da;
+    text-align: right;
+  }
+
+  .comparisonTable tfoot td.hulmResultCell {
+    border-top: none;
+  }
+
+  .comparisonTable tfoot td::before {
+    content: attr(data-brand);
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: #3e4f4b;
+    text-align: left;
+  }
+
+  .comparisonTable tfoot td.hulmResultCell::before {
+    color: #0f2a26;
+  }
+
+  .resultSummary {
+    align-items: flex-end;
+  }
+
+  .resultBar {
+    inline-size: 120px;
   }
 }
 

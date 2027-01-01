@@ -22,6 +22,7 @@ import {
   Smartphone,
   Sparkles,
   Store,
+  Trophy,
   XCircle,
 } from "lucide-react";
 
@@ -205,6 +206,78 @@ function StatusBadge({ cell }: { cell: LoyverseFeatureCell }) {
   );
 }
 
+function summarizeLoyverseColumn(
+  rows: readonly LoyverseComparisonRow[],
+  key: "hulm" | "loyverse",
+) {
+  let yes = 0;
+  let addon = 0;
+  let partial = 0;
+  let no = 0;
+  let notListed = 0;
+
+  for (const row of rows) {
+    const status = row[key].status;
+    if (status === "yes") yes += 1;
+    else if (status === "yes_addon") addon += 1;
+    else if (status === "partial") partial += 1;
+    else if (status === "no") no += 1;
+    else notListed += 1;
+  }
+
+  const total = rows.length;
+  const passed = yes + addon;
+  const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+
+  const breakdownParts: string[] = [];
+  if (addon > 0) breakdownParts.push(`${yes} YES`, `${addon} add-on`);
+  if (partial > 0) breakdownParts.push(`${partial} partial`);
+  if (no > 0) breakdownParts.push(`${no} NO`);
+  if (notListed > 0) breakdownParts.push(`${notListed} not listed`);
+
+  const breakdown =
+    breakdownParts.length > 0 ? breakdownParts.join(" · ") : "All included";
+
+  return { total, passed, pct, breakdown };
+}
+
+function ResultSummary({
+  summary,
+  isWinner,
+}: {
+  summary: ReturnType<typeof summarizeLoyverseColumn>;
+  isWinner: boolean;
+}) {
+  return (
+    <div className={styles.resultSummary}>
+      <span
+        className={
+          isWinner
+            ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F2A26] px-3 py-1 text-xs font-bold tabular-nums text-white shadow-xs"
+            : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#d6d3c8] bg-white px-3 py-1 text-xs font-bold tabular-nums text-[#0F2A26]"
+        }
+      >
+        <CheckCircle2
+          className={`h-3.5 w-3.5 shrink-0 ${isWinner ? "text-[#7AE582]" : "text-[#667085]"}`}
+          aria-hidden="true"
+        />
+        <span>
+          {summary.passed} of {summary.total} passed
+        </span>
+      </span>
+      <span className={styles.resultBar} aria-hidden="true">
+        <span
+          className={`${styles.resultBarFill} block ${isWinner ? styles.resultBarFillWinner : ""}`}
+          style={{ inlineSize: `${summary.pct}%` }}
+        />
+      </span>
+      <span className="max-w-[300px] text-[11px] font-medium leading-snug text-[#3e4f4b] text-balance">
+        {summary.breakdown}
+      </span>
+    </div>
+  );
+}
+
 function ComparisonTable({
   id,
   captionId,
@@ -218,6 +291,11 @@ function ComparisonTable({
   featureColumnLabel: string;
   rows: readonly LoyverseComparisonRow[];
 }) {
+  const hulmSummary = summarizeLoyverseColumn(rows, "hulm");
+  const loyverseSummary = summarizeLoyverseColumn(rows, "loyverse");
+  const hulmLeads = hulmSummary.passed > loyverseSummary.passed;
+  const loyverseLeads = loyverseSummary.passed > hulmSummary.passed;
+
   return (
     <div
       id={id}
@@ -254,6 +332,25 @@ function ComparisonTable({
             </tr>
           ))}
         </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">
+              <span className={styles.resultHeading}>
+                <Trophy className={`h-4 w-4 shrink-0 ${styles.resultIcon}`} aria-hidden="true" />
+                <span>Result</span>
+              </span>
+              <span className={styles.resultSubtext}>
+                Out of {rows.length} compared features
+              </span>
+            </th>
+            <td data-brand="HulmPOS" className={styles.hulmResultCell}>
+              <ResultSummary summary={hulmSummary} isWinner={hulmLeads} />
+            </td>
+            <td data-brand="Loyverse">
+              <ResultSummary summary={loyverseSummary} isWinner={loyverseLeads} />
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </div>
   );

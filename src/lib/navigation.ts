@@ -13,6 +13,7 @@ export const mainNav: NavItem[] = [
   { title: "Industries", href: "/industries/" },
   { title: "FBR", href: "/fbr-integrated-pos-pakistan/" },
   { title: "Pricing", href: "/pricing/" },
+  { title: "Comparison", href: "/pos-alternatives/" },
   { title: "Customers", href: "/pos-case-studies/" },
   { title: "Blog", href: "/blogs/" },
 ];

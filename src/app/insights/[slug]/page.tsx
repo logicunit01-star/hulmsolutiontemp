@@ -101,6 +101,7 @@ export default async function SingleInsightPage({ params }: Props) {
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://hulmsolutions.com").replace(/\/$/, "");
   const pageUrl = `${siteUrl}/blog/${slug}/`;
   const faqItems = post.faq?.length ? post.faq : extractFaq(post.contentHtml);
+  const emitFaqSchema = !post.excludeFaqSchema && faqItems.length > 0;
   const wordCount = (post.contentHtml.replace(/<[^>]+>/g, " ").match(/[A-Za-z0-9’']+/g) || []).length;
   const schema = {
     "@context": "https://schema.org",
@@ -122,7 +123,7 @@ export default async function SingleInsightPage({ params }: Props) {
         articleSection: category,
       },
       {
-        "@type": faqItems.length ? ["WebPage", "FAQPage"] : "WebPage",
+        "@type": emitFaqSchema ? ["WebPage", "FAQPage"] : "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
         name: post.title,
@@ -133,7 +134,7 @@ export default async function SingleInsightPage({ params }: Props) {
         datePublished: publishedTime,
         dateModified: modifiedTime,
         ...(reviewer ? { reviewedBy: { "@id": reviewer.schemaId } } : {}),
-        ...(faqItems.length
+        ...(emitFaqSchema
           ? {
               mainEntity: faqItems.map((item) => ({
                 "@type": "Question",

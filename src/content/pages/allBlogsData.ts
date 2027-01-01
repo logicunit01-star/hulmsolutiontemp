@@ -30,6 +30,7 @@ export interface SingleBlogData {
   modifiedTime?: string;
   faq?: { question: string; answer: string }[];
   hideBottomCta?: boolean;
+  excludeFaqSchema?: boolean;
 }
 
 export const allBlogsData: Record<string, SingleBlogData> = {

@@ -27,7 +27,7 @@ export const BLOG_CONTENT_UPDATED: Record<string, string> = {
   "best-point-of-sale-system-for-small-business-in-pakistan": "2024-12-30T12:00:00+05:00",
   "best-free-pos-software-and-system": "2025-01-16T12:00:00+05:00",
   "how-does-pos-machine-work": "2025-01-23T12:00:00+05:00",
-  "what-is-point-of-sale-transaction": "2027-01-01T16:13:00+05:00",
+  "what-is-point-of-sale-transaction": "2027-01-01T19:45:00+05:00",
   "cloud-pos-software-for-retail-stores": "2026-12-10T16:12:00+05:00",
   "what-is-pos-experience-12-tips-to-satisfy-your-customers": "2027-01-01T16:15:00+05:00",
   "pos-reconciliation": "2025-02-28T12:00:00+05:00",
@@ -44,6 +44,7 @@ export const BLOG_CONTENT_UPDATED: Record<string, string> = {
 /** Every post was reviewed by the editorial team in the 2 Oct 2026 pass. */
 export const BLOG_LAST_REVIEWED_DEFAULT = KEYWORD_PASS;
 export const BLOG_LAST_REVIEWED: Record<string, string> = {
+  "what-is-point-of-sale-transaction": "2027-01-01T19:45:00+05:00",
   "what-is-pos-experience-12-tips-to-satisfy-your-customers": "2027-01-01T16:15:00+05:00",
 };
 

@@ -9,6 +9,7 @@ import {
   MessageCircle,
   ReceiptText,
   Sparkles,
+  Trophy,
   Wallet,
   WifiOff,
   X,
@@ -22,6 +23,7 @@ import { Section } from "@/components/ui/section";
 import {
   alternativesContent,
   alternativesMeta,
+  type ComparisonMatrixRow,
   type MatrixCell,
 } from "@/content/pages/alternatives";
 import { whatsappUrl } from "@/lib/contact-info";
@@ -153,6 +155,70 @@ function MatrixBadge({ cell, highlight = false }: { cell: MatrixCell; highlight?
   );
 }
 
+type MatrixColumnKey = "hulm" | "offlineDesktop" | "manualExcel" | "foreignSaas";
+
+function summarizeMatrixColumn(rows: readonly ComparisonMatrixRow[], key: MatrixColumnKey) {
+  let yes = 0;
+  let partial = 0;
+  let no = 0;
+
+  for (const row of rows) {
+    const status = row[key].status;
+    if (status === "yes") yes += 1;
+    else if (status === "partial") partial += 1;
+    else no += 1;
+  }
+
+  const total = rows.length;
+  const pct = total > 0 ? Math.round((yes / total) * 100) : 0;
+
+  const breakdownParts: string[] = [];
+  if (partial > 0) breakdownParts.push(`${partial} partial`);
+  if (no > 0) breakdownParts.push(`${no} NO`);
+
+  const breakdown =
+    breakdownParts.length > 0 ? breakdownParts.join(" · ") : "All included";
+
+  return { total, passed: yes, pct, breakdown };
+}
+
+function MatrixResultSummary({
+  summary,
+  isWinner,
+}: {
+  summary: ReturnType<typeof summarizeMatrixColumn>;
+  isWinner: boolean;
+}) {
+  return (
+    <div className={styles.resultSummary}>
+      <span
+        className={
+          isWinner
+            ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F2A26] px-2.5 py-1 text-xs font-bold tabular-nums text-white shadow-xs"
+            : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#d6d3c8] bg-white px-2.5 py-1 text-xs font-bold tabular-nums text-[#0F2A26]"
+        }
+      >
+        <CheckCircle2
+          className={`h-3.5 w-3.5 shrink-0 ${isWinner ? "text-[#7AE582]" : "text-[#667085]"}`}
+          aria-hidden="true"
+        />
+        <span>
+          {summary.passed} of {summary.total} passed
+        </span>
+      </span>
+      <span className={styles.resultBar} aria-hidden="true">
+        <span
+          className={`${styles.resultBarFill} block ${isWinner ? styles.resultBarFillWinner : ""}`}
+          style={{ inlineSize: `${summary.pct}%` }}
+        />
+      </span>
+      <span className="text-[11px] font-medium leading-snug text-[#3e4f4b]">
+        {summary.breakdown}
+      </span>
+    </div>
+  );
+}
+
 export default function PosAlternativesPage() {
   const {
     hero,
@@ -166,6 +232,20 @@ export default function PosAlternativesPage() {
     faq,
     finalCta,
   } = alternativesContent;
+
+  const matrixSummaries: Record<MatrixColumnKey, ReturnType<typeof summarizeMatrixColumn>> = {
+    hulm: summarizeMatrixColumn(matrix.rows, "hulm"),
+    offlineDesktop: summarizeMatrixColumn(matrix.rows, "offlineDesktop"),
+    manualExcel: summarizeMatrixColumn(matrix.rows, "manualExcel"),
+    foreignSaas: summarizeMatrixColumn(matrix.rows, "foreignSaas"),
+  };
+  const topMatrixScore = Math.max(...Object.values(matrixSummaries).map((s) => s.passed));
+  const matrixDataOptions: Record<MatrixColumnKey, string> = {
+    hulm: "HulmPOS (Recommended)",
+    offlineDesktop: "Offline Desktop POS",
+    manualExcel: "Manual / Excel",
+    foreignSaas: "Foreign Cloud SaaS",
+  };
 
   return (
     <div className="relative overflow-x-clip bg-white">
@@ -339,6 +419,34 @@ export default function PosAlternativesPage() {
                   </tr>
                 ))}
               </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">
+                    <span className={styles.resultHeading}>
+                      <Trophy className={`h-4 w-4 shrink-0 ${styles.resultIcon}`} aria-hidden="true" />
+                      <span>Result</span>
+                    </span>
+                    <span className={styles.resultSubtext}>
+                      Out of {matrix.rows.length} compared features
+                    </span>
+                  </th>
+                  {(["hulm", "offlineDesktop", "manualExcel", "foreignSaas"] as const).map(
+                    (key) => {
+                      const summary = matrixSummaries[key];
+                      const isWinner = summary.passed === topMatrixScore && topMatrixScore > 0;
+                      return (
+                        <td
+                          key={key}
+                          data-option={matrixDataOptions[key]}
+                          className={key === "hulm" ? styles.hulmResultCell : undefined}
+                        >
+                          <MatrixResultSummary summary={summary} isWinner={isWinner} />
+                        </td>
+                      );
+                    },
+                  )}
+                </tr>
+              </tfoot>
             </table>
           </div>
 

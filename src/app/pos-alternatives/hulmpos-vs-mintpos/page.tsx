@@ -15,6 +15,7 @@ import {
   Smartphone,
   Sparkles,
   Store,
+  Trophy,
   WifiOff,
   XCircle,
 } from "lucide-react";
@@ -165,6 +166,74 @@ function StatusBadge({ cell }: { cell: FeatureCell }) {
   );
 }
 
+function summarizeMintColumn(rows: readonly ComparisonRow[], key: "hulm" | "mint") {
+  let yes = 0;
+  let conditional = 0;
+  let no = 0;
+  let unclear = 0;
+
+  for (const row of rows) {
+    const status = row[key].status;
+    if (status === "yes") yes += 1;
+    else if (status === "yes_conditional") conditional += 1;
+    else if (status === "no") no += 1;
+    else unclear += 1;
+  }
+
+  const total = rows.length;
+  const passed = yes + conditional;
+  const pct = total > 0 ? Math.round((passed / total) * 100) : 0;
+
+  const breakdownParts: string[] = [];
+  if (conditional > 0) {
+    breakdownParts.push(`${yes} YES`, `${conditional} YES*`);
+  }
+  if (no > 0) breakdownParts.push(`${no} NO`);
+  if (unclear > 0) breakdownParts.push(`${unclear} unclear`);
+
+  const breakdown =
+    breakdownParts.length > 0 ? breakdownParts.join(" · ") : "All included";
+
+  return { total, passed, pct, breakdown };
+}
+
+function ResultSummary({
+  summary,
+  isWinner,
+}: {
+  summary: ReturnType<typeof summarizeMintColumn>;
+  isWinner: boolean;
+}) {
+  return (
+    <div className={styles.resultSummary}>
+      <span
+        className={
+          isWinner
+            ? "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#0F2A26] px-3 py-1 text-xs font-bold tabular-nums text-white shadow-xs"
+            : "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#d6d3c8] bg-white px-3 py-1 text-xs font-bold tabular-nums text-[#0F2A26]"
+        }
+      >
+        <CheckCircle2
+          className={`h-3.5 w-3.5 shrink-0 ${isWinner ? "text-[#7AE582]" : "text-[#667085]"}`}
+          aria-hidden="true"
+        />
+        <span>
+          {summary.passed} of {summary.total} passed
+        </span>
+      </span>
+      <span className={styles.resultBar} aria-hidden="true">
+        <span
+          className={`${styles.resultBarFill} block ${isWinner ? styles.resultBarFillWinner : ""}`}
+          style={{ inlineSize: `${summary.pct}%` }}
+        />
+      </span>
+      <span className="max-w-[220px] text-[11px] font-medium leading-snug text-[#3e4f4b]">
+        {summary.breakdown}
+      </span>
+    </div>
+  );
+}
+
 function ComparisonTable({
   id,
   captionId,
@@ -178,6 +247,11 @@ function ComparisonTable({
   featureColumnLabel: string;
   rows: readonly ComparisonRow[];
 }) {
+  const hulmSummary = summarizeMintColumn(rows, "hulm");
+  const mintSummary = summarizeMintColumn(rows, "mint");
+  const hulmLeads = hulmSummary.passed > mintSummary.passed;
+  const mintLeads = mintSummary.passed > hulmSummary.passed;
+
   return (
     <div
       id={id}
@@ -214,6 +288,25 @@ function ComparisonTable({
             </tr>
           ))}
         </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row">
+              <span className={styles.resultHeading}>
+                <Trophy className={`h-4 w-4 shrink-0 ${styles.resultIcon}`} aria-hidden="true" />
+                <span>Result</span>
+              </span>
+              <span className={styles.resultSubtext}>
+                Out of {rows.length} compared features
+              </span>
+            </th>
+            <td data-brand="HulmPOS" className={styles.hulmResultCell}>
+              <ResultSummary summary={hulmSummary} isWinner={hulmLeads} />
+            </td>
+            <td data-brand="Mint POS">
+              <ResultSummary summary={mintSummary} isWinner={mintLeads} />
+            </td>
+          </tr>
+        </tfoot>
       </table>
     </div>
   );

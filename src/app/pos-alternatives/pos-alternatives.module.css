@@ -91,6 +91,77 @@
   background-color: #eaf7f4;
 }
 
+.matrixTable tfoot th,
+.matrixTable tfoot td {
+  padding: 1.15rem 1rem;
+  border-top: 2px solid #b9d8d1;
+  border-bottom: none;
+  vertical-align: middle;
+  background-color: #faf9f5;
+}
+
+.matrixTable tfoot th {
+  padding-inline-start: 1.5rem;
+  color: #0f2a26;
+  font-weight: 700;
+  text-align: left;
+}
+
+.resultHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #0f2a26;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.resultIcon {
+  color: #167c70;
+}
+
+.resultSubtext {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: #3e4f4b;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.matrixTable tfoot td {
+  text-align: center;
+}
+
+.matrixTable tfoot td.hulmResultCell {
+  background-color: #e4f4ef;
+  border-top-color: #167c70;
+}
+
+.resultSummary {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.resultBar {
+  inline-size: min(100%, 120px);
+  block-size: 6px;
+  border-radius: 9999px;
+  background-color: #e4e2da;
+  overflow: hidden;
+}
+
+.resultBarFill {
+  block-size: 100%;
+  border-radius: 9999px;
+  background-color: #667085;
+}
+
+.resultBarFillWinner {
+  background-color: #167c70;
+}
+
 /* Mobile-friendly stacked cards (zero horizontal scroll under 740px!) */
 @container (width < 740px) {
   .matrixRegion {
@@ -104,6 +175,7 @@
   .matrixTable,
   .matrixTable thead,
   .matrixTable tbody,
+  .matrixTable tfoot,
   .matrixTable tr,
   .matrixTable th,
   .matrixTable td {
@@ -167,6 +239,72 @@
 
   .matrixTable tbody tr:hover td:not(.hulmCell) {
     background-color: #ffffff;
+  }
+
+  .matrixTable tfoot {
+    margin-block-start: 1rem;
+  }
+
+  .matrixTable tfoot tr {
+    border: 2px solid #167c70;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -16px rgba(15, 42, 38, 0.25);
+  }
+
+  .matrixTable tfoot th {
+    padding: 0.95rem 1.1rem;
+    background-color: #0f2a26;
+    border-top: none;
+    color: #ffffff;
+  }
+
+  .resultHeading {
+    color: #ffffff;
+  }
+
+  .resultIcon {
+    color: #7ae582;
+  }
+
+  .resultSubtext {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .matrixTable tfoot td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1.1rem;
+    border-top: 1px solid #e4e2da;
+    text-align: right;
+  }
+
+  .matrixTable tfoot td.hulmResultCell {
+    border-top: none;
+  }
+
+  .matrixTable tfoot td::before {
+    content: attr(data-option);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #3e4f4b;
+    text-align: left;
+  }
+
+  .matrixTable tfoot td.hulmResultCell::before {
+    color: #0f2a26;
+    font-weight: 700;
+  }
+
+  .resultSummary {
+    align-items: flex-end;
+  }
+
+  .resultBar {
+    inline-size: 110px;
   }
 }
 

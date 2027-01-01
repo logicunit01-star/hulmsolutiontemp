@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { ArrowRight, Calendar, Clock, Sparkles } from "lucide-react";
 import { insightsData } from "@/content/pages/insightsData";
+import { sortInsightsByUpdatedDate } from "@/lib/blog-seo";
 import { FinalCta } from "@/components/home/final-cta";
 import Image from "next/image";
 
@@ -15,8 +16,9 @@ export const metadata: Metadata = {
 };
 
 export default function InsightsPage() {
-  const featuredInsight = insightsData[0];
-  const remainingInsights = insightsData.slice(1);
+  const sortedInsights = sortInsightsByUpdatedDate(insightsData);
+  const featuredInsight = sortedInsights[0];
+  const remainingInsights = sortedInsights.slice(1);
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
@@ -59,7 +61,7 @@ export default function InsightsPage() {
                   <span className="bg-[#167c70]/10 border border-[#167c70]/20 text-[#167c70] px-3 py-0.5 rounded-full font-semibold text-xs">
                     {featuredInsight.category}
                   </span>
-                  <div className="flex items-center gap-1 font-medium"><Calendar className="w-3.5 h-3.5" /> {featuredInsight.date}</div>
+                  <div className="flex items-center gap-1 font-medium"><Calendar className="w-3.5 h-3.5" /> {featuredInsight.dateLabel}</div>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-[#0F2A26] mb-4 group-hover:text-[#167c70] transition-colors tracking-tight">
                   {featuredInsight.title}
@@ -116,7 +118,7 @@ export default function InsightsPage() {
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <div className="flex items-center gap-4 mb-3 text-xs text-zinc-500">
-                    <div className="flex items-center gap-1 font-medium"><Calendar className="w-3 h-3" /> {insight.date}</div>
+                    <div className="flex items-center gap-1 font-medium"><Calendar className="w-3 h-3" /> {insight.dateLabel}</div>
                     <div className="flex items-center gap-1 font-medium"><Clock className="w-3 h-3" /> {insight.readTime}</div>
                   </div>
                   <h3 className="text-lg font-bold text-[#0F2A26] mb-2 group-hover:text-[#167c70] transition-colors line-clamp-2">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -20,7 +19,7 @@ import {
   XCircle,
 } from "lucide-react";
 
-import { IndustryStickyNav } from "@/components/alternatives/industry-sticky-nav";
+import { IndustryComparisonTabs } from "@/components/alternatives/industry-comparison-tabs";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
@@ -232,10 +231,72 @@ export default function HulmPosVsMintPosPage() {
     internalLinks,
   } = mintComparisonContent;
 
-  const navItems = industries.map((industry) => ({
+  const industryTabs = industries.map((industry) => ({
     id: industry.id,
     stepNumber: industry.stepNumber,
     label: industry.navLabel,
+    content: (
+      <div className="min-w-0 rounded-3xl border border-[#E4E2DA] bg-[#FAF9F5] p-4 shadow-xs sm:p-7 lg:p-9">
+        <div className="max-w-3xl">
+          <h3 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl">
+            {industry.heading}
+          </h3>
+          <p className="mt-2 mb-0 text-base font-semibold text-[#167c70] sm:text-lg">
+            {industry.subheading}
+          </p>
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#3E4F4B] sm:text-[15px]">
+            {industry.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="mb-0">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+
+        {/* Industry Feature Table */}
+        <div className="mt-8">
+          <h4 className="mb-4 text-lg font-bold text-[#0F2A26] sm:text-xl">
+            {industry.tableTitle}
+          </h4>
+          <ComparisonTable
+            captionId={`${industry.id}-table-caption`}
+            caption={industry.tableCaption}
+            featureColumnLabel={industry.tableColumnLabel}
+            rows={industry.rows}
+          />
+          <p className="mt-3 mb-0 text-xs italic text-zinc-600">
+            * {overallComparison.footnote}
+          </p>
+        </div>
+
+        {/* Why HulmPOS + Recommended for + Industry CTA */}
+        <div className="mt-8 rounded-2xl border border-[#E4E2DA] bg-white p-6 shadow-xs sm:p-7">
+          <h4 className="text-lg font-bold text-[#0F2A26]">{industry.whyHeading}</h4>
+          <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-[#3E4F4B] sm:text-[15px]">
+            {industry.whyParagraphs.map((paragraph) => (
+              <p key={paragraph} className="mb-0">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <p className="mt-4 mb-0 text-sm text-[#3E4F4B]">
+            <strong className="font-bold text-[#0F2A26]">Recommended for:</strong>{" "}
+            {industry.recommendedFor}
+          </p>
+          <div className="mt-5">
+            <Button asChild size="default" className="w-full sm:w-auto">
+              <Link
+                href={industry.cta.href}
+                data-track-location={`mintpos_${industry.id}_cta`}
+              >
+                {industry.cta.label}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    ),
   }));
 
   return (
@@ -356,132 +417,26 @@ export default function HulmPosVsMintPosPage() {
         </Container>
       </Section>
 
-      {/* 3. Industry-by-Industry Comparison with Sticky Navigation (all content always visible) */}
-      <div className={styles.industryScrollArea}>
-        <div className="bg-white pt-12 pb-6 md:pt-16">
-          <Container className="text-center">
+      {/* 3. Industry-by-Industry Comparison Tabs (only the selected tab is shown) */}
+      <Section data-reveal className="bg-white py-12 md:py-16 lg:py-20">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.08em] text-[#167c70]">
               {industryIntro.eyebrow}
             </p>
             <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl lg:text-4xl">
               {industryIntro.heading}
             </h2>
-            <p className="mx-auto mt-3 mb-0 max-w-2xl text-sm leading-relaxed text-[#3E4F4B] sm:text-base">
+            <p className="mt-3 mb-0 text-sm leading-relaxed text-[#3E4F4B] sm:text-base">
               {industryIntro.subheading}
             </p>
-          </Container>
-        </div>
+          </div>
 
-        <IndustryStickyNav items={navItems} />
-
-        {industries.map((industry, index) => (
-          <Section
-            key={industry.id}
-            id={industry.id}
-            tabIndex={-1}
-            data-reveal
-            className={`scroll-mt-36 lg:scroll-mt-40 py-12 md:py-16 focus:outline-none ${
-              index % 2 === 1 ? "border-y border-[#E4E2DA] bg-[#F7F6F2]" : "bg-white"
-            }`}
-          >
-            <Container>
-              <div className="max-w-3xl">
-                <h2 className="text-2xl font-bold tracking-tight text-[#0F2A26] sm:text-3xl">
-                  {industry.heading}
-                </h2>
-                <p className="mt-2 mb-0 text-base font-semibold text-[#167c70] sm:text-lg">
-                  {industry.subheading}
-                </p>
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#3E4F4B] sm:text-[15px]">
-                  {industry.paragraphs.map((paragraph) => (
-                    <p key={paragraph} className="mb-0">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </div>
-
-              {/* Real HulmPOS Screenshots */}
-              <div
-                className={`mt-8 grid items-stretch gap-5 ${
-                  industry.screenshots.length > 1 ? "md:grid-cols-2" : "grid-cols-1"
-                }`}
-              >
-                {industry.screenshots.map((shot) => (
-                  <figure
-                    key={shot.src}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-[#E4E2DA] bg-[#f8fbfa] shadow-[0_18px_46px_-30px_rgba(15,42,38,0.4)]"
-                  >
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      width={shot.width}
-                      height={shot.height}
-                      loading="lazy"
-                      sizes={
-                        industry.screenshots.length > 1
-                          ? "(max-width: 768px) calc(100vw - 32px), 600px"
-                          : "(max-width: 1280px) calc(100vw - 48px), 1216px"
-                      }
-                      className="h-auto w-full"
-                    />
-                    <figcaption className="flex-1 border-t border-[#E4E2DA] bg-white px-4 py-3 text-xs leading-relaxed text-[#3E4F4B] sm:text-[13px]">
-                      {shot.caption}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-
-              {/* Industry Feature Table */}
-              <div className="mt-9">
-                <h3 className="mb-4 text-lg font-bold text-[#0F2A26] sm:text-xl">
-                  {industry.tableTitle}
-                </h3>
-                <ComparisonTable
-                  captionId={`${industry.id}-table-caption`}
-                  caption={industry.tableCaption}
-                  featureColumnLabel={industry.tableColumnLabel}
-                  rows={industry.rows}
-                />
-                <p className="mt-3 mb-0 text-xs italic text-zinc-600">
-                  * {overallComparison.footnote}
-                </p>
-              </div>
-
-              {/* Why HulmPOS + Recommended for + Industry CTA */}
-              <div
-                className={`mt-8 rounded-2xl border border-[#E4E2DA] p-6 shadow-xs sm:p-7 ${
-                  index % 2 === 1 ? "bg-white" : "bg-[#FAF9F5]"
-                }`}
-              >
-                <h3 className="text-lg font-bold text-[#0F2A26]">{industry.whyHeading}</h3>
-                <div className="mt-2.5 space-y-2.5 text-sm leading-relaxed text-[#3E4F4B] sm:text-[15px]">
-                  {industry.whyParagraphs.map((paragraph) => (
-                    <p key={paragraph} className="mb-0">
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-                <p className="mt-4 mb-0 text-sm text-[#3E4F4B]">
-                  <strong className="font-bold text-[#0F2A26]">Recommended for:</strong>{" "}
-                  {industry.recommendedFor}
-                </p>
-                <div className="mt-5">
-                  <Button asChild size="default" className="w-full sm:w-auto">
-                    <Link
-                      href={industry.cta.href}
-                      data-track-location={`mintpos_${industry.id}_cta`}
-                    >
-                      {industry.cta.label}
-                      <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </Container>
-          </Section>
-        ))}
-      </div>
+          <div className="mt-8">
+            <IndustryComparisonTabs tabs={industryTabs} />
+          </div>
+        </Container>
+      </Section>
 
       {/* 4. Why Choose HulmPOS Over Mint POS? (8 Connected Advantages) */}
       <Section

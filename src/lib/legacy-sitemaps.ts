@@ -9,6 +9,7 @@ export const newSitePaths = [
   "/apps/",
   "/pos-alternatives/",
   "/pos-alternatives/hulmpos-vs-mintpos/",
+  "/pos-alternatives/hulmpos-vs-loyverse/",
   "/editorial-policy/",
   "/pos-hardware/",
   "/pos-software-karachi/",

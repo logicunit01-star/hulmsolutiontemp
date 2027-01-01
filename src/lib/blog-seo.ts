@@ -53,6 +53,63 @@ export function blogDates(slug: string, post?: { publishedTime?: string; modifie
   return { published, modified, reviewed };
 }
 
+const karachiDateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Karachi",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+function formatKarachiIsoDate(iso: string): string {
+  const parsed = new Date(iso);
+  if (Number.isNaN(parsed.getTime())) return iso.slice(0, 10);
+  const parts = karachiDateFormatter.formatToParts(parsed);
+  const year = parts.find((p) => p.type === "year")?.value;
+  const month = parts.find((p) => p.type === "month")?.value;
+  const day = parts.find((p) => p.type === "day")?.value;
+  return year && month && day ? `${year}-${month}-${day}` : iso.slice(0, 10);
+}
+
+function dateTimestamp(iso?: string): number {
+  if (!iso) return 0;
+  const ms = new Date(iso).getTime();
+  return Number.isNaN(ms) ? 0 : ms;
+}
+
+/**
+ * Sorts blog listing items by last updated date descending (newest update first),
+ * using the same date resolution as article metadata and sitemaps.
+ */
+export function sortInsightsByUpdatedDate<T extends { slug: string; date: string }>(
+  items: readonly T[]
+): Array<T & { updatedDate: string; dateLabel: string }> {
+  return items
+    .map((item, index) => {
+      const { published, modified } = blogDates(item.slug);
+      const effectiveIso = modified || published || item.date;
+      const publishedIso = published || item.date;
+      const updatedDate = effectiveIso ? formatKarachiIsoDate(effectiveIso) : item.date;
+      const publishedDate = publishedIso ? formatKarachiIsoDate(publishedIso) : item.date;
+      const dateLabel =
+        updatedDate && publishedDate && updatedDate > publishedDate
+          ? `Updated ${updatedDate}`
+          : updatedDate;
+      return {
+        item,
+        index,
+        sortTime: dateTimestamp(effectiveIso),
+        updatedDate,
+        dateLabel,
+      };
+    })
+    .sort((a, b) => b.sortTime - a.sortTime || a.index - b.index)
+    .map(({ item, updatedDate, dateLabel }) => ({
+      ...item,
+      updatedDate,
+      dateLabel,
+    }));
+}
+
 export function extractFaq(html: string): FaqItem[] {
   const $ = cheerio.load(`<div id="__root">${html}</div>`, null, false);
   const items: FaqItem[] = [];

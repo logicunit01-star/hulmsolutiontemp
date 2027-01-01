@@ -295,8 +295,8 @@ export const alternativesContent = {
       {
         id: "loyverse-pos",
         title: "HulmPOS vs Loyverse POS",
-        subtitle: "Local PKR plans & FBR support vs international POS with paid add-ons",
-        href: "#detailed-capabilities",
+        subtitle: "16 connected apps & built-in accounting vs free POS with paid add-ons",
+        href: "/pos-alternatives/hulmpos-vs-loyverse/",
       },
       {
         id: "cloud-vs-desktop",

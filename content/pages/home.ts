@@ -151,7 +151,7 @@ export const homeContent = {
       "BRA (Balochistan Revenue Authority): sales tax invoice integration for services and restaurants in Balochistan.",
       "How setup works: 1) Register your POS with FBR 2) Hulm connects your account 3) Your first invoice carries the FBR number and QR code.",
     ],
-    cta: { label: "FBR-integrated Point of Sale Software", href: "https://app.hulmsolutions.com/" },
+    cta: { label: "FBR-integrated Point of Sale Software", href: "/fbr-integrated-pos-pakistan/" },
   },
   industries: {
     eyebrow: "Built around real workflows",

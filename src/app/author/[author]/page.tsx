@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { insightsData } from "@/content/pages/insightsData";
+import { sortInsightsByUpdatedDate } from "@/lib/blog-seo";
 import { Calendar, Clock, ArrowRight, BookOpen, ExternalLink } from "lucide-react";
 import { FinalCta } from "@/components/home/final-cta";
 import { PRIMARY_AUTHOR } from "@/lib/authors";
@@ -39,6 +40,8 @@ export default async function AuthorPage({ params }: AuthorProps) {
   if (authorPosts.length === 0) {
     authorPosts = insightsData;
   }
+
+  const sortedAuthorPosts = sortInsightsByUpdatedDate(authorPosts);
 
   const authorName = authorPosts[0]?.author || "Hulm Editorial Team";
 
@@ -117,7 +120,7 @@ export default async function AuthorPage({ params }: AuthorProps) {
       <Section className="bg-[#FAF9F5] py-16 lg:py-24 border-b border-[#E4E2DA]">
         <Container>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {authorPosts.map((insight) => (
+            {sortedAuthorPosts.map((insight) => (
               <article key={insight.id} className="group flex flex-col bg-white border border-[#E4E2DA] rounded-2xl overflow-hidden shadow-xs hover:-translate-y-1 hover:shadow-md transition-all duration-300">
                 <div className="relative h-48 overflow-hidden bg-zinc-100">
                   <Image 
@@ -134,7 +137,7 @@ export default async function AuthorPage({ params }: AuthorProps) {
                 </div>
                 <div className="p-6 flex flex-col flex-grow">
                   <div className="flex items-center gap-4 mb-4 text-xs text-zinc-500">
-                    <div className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {insight.date}</div>
+                    <div className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" /> {insight.dateLabel}</div>
                     <div className="flex items-center gap-1"><Clock className="w-3.5 h-3.5" /> {insight.readTime}</div>
                   </div>
                   <h3 className="text-lg font-bold text-[#0F2A26] mb-3 group-hover:text-[#167c70] transition-colors line-clamp-2">

@@ -6,6 +6,10 @@ import { blogDates } from "@/lib/blog-seo";
 import { BLOG_BYLINE, bylineEntity } from "@/lib/authors";
 import { allBlogsData } from "@/content/pages/allBlogsData";
 import { BEST_POS_RETAIL_META } from "@/components/blog/best-pos-retail-2027";
+import {
+  POS_EXPERIENCE_META,
+  POS_EXPERIENCE_SLUG,
+} from "@/content/pages/blogs/what-is-pos-experience-12-tips-to-satisfy-your-customers";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -52,6 +56,41 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: BEST_POS_RETAIL_META.title,
         description: BEST_POS_RETAIL_META.description,
         images: [existingOgImage],
+      },
+    };
+  }
+
+  if (slug === POS_EXPERIENCE_SLUG) {
+    return {
+      title: { absolute: POS_EXPERIENCE_META.title },
+      description: POS_EXPERIENCE_META.description,
+      alternates: { canonical: POS_EXPERIENCE_META.canonicalPath, types: SITE_FEEDS },
+      robots: {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-video-preview": -1,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+        },
+      },
+      authors: [{ name: bylineEntity(BLOG_BYLINE.author).name, url: bylineEntity(BLOG_BYLINE.author).url }],
+      openGraph: {
+        type: "article",
+        title: POS_EXPERIENCE_META.title,
+        description: POS_EXPERIENCE_META.description,
+        url: POS_EXPERIENCE_META.canonicalPath,
+        images: [{ url: POS_EXPERIENCE_META.ogImage }],
+        publishedTime: POS_EXPERIENCE_META.datePublishedIso,
+        modifiedTime: POS_EXPERIENCE_META.dateModifiedIso,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: POS_EXPERIENCE_META.title,
+        description: POS_EXPERIENCE_META.description,
+        images: [POS_EXPERIENCE_META.ogImage],
       },
     };
   }

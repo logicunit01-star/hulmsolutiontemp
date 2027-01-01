@@ -25,13 +25,6 @@ export interface IndustryComparisonSection {
   tableColumnLabel: string;
   tableCaption: string;
   rows: readonly ComparisonRow[];
-  screenshots: readonly {
-    src: string;
-    alt: string;
-    caption: string;
-    width: number;
-    height: number;
-  }[];
   whyHeading: string;
   whyParagraphs: readonly string[];
   recommendedFor: string;
@@ -197,16 +190,6 @@ export const mintComparisonContent = {
         { feature: "Loyalty programme", hulm: YES, mint: NOT_DOCUMENTED },
         { feature: "Gift cards and store wallet", hulm: YES, mint: NOT_DOCUMENTED },
       ],
-      screenshots: [
-        {
-          src: "/images/product/pos-checkout-screen.webp",
-          alt: "HulmPOS retail billing checkout screen showing product categories, shopping cart, tax calculation and totals",
-          caption:
-            "HulmPOS Retail Billing: category filters, product catalogue, live tax calculation and fast counter checkout in any browser.",
-          width: 1201,
-          height: 692,
-        },
-      ],
       whyHeading: "Why HulmPOS for Retail?",
       whyParagraphs: [
         "With HulmPOS, retailers can connect barcode billing, inventory, customer records, supplier purchases and financial reporting. Instead of managing these activities through separate tools, your team can work through one connected system.",
@@ -250,24 +233,6 @@ export const mintComparisonContent = {
         { feature: "Full accounting module", hulm: YES_PLAN, mint: NO },
         { feature: "General ledger and balance sheet", hulm: YES_PLAN, mint: NO },
       ],
-      screenshots: [
-        {
-          src: "/images/product/restaurant-table-management.webp",
-          alt: "HulmPOS restaurant table management screen displaying free, occupied and served table statuses",
-          caption:
-            "Table Management: track free, occupied and served tables in real time and assign waiters with one click.",
-          width: 1201,
-          height: 691,
-        },
-        {
-          src: "/images/home/dashboard/restaurant-pos-overview-diagram.webp",
-          alt: "HulmPOS restaurant POS overview showing menu filters, dine-in, takeaway and delivery orders, kitchen board and checkout",
-          caption:
-            "Orders & Kitchen Board: manage dine-in, takeaway and delivery orders connected directly to your Kitchen Board, recipes and stock.",
-          width: 2048,
-          height: 1278,
-        },
-      ],
       whyHeading: "Why HulmPOS for Restaurants?",
       whyParagraphs: [
         "HulmPOS connects restaurant sales with stock, purchasing, suppliers and financial records. Your team can manage tables, kitchen orders, menu items and billing while owners get a wider view of restaurant operations.",
@@ -307,16 +272,6 @@ export const mintComparisonContent = {
         { feature: "Full accounting module", hulm: YES_PLAN, mint: NO },
         { feature: "General ledger and balance sheet", hulm: YES_PLAN, mint: NO },
         { feature: "Business financial reporting", hulm: YES_PLAN, mint: NO },
-      ],
-      screenshots: [
-        {
-          src: "/images/home/dashboard/pharmacy-pos-overview.webp",
-          alt: "HulmPOS pharmacy counter billing screen with medicine catalogue, customer and vendor ledgers, goods received notes and purchase return workflows",
-          caption:
-            "HulmPOS Pharmacy Edition: counter billing for medicines and units alongside customer/vendor ledgers, GRN, return notes and stock overview.",
-          width: 2048,
-          height: 1300,
-        },
       ],
       whyHeading: "Why HulmPOS for Pharmacies?",
       whyParagraphs: [
